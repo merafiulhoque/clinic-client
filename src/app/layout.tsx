@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css"; // Assuming you have standard Tailwind globals
 
 import { QueryProvider } from "@/shared/providers/query-provider";
@@ -17,39 +18,44 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-                                     children,
-                                   }: Readonly<{
+  children,
+}: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-      <html lang="en" suppressHydrationWarning>
-        <head>
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                try {
-                  const stored = localStorage.getItem("clinic-theme-storage");
-                  const theme = stored
-                    ? JSON.parse(stored)?.state?.theme
-                    : "light";
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const stored = localStorage.getItem("clinic-theme-storage");
+                const theme = stored
+                  ? JSON.parse(stored)?.state?.theme
+                  : "light";
 
-                  document.documentElement.setAttribute(
-                    "data-theme",
-                    theme === "dark" ? "dark" : "light"
-                  );
-                } catch (e) {}
-              `,
-            }}
-          />
-        </head>
-        <body className={inter.className}>
+                document.documentElement.setAttribute(
+                  "data-theme",
+                  theme === "dark" ? "dark" : "light"
+                );
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
+      <body className={inter.className}>
         <QueryProvider>
           {children}
         </QueryProvider>
 
         {/* Render toaster outside of QueryProvider at the root level */}
         <Toaster />
-        </body>
-      </html>
+
+        <Script
+          src="https://checkout.razorpay.com/v1/checkout.js"
+          strategy="lazyOnload"
+        />
+      </body>
+    </html>
   );
 }

@@ -29,7 +29,7 @@ export default function SigningPage() {
         resolver: zodResolver(userSigninSchema),
         defaultValues: {
             email: "me.rafiulhoque@gmail.com",
-            password: "abcdef",
+            password: "Rafiul@3110",
         },
     });
 

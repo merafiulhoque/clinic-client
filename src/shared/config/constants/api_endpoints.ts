@@ -43,4 +43,11 @@ export const API_ENDPOINTS = {
     OWNER_GET_TODAYS_SCHEDULES: (clinicId: number | string) => `/api/v1/patient-module/${clinicId}/schedules`,
     OWNER_PATIENT_LOOKUP: (clinicId: number | string, query: string) =>
     `/api/v1/patient-module/${clinicId}/patient-lookup${query ? `?${query}` : ""}`,
+
+    CREATE_BOOKING_PAYMENT_ORDER: `/api/v1/payments/create-order`,
+    VERIFY_BOOKING_PAYMENT_SIGNATURE: `/api/v1/payments/verify-payment`,
+
+    GET_APPOINTMENTS_OTP: `/api/v1/appointments/get-otp`,
+    VERIFY_APPOINTMENTS_OTP: `/api/v1/appointments/verify-otp`,
+    VIEW_APPOINTMENT_STATUS:(appointmentId: string | number) => `/api/v1/appointments/${appointmentId}/status`
 } as const;

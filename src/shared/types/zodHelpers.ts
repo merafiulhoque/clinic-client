@@ -1,6 +1,16 @@
 import z  from "zod"
 import { medicalAbbreviations } from "../constants";
 
+import { ZodType } from "zod";
+
+export const validateSchema = <T extends ZodType>(
+    data: unknown,
+    schema: T
+) => {
+    return schema.safeParse(data)
+}
+
+
 export const emailSchema = z
     .string()
     .trim()

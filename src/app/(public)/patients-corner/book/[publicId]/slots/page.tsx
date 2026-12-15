@@ -2,31 +2,24 @@
 
 import { use, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
     ArrowLeft,
     Clock,
     CalendarCheck,
-    CheckCircle2,
     AlertCircle,
 } from "lucide-react";
 
 import { getSlotsAction, bookSlotAction } from "@/actions/public/booking";
-import {
-    BookingFormData,
-    bookingFormSchema,
-} from "@/shared/types/schemas";
+import { BookingFormData } from "@/shared/types/schemas";
 import { minutesToTime } from "@/shared/utils/formatTime";
 import { showToast } from "@/shared/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { useThemeStore } from "@/shared/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
-import { v4 as uuidv4 } from "uuid";
 import { PatientBookingForm } from "@/components/re-usables/PatientBookingForm";
-import { PublicSlot } from "@/shared/types";
+import { AppointmentPaymentOptions } from "@/components/re-usables/AppointmentPaymentOptions";
+import { AppointmentInfo, PublicSlot } from "@/shared/types";
 
 export default function ViewSlotsPage({
     params,
@@ -35,7 +28,6 @@ export default function ViewSlotsPage({
     params: Promise<{ publicId: string }>;
     searchParams: Promise<{ date: string }>;
 }) {
-    const router = useRouter();
     const { theme } = useThemeStore();
     const isDark = theme === "dark";
 
@@ -43,7 +35,8 @@ export default function ViewSlotsPage({
     const { date } = use(searchParams);
 
     const [selectedSlot, setSelectedSlot] = useState<PublicSlot | null>(null);
-    const [bookingSuccess, setBookingSuccess] = useState(false);
+    const [bookedAppointment, setBookedAppointment] =
+        useState<AppointmentInfo | null>(null);
 
     const {
         data: slots,
@@ -56,28 +49,18 @@ export default function ViewSlotsPage({
         enabled: !!date,
     });
 
-    const {
-        register,
-        handleSubmit,
-        setValue,
-        formState: { errors, isSubmitting },
-    } = useForm<BookingFormData>({
-        resolver: zodResolver(bookingFormSchema),
-        defaultValues: {
-            appointmentDate: date,
-            idempotencyKey: uuidv4(),
-        },
-    });
-
     const handleSlotSelect = (slot: PublicSlot) => {
         setSelectedSlot(slot);
-        setValue("scheduleId", slot.scheduleId);
     };
 
     const onSubmit = async (data: BookingFormData) => {
         try {
-            await bookSlotAction(data);
-            setBookingSuccess(true);
+            const response = await bookSlotAction(data);
+            setBookedAppointment(response as AppointmentInfo);
+            showToast({
+                text: "Slot reserved! Please complete your payment within 30 minutes.",
+                bgColor: "bg-amber-600",
+            });
         } catch (err: any) {
             showToast({
                 text: err.message || "Failed to book appointment",
@@ -86,116 +69,18 @@ export default function ViewSlotsPage({
         }
     };
 
-    // ===== Success State =====
-    if (bookingSuccess) {
+    // ===== Payment Options View =====
+    if (bookedAppointment) {
         return (
             <div
-                className={`relative min-h-screen transition-colors duration-500 ${
+                className={`min-h-screen px-4 py-10 transition-colors duration-500 ${
                     isDark ? "bg-black text-white" : "bg-[#fdfcfb] text-black"
                 }`}
             >
-                {/* Decor */}
-                <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <div
-                        className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-30 ${
-                            isDark ? "bg-emerald-500" : "bg-amber-200"
-                        }`}
-                    />
-                    <div
-                        className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 ${
-                            isDark ? "bg-amber-400" : "bg-indigo-300"
-                        }`}
-                    />
-                </div>
-
-                <div className="relative z-10 max-w-2xl mx-auto px-4 py-10">
-                    <div
-                        className={`rounded-2xl border shadow-xl p-8 sm:p-10 text-center animate-fade-slide-up ${
-                            isDark
-                                ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                                : "bg-white border-amber-200 shadow-indigo-500/5"
-                        }`}
-                    >
-                        <div
-                            className={`mx-auto w-20 h-20 rounded-full flex items-center justify-center mb-6 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-2 ring-emerald-500/40 text-emerald-400"
-                                    : "bg-indigo-50 ring-2 ring-indigo-500/30 text-indigo-500"
-                            }`}
-                        >
-                            <CheckCircle2 className="w-10 h-10" />
-                        </div>
-                        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
-                            Appointment{" "}
-                            <span
-                                className={`bg-clip-text text-transparent ${
-                                    isDark
-                                        ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                        : "bg-gradient-to-r from-indigo-500 to-amber-500"
-                                }`}
-                            >
-                                Confirmed!
-                            </span>
-                        </h1>
-                        <p className={`text-sm sm:text-base ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
-                            Your booking for{" "}
-                            <span className="font-semibold text-amber-500">
-                                {date}
-                            </span>{" "}
-                            at{" "}
-                            <span className="font-semibold text-amber-500">
-                                {minutesToTime(selectedSlot?.availableTime || 0)}
-                            </span>{" "}
-                            has been successfully confirmed.
-                        </p>
-
-                        <button
-                            onClick={() => router.push(APP_URLS.PATIENTS_CORNER)}
-                            className={`mt-8 inline-flex items-center justify-center gap-2 h-11 px-7 rounded-lg text-sm font-semibold
-                            transition-all duration-200 ease-out
-                            hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
-                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-                            ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
-                            }`}
-                        >
-                            Return to Search
-                        </button>
-                    </div>
-                </div>
+                <AppointmentPaymentOptions appointment={bookedAppointment} />
             </div>
         );
     }
-
-    // Shared styling helpers
-    const inputClass = (hasError?: boolean) =>
-        `peer flex h-12 w-full rounded-lg border-2 bg-transparent px-3 pt-5 pb-1 text-sm transition-all duration-200
-        focus:outline-none disabled:cursor-not-allowed disabled:opacity-50
-        ${
-            isDark
-                ? `border-zinc-700 text-white placeholder:text-transparent
-                   hover:border-zinc-500
-                   focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30
-                   ${hasError ? "border-red-500 focus:border-red-500 focus:ring-red-500/30" : ""}`
-                : `border-zinc-300 text-black placeholder:text-transparent
-                   hover:border-amber-400
-                   focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30
-                   ${hasError ? "border-red-500 focus:border-red-500 focus:ring-red-500/30" : ""}`
-        }`;
-
-    const labelClass = (hasError?: boolean) =>
-        `absolute left-3 top-1.5 text-[11px] font-medium transition-all duration-200 pointer-events-none
-        peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-sm peer-placeholder-shown:font-normal
-        peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-[11px] peer-focus:font-medium
-        ${
-            isDark
-                ? `text-zinc-500 peer-focus:text-emerald-400 peer-placeholder-shown:text-zinc-400
-                   ${hasError ? "peer-focus:text-red-400" : ""}`
-                : `text-zinc-500 peer-focus:text-indigo-600 peer-placeholder-shown:text-zinc-500
-                   ${hasError ? "peer-focus:text-red-500" : ""}`
-        }`;
 
     return (
         <div
@@ -226,7 +111,6 @@ export default function ViewSlotsPage({
 
             {/* ===== Content ===== */}
             <div className="relative z-10 max-w-2xl mx-auto px-4 py-8 sm:py-10 space-y-6">
-
                 {/* Back + Header */}
                 <div className="space-y-4 animate-fade-slide-up">
                     <Link

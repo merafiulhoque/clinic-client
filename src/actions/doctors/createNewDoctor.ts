@@ -9,6 +9,7 @@ import { cookies } from "next/headers";
 export async function createDoctorAction(data: CreateDoctorData) {
   const parsed = createDoctorSchema.safeParse(data);
   if (!parsed.success) {
+    console.log(parsed.error.flatten().fieldErrors)
     return { success: false, message: "Invalid form data provided" };
   }
 

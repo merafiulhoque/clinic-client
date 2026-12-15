@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Weekday } from "../constants";
 import { capitalizeWords, emailSchema, formatMedicalQualifications, nameSchema, optionalNameSchema, passwordSchema, titleCase, titleCaseSchema } from "./zodHelpers";
-import { Role } from ".";
+import { PaymentType, Role } from ".";
 
 // auth related schemas
 export const userSignupSchema = z.object({
@@ -66,7 +66,7 @@ export const createDoctorSchema = z.object({
         .string()
         .trim()
         .regex(/^\d+$/, "Experience must be a number")
-        .transform((value) => `${value} yrs`),
+        .transform((value) => `${value}`),
 
     registrationNo: z
         .string()
@@ -209,13 +209,19 @@ export const bookingFormSchema = z.object({
         .positive("Invalid schedule ID"),
 
     appointmentDate: z
-        .string()
-        .trim()
-        .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format")
-        .refine((date) => {
-            const parsed = new Date(`${date}T00:00:00`);
-            return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
-        }, "Invalid appointment date"),
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format")
+    .refine((date) => {
+        const [year, month, day] = date.split("-").map(Number);
+        const parsed = new Date(year, month - 1, day);
+
+        return (
+            parsed.getFullYear() === year &&
+            parsed.getMonth() === month - 1 &&
+            parsed.getDate() === day
+        );
+    }, "Invalid appointment date"),
 
     patientName: titleCaseSchema,
 
@@ -233,3 +239,34 @@ export const bookingFormSchema = z.object({
 
 export type BookingFormData = z.infer<typeof bookingFormSchema>;
 
+export const createPaymentOrderSchema = z.object({
+  appointmentId: z
+    .number(),
+  paymentType: z
+    .enum(PaymentType)
+})
+
+export type CreatePaymentOrderType = z.infer<typeof createPaymentOrderSchema>
+
+export const verifyPaymentSchema = z.object({
+    razorpay_order_id: z.string().min(1),
+    razorpay_payment_id: z.string().min(1),
+    razorpay_signature: z.string().min(1),
+});
+
+export type VerifyPaymentInput = z.infer<typeof verifyPaymentSchema>;
+
+export const getAppointmentsSchema = z.object({
+  phone: z.string().length(10),
+  name: z.string()
+})
+
+export type GetAppointmentsType = z.infer<typeof getAppointmentsSchema>
+
+
+export const verifyAppointmentOtpSchema = z.object({
+    uuid: z.string().min(1, "Session UUID is required"),
+    otp: z.string().regex(/^\d{6}$/, "Enter a valid 6-digit OTP"),
+});
+
+export type VerifyAppointmentOtpType = z.infer<typeof verifyAppointmentOtpSchema>;

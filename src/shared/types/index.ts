@@ -93,13 +93,17 @@ export interface PatientLookupParams {
     patientPhone?: string;
 }
 
-export type AppointmentResponse = {
-  id: number;
-  startTime: number;
-  endTime: number;
-  appointmentDate: Date;
-  doctorScheduleId: number;
-  status: string;
+export type AppointmentInfo = {
+    appointmentId: number;
+    patientName: string;
+    doctorName: string;
+    clinicName: string;
+    clinicLocation: string;
+    appointmentDate: string;
+    appointmentTime: string;
+    AppointmentStatus: AppointmentStatus;
+    doctorFees: number;
+    registrationFees: number;
 };
 
 
@@ -131,4 +135,78 @@ export type PublicDoctor = {
   doctorAdditionalQualification: string | null;
   doctorSpecialization: string | null;
   doctorClinics: PublicDoctorClinic[];
+};
+
+export enum PaymentType {
+  REGISTRATION_FEE="REGISTRATION_FEE",
+  DOCTOR_CUM_REGISTRATION_FEE="DOCTOR_CUM_REGISTRATION_FEE"
+}
+
+export interface RazorpayOrder {
+    id: string;
+    entity: string;
+    amount: number;
+    amount_paid: number;
+    amount_due: number;
+    currency: string;
+    receipt: string | null;
+    status: string;
+    attempts: number;
+    created_at: number;
+}
+
+
+export interface ConfirmedAppointmentCardProps {
+    appointment: AppointmentInfo;
+    paymentChoice?: PaymentType; // <-- Changed this
+    amountPaid?: number;
+    razorpayPaymentId?: string;
+    razorpayOrderId?: string;
+    backHref?: string;
+    backLabel?: string;
+}
+
+export interface ViewAppointments  {
+    appointmentDate: Date;
+    bookedOn: Date;
+    appointmentId: number;
+    doctorName: string;
+}
+
+
+export type ViewAppointmentStatusType = {
+    patientName: string;
+    patientPhone: string;
+    appointmentDate: Date;
+    appointmentTime: string;
+    isInQueue: boolean;
+    doctorName: string;
+    doctorQualification: string;
+    doctorAdditionalQualification: string | null;
+    doctorRegistrationNo: string;
+    doctorExperience: string | null;
+    doctorSpecialization: string | null;
+    paymentId: string | null;
+    paymentDate: Date | null;
+    paymentStatus: PaymentStatus;
+    paymentMode: PaymentMode;
+    paymentType: PaymentType;
+    paymentAmount: number;
+}
+
+export enum PaymentStatus {
+  CREATED= 'CREATED',
+  PENDING="PENDING",
+  SUCCESS= 'SUCCESS',
+}
+
+export enum PaymentMode {
+  CASH="CASH",
+  UPI="UPI"
+}
+
+export type AppointmentOtpResponse = {
+    otp: string;
+    validFor: number;
+    uuid: string;
 };
