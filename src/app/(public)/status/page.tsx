@@ -81,10 +81,12 @@ export default function AppointmentStatusPage() {
                 });
                 return;
             }
+
             setOtpSession({
                 otpData: result.data,
                 phone: variables.phone,
             });
+
             showToast({
                 text: `[DEV] OTP sent (valid for ${result.data.validFor} mins) — OTP: ${result.data.otp}`,
                 bgColor: "bg-emerald-600",
