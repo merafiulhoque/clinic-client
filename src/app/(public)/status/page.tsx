@@ -73,20 +73,21 @@ export default function AppointmentStatusPage() {
     // 1. Send OTP after validating name + phone
     const sendOtpMutation = useMutation({
         mutationFn: (data: GetAppointmentsType) => sendAppointmentOtpAction(data),
-        onSuccess: (otpData, variables) => {
+        onSuccess: (result, variables) => {
+            if (!result.success) {
+                showToast({
+                    text: result.message || "Failed to send OTP",
+                    bgColor: "bg-red-600",
+                });
+                return;
+            }
             setOtpSession({
-                otpData,
+                otpData: result.data,
                 phone: variables.phone,
             });
             showToast({
-                text: `[DEV] OTP sent (valid for ${otpData.validFor} mins) — OTP: ${otpData.otp}`,
+                text: `[DEV] OTP sent (valid for ${result.data.validFor} mins) — OTP: ${result.data.otp}`,
                 bgColor: "bg-emerald-600",
-            });
-        },
-        onError: (err: Error) => {
-            showToast({
-                text: err.message || "Failed to send OTP",
-                bgColor: "bg-red-600",
             });
         },
     });
