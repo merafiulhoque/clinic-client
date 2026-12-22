@@ -49,5 +49,11 @@ export const API_ENDPOINTS = {
 
     GET_APPOINTMENTS_OTP: `/api/v1/appointments/get-otp`,
     VERIFY_APPOINTMENTS_OTP: `/api/v1/appointments/verify-otp`,
-    VIEW_APPOINTMENT_STATUS:(appointmentId: string | number) => `/api/v1/appointments/${appointmentId}/status`
+    VIEW_APPOINTMENT_STATUS:(appointmentId: string | number) => `/api/v1/appointments/${appointmentId}/status`,
+
+    OWNER_GET_SCHEDULES: (clinicId: number, date: string) =>
+    `/api/v1/patient-module/${clinicId}/schedules?date=${encodeURIComponent(date)}`,
+
+    GET_PATIENT_QUEUE: (doctorScheduleId: number, date: string) =>
+    `/api/v1/patient-module/${doctorScheduleId}/patient-queue?date=${encodeURIComponent(date)}`,
 } as const;

@@ -1,7 +1,14 @@
-import { CalendarDays, Search, UserPlus } from "lucide-react";
+import { CalendarDays, Search, UserPlus, Users } from "lucide-react";
 import { APP_URLS } from "../../constants/urls";
 
+
 export const PATIENT_MODULE_FOR_OWNER = [
+    {
+        title: "View Queue",
+        description: "View Queues for Sitting Doctors",
+        href: `${APP_URLS.OWNER_DASHBOARD}/patient-module/queue`,
+        icon: Users
+    },
     {
         title: "View Appointments",
         description: "Manage today's queue and upcoming patient appointments",
