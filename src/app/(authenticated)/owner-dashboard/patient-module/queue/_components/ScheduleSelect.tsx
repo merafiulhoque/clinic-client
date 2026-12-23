@@ -14,11 +14,11 @@ interface ScheduleSelectProps {
 
 /**
  * Formats a schedule into a single-line label for the dropdown.
- * Example: "Dr. John Doe · Cardiology — 9:00 AM–5:00 PM"
+ * Example: "John Doe · Cardiology — 9:00 AM–5:00 PM"
  * Falls back gracefully if specialization is null.
  */
 function formatScheduleLabel(schedule: DoctorScheduleItem): string {
-    const name = `Dr. ${schedule.doctorInfo.name}`;
+    const name = `${schedule.doctorInfo.name}`;
     const specialization = schedule.doctorInfo.specialization?.trim();
     const timeRange = `${minutesToTime(schedule.startTime)}–${minutesToTime(
         schedule.endTime

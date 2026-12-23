@@ -96,7 +96,7 @@ function DoctorLookupCard({
                 </div>
                 <div className="min-w-0 flex-1">
                     <h3 className="font-semibold text-lg leading-tight truncate">
-                        Dr. {doctor.doctorName}
+                        {doctor.doctorName}
                     </h3>
                     <p
                         className={`text-xs mt-0.5 truncate ${

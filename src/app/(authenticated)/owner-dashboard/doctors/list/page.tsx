@@ -177,7 +177,7 @@ export default function DoctorsListPage() {
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <h3 className="font-semibold text-lg leading-tight truncate">
-                                        Dr. {doctor.fullName}
+                                        {doctor.fullName}
                                     </h3>
                                     <span
                                         className={`inline-block mt-1 font-mono text-[10px] px-1.5 py-0.5 rounded ring-1 truncate max-w-full ${

@@ -140,7 +140,7 @@ export function QueueView({
                             {copy.cardLabel}
                         </p>
                         <h2 className="text-base sm:text-lg font-bold tracking-tight mt-0.5 break-words">
-                            Dr. {doctorName}
+                            {doctorName}
                             {specialization ? (
                                 <span
                                     className={`ml-2 text-xs font-medium ${

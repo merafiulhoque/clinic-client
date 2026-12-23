@@ -179,7 +179,7 @@ export function AppointmentStatusReceipt({
                 amount: order.amount,
                 currency: order.currency,
                 name: "Clinic Appointment",
-                description: `Appointment #${appointmentId} with Dr. ${details.doctorName}`,
+                description: `Appointment #${appointmentId} with ${details.doctorName}`,
                 order_id: order.id,
                 prefill: {
                     name: details.patientName,
@@ -385,7 +385,7 @@ export function AppointmentStatusReceipt({
                     <DetailItem
                         icon={<Stethoscope />}
                         label="Doctor"
-                        value={`Dr. ${details.doctorName}`}
+                        value={`${details.doctorName}`}
                         isDark={isDark}
                     />
                     <DetailItem

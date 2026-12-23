@@ -420,7 +420,7 @@ export default function AppointmentStatusPage() {
                                                             <Stethoscope className="w-4 h-4" />
                                                         </div>
                                                         <span className="truncate">
-                                                            Dr. {item.doctorName}
+                                                            {item.doctorName}
                                                         </span>
                                                         <span
                                                             className={`font-mono text-[10px] px-1.5 py-0.5 rounded ring-1 ${

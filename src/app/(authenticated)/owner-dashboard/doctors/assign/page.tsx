@@ -168,7 +168,7 @@ export default function AssignDoctorPage() {
                     >
                         <div className="min-w-0">
                             <h3 className="text-lg font-semibold truncate">
-                                Assigning Dr. {selectedDoctor.fullName}
+                                Assigning {selectedDoctor.fullName}
                             </h3>
                             <p
                                 className={`text-xs font-mono mt-1 ${
@@ -363,7 +363,7 @@ export default function AssignDoctorPage() {
                                     </div>
                                     <div className="min-w-0">
                                         <h3 className="font-semibold text-lg leading-tight truncate">
-                                            Dr. {doctor.fullName}
+                                            {doctor.fullName}
                                         </h3>
                                         <span
                                             className={`inline-block mt-1 font-mono text-[10px] px-1.5 py-0.5 rounded ring-1 ${

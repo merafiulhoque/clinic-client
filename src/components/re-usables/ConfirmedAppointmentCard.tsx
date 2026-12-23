@@ -143,7 +143,7 @@ export function ConfirmedAppointmentCard({
                             }`}
                         >
                             <DetailItem icon={<User />} label="Patient Name" value={appointment.patientName} isDark={isDark} />
-                            <DetailItem icon={<Stethoscope />} label="Doctor" value={`Dr. ${appointment.doctorName}`} isDark={isDark} />
+                            <DetailItem icon={<Stethoscope />} label="Doctor" value={`${appointment.doctorName}`} isDark={isDark} />
                             <DetailItem icon={<Building2 />} label="Clinic" value={appointment.clinicName} isDark={isDark} />
                             <DetailItem icon={<MapPin />} label="Location" value={appointment.clinicLocation} isDark={isDark} />
                             <DetailItem icon={<Calendar />} label="Date" value={appointment.appointmentDate} isDark={isDark} />

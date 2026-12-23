@@ -387,7 +387,7 @@ export default function ViewAppointmentsPage() {
                                         <tr key={apt.appointmentId} className={`transition-colors ${isDark ? "hover:bg-zinc-800/50" : "hover:bg-amber-50/30"}`}>
                                             <td className={`p-4 font-mono text-xs ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>#{apt.appointmentId}</td>
                                             <td className={`p-4 font-medium ${isDark ? "text-white" : "text-black"}`}>{apt.patientName}</td>
-                                            <td className={`p-4 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Dr. {apt.doctorName}</td>
+                                            <td className={`p-4 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>{apt.doctorName}</td>
                                             <td className={`p-4 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                                                 {new Date(apt.appointmentDate).toLocaleDateString("en-IN")}
                                             </td>
@@ -420,7 +420,7 @@ export default function ViewAppointmentsPage() {
                                     <div className={`flex flex-col gap-1.5 text-sm border-t pt-3 ${isDark ? "border-emerald-500/10" : "border-amber-200/60"}`}>
                                         <div className="flex items-center gap-2">
                                             <Stethoscope className={`w-4 h-4 shrink-0 ${isDark ? "text-emerald-400" : "text-indigo-500"}`} />
-                                            <span className={isDark ? "text-zinc-300" : "text-zinc-700"}>Dr. {apt.doctorName}</span>
+                                            <span className={isDark ? "text-zinc-300" : "text-zinc-700"}>{apt.doctorName}</span>
                                         </div>
                                         <div className={`flex items-center gap-2 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                                             <CalendarDays className="w-4 h-4 shrink-0" />

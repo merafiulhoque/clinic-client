@@ -402,7 +402,7 @@ export default function PublicDoctorSearchPage() {
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <h2 className="text-lg sm:text-xl font-bold leading-tight truncate">
-                                                    Dr. {doctor.doctorName}
+                                                    {doctor.doctorName}
                                                 </h2>
                                                 <span
                                                     className={`inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ring-1 ${

@@ -6,6 +6,7 @@ interface ClinicMemberState {
   membersByClinic: Record<number, ClinicMemberSummary[]>;
   setMembers: (clinicId: number, members: ClinicMemberSummary[]) => void;
   clearMembers: (clinicId: number) => void;
+  clearAllMembers: () => void;
 }
 
 export const useClinicMemberStore = create<ClinicMemberState>((set) => ({
@@ -23,4 +24,8 @@ export const useClinicMemberStore = create<ClinicMemberState>((set) => ({
       delete newState[clinicId];
       return { membersByClinic: newState };
     }),
+    clearAllMembers: () => 
+      set(state => ({
+        membersByClinic: {}
+      }))
 }));

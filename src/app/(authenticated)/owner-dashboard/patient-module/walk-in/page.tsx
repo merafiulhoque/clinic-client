@@ -124,7 +124,7 @@ export default function WalkInAppointmentPage() {
                         }`}
                     >
                         <DetailRow label="Patient" value={bookingResult.patientName} isDark={isDark} />
-                        <DetailRow label="Doctor" value={`Dr. ${bookingResult.doctorName}`} isDark={isDark} />
+                        <DetailRow label="Doctor" value={`${bookingResult.doctorName}`} isDark={isDark} />
                         <DetailRow
                             label="Clinic"
                             value={`${bookingResult.clinicName} (${bookingResult.clinicLocation})`}
@@ -328,7 +328,7 @@ export default function WalkInAppointmentPage() {
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="text-base font-semibold truncate">
-                                                Dr. {getDoctorFullName(schedule)}
+                                                {getDoctorFullName(schedule)}
                                             </p>
                                             <span
                                                 className={`inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ring-1 ${

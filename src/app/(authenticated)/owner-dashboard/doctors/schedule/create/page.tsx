@@ -339,7 +339,7 @@ export default function CreateSchedulePage() {
                                                             <Stethoscope className="w-4 h-4" />
                                                         </div>
                                                         <span className="font-medium text-sm truncate">
-                                                            Dr. {doc.doctorName}
+                                                            {doc.doctorName}
                                                         </span>
                                                     </button>
                                                 ))}
@@ -374,7 +374,7 @@ export default function CreateSchedulePage() {
                             </div>
                             <div className="min-w-0">
                                 <p className="font-semibold truncate">
-                                    Scheduling for: Dr. {selectedDoctor.doctorName}
+                                    Scheduling for: {selectedDoctor.doctorName}
                                 </p>
                                 <p
                                     className={`text-xs truncate ${

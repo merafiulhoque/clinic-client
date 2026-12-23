@@ -140,7 +140,7 @@ export function AppointmentPaymentOptions({
                 amount: order.amount,
                 currency: order.currency,
                 name: appointment.clinicName,
-                description: `Appointment with Dr. ${appointment.doctorName}`,
+                description: `Appointment with ${appointment.doctorName}`,
                 order_id: order.id,
                 prefill: {
                     name: appointment.patientName,
@@ -242,7 +242,7 @@ export function AppointmentPaymentOptions({
                     }`}
                 >
                     <DetailItem icon={<User />} label="Patient" value={appointment.patientName} isDark={isDark} />
-                    <DetailItem icon={<Stethoscope />} label="Doctor" value={`Dr. ${appointment.doctorName}`} isDark={isDark} />
+                    <DetailItem icon={<Stethoscope />} label="Doctor" value={`${appointment.doctorName}`} isDark={isDark} />
                     <DetailItem icon={<Building2 />} label="Clinic" value={appointment.clinicName} isDark={isDark} />
                     <DetailItem icon={<MapPin />} label="Location" value={appointment.clinicLocation} isDark={isDark} />
                     <DetailItem icon={<Calendar />} label="Date" value={appointment.appointmentDate} isDark={isDark} />
