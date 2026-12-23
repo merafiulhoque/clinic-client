@@ -28,6 +28,7 @@ import { APP_URLS } from "@/shared/config/constants/urls";
 import { useThemeStore } from "@/shared/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 import { Weekday } from "@/shared/constants";
+import { ScheduleFormValues } from "@/shared/types";
 
 export default function CreateSchedulePage() {
     const { activeClinic, availableClinics } = useClinicStore();
@@ -45,7 +46,7 @@ export default function CreateSchedulePage() {
         reset,
         setError,
         formState: { errors },
-    } = useForm();
+    } = useForm<ScheduleFormValues>();
 
     const { data: allClinicsWithDoctors, isLoading } = useQuery({
         queryKey: ["all-assigned-doctors"],
@@ -74,8 +75,7 @@ export default function CreateSchedulePage() {
             });
         },
     });
-
-    const onSubmit = (formData: any) => {
+    const onSubmit = (formData: ScheduleFormValues) => {
         if (!selectedDoctor) return;
 
         const startTimeInMinutes = timeToMinutes(formData.startTimeStr);
@@ -92,17 +92,33 @@ export default function CreateSchedulePage() {
         const parsed = createScheduleSchema.safeParse(payload);
 
         if (!parsed.success) {
-            // 2. Map Zod errors below specific form fields
             parsed.error.issues.forEach((issue) => {
                 const path = issue.path[0];
-                if (path === "startTime") {
-                    setError("startTimeStr", { type: "manual", message: issue.message });
-                } else if (path === "endTime") {
-                    setError("endTimeStr", { type: "manual", message: issue.message });
-                } else {
-                    setError(path as string, { type: "manual", message: issue.message });
+
+                switch (path) {
+                    case "startTime":
+                        setError("startTimeStr", {
+                            type: "manual",
+                            message: issue.message,
+                        });
+                        break;
+
+                    case "endTime":
+                        setError("endTimeStr", {
+                            type: "manual",
+                            message: issue.message,
+                        });
+                        break;
+
+                    case "dayOfWeek":
+                        setError("dayOfWeek", {
+                            type: "manual",
+                            message: issue.message,
+                        });
+                        break;
                 }
             });
+
             return;
         }
 

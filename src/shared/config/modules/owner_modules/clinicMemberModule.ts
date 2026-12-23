@@ -1,5 +1,4 @@
 import { ArrowLeftRight, UserCog, UserPlus, Users } from "lucide-react";
-import icon from "lucide-react/icons/";
 
 export const CLINIC_MEMBER_MODULE_OPTIONS = [
   {

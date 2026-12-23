@@ -43,7 +43,7 @@ export async function createScheduleAction(data: CreateScheduleData) {
       headers: { Authorization: `Bearer ${token}` },
     });
     return { success: true, message: response };
-  } catch (error: any) {
-    return { success: false, message: error.message || "Failed to create schedule" };
+  } catch (error: unknown) {
+    return { success: false, message: error instanceof Error ? error.message : "Failed to create schedule" };
   }
 }

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, Eye, EyeOff, AlertCircle, LogIn, ArrowLeft } from "lucide-react";
 
@@ -15,7 +14,6 @@ import { APP_URLS } from "@/shared/config/constants/urls";
 import { useThemeStore } from "@/shared/stores/theme-store";
 
 export default function SigningPage() {
-    const router = useRouter();
     const { theme } = useThemeStore();
     const isDark = theme === "dark";
 

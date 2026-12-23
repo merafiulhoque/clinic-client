@@ -247,3 +247,9 @@ export interface PatientQueueItem {
   id: number;
   isInQueue: boolean;
 }
+
+export type ScheduleFormValues = {
+    dayOfWeek: Weekday;
+    startTimeStr: string;
+    endTimeStr: string;
+};

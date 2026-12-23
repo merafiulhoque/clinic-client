@@ -28,7 +28,7 @@ export async function createClinicMemberAction(data: MemberCreateData) {
     });
     
     return { success: true, message: response }; // Will return "member created" on success
-  } catch (error: any) {
-    return { success: false, message: error.message || "Failed to create clinic member" };
+  } catch (error: unknown) {
+    return { success: false, message: error instanceof Error ? error.message : "Failed to create clinic member" };
   }
 }

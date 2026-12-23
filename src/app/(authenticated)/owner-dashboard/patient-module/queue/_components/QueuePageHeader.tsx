@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, RefreshCw } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { useThemeStore } from "@/shared/stores/theme-store";
 import { RefreshButton } from "@/components/re-usables/RefreshButton";
 

@@ -1,8 +1,5 @@
 "use client";
-
-import Link from "next/link";
-import { ArrowLeft, FileQuestion, Home } from "lucide-react";
-import { APP_URLS } from "@/shared/config/constants/urls";
+import { ArrowLeft, FileQuestion } from "lucide-react";
 import { useThemeStore } from "@/shared/stores/theme-store";
 
 export default function NotFound() {

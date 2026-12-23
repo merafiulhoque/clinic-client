@@ -25,7 +25,7 @@ export const useClinicMemberStore = create<ClinicMemberState>((set) => ({
       return { membersByClinic: newState };
     }),
     clearAllMembers: () => 
-      set(state => ({
+      set(() => ({
         membersByClinic: {}
       }))
 }));

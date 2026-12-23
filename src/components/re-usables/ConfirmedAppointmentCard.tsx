@@ -10,11 +10,9 @@ import {
     Stethoscope,
     Building2,
     Printer,
-    ArrowLeft,
-    CreditCard,
 } from "lucide-react";
 
-import { AppointmentInfo, ConfirmedAppointmentCardProps, PaymentType } from "@/shared/types";
+import { ConfirmedAppointmentCardProps, PaymentType } from "@/shared/types";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { useThemeStore } from "@/shared/stores/theme-store";
 

@@ -22,8 +22,8 @@ export async function getUserClinicsAction(): Promise<UserClinicInfo[]> {
             },
         });
         return data;
-    } catch (error: any) {
-        throw new Error(error.message || "Failed to fetch clinic info");
+    } catch (error: unknown) {
+        throw new Error(error instanceof Error ? error.message : "Failed to fetch clinic info");
     }
 }
 

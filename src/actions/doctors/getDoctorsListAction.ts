@@ -23,7 +23,7 @@ export async function getDoctorsListAction(): Promise<DoctorListItem[]> {
     });
     
     return data;
-  } catch (error: any) {
-    throw new Error(error.message || "Failed to fetch doctors list");
+  } catch (error: unknown) {
+    throw new Error(error instanceof Error ? error.message : "Failed to fetch doctors list");
   }
 }

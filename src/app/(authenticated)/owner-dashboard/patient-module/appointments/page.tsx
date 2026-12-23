@@ -8,11 +8,9 @@ import {
     Calendar,
     CalendarDays,
     AlertCircle,
-    Loader2,
     ChevronLeft,
     ChevronRight,
     Clock,
-    User,
     Stethoscope,
 } from "lucide-react";
 

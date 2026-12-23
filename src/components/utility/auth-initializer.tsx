@@ -6,7 +6,7 @@ import { getMeAction } from "@/actions/auth/me";
 import FullScreenLoader from "@/components/ui/Loader";
 
 export function AuthInitializer({ children }: { children: React.ReactNode }) {
-    const { user, setUser, clearUser } = useAuthStore();
+    const { setUser, clearUser } = useAuthStore();
     const [initialized, setInitialized] = useState(false);
 
     useEffect(() => {

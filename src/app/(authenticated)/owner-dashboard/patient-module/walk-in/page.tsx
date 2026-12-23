@@ -8,7 +8,6 @@ import {
     CheckCircle2,
     Clock,
     CalendarDays,
-    CalendarCheck,
     AlertCircle,
     Stethoscope,
 } from "lucide-react";

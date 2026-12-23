@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Activity, Stethoscope, UserSquare2, Users } from "lucide-react";
+import { ArrowRight, Activity, Stethoscope, Users } from "lucide-react";
 
 import { useClinicStore } from "@/shared/stores/clinic-store";
 import { FALLBACK_ACCENT, MODULE_ACCENTS, MODULES } from "@/shared/config/modules/owner_modules/ownerMainModule";

@@ -61,8 +61,8 @@ function DoctorLookupCard({
         try {
             const response = await assignDoctorAction(data);
             setAssignMessage(response.message);
-        } catch (err: any) {
-            setAssignError(err.message || "Failed to assign doctor");
+        } catch (err: unknown) {
+            setAssignError(err instanceof Error ? err.message : "Failed to assign doctor");
         }
     };
 

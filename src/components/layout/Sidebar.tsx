@@ -35,6 +35,7 @@ export function Sidebar() {
 
     // Close mobile sheet on route change
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsMoreSheetOpen(false);
     }, [pathname]);
 

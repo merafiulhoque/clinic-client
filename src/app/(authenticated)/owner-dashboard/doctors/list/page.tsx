@@ -129,7 +129,7 @@ export default function DoctorsListPage() {
                     </div>
                     <h3 className="text-lg font-semibold mb-2">No doctors found</h3>
                     <p className={`text-sm mb-6 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
-                        You haven't registered any doctors yet. Add your first doctor to get started.
+                        You haven&apos;t registered any doctors yet. Add your first doctor to get started.
                     </p>
                     <Link
                         href={`${APP_URLS.OWNER_DASHBOARD}/doctors/add`}

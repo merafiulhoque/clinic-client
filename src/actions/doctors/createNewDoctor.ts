@@ -31,7 +31,7 @@ export async function createDoctorAction(data: CreateDoctorData) {
     
     // Returns "Doctor Created: ${newDoctorId}"
     return { success: true, message: response };
-  } catch (error: any) {
-    return { success: false, message: error.message || "Failed to add doctor" };
+  } catch (error: unknown) {
+    return { success: false, message: error instanceof Error ? error.message : "Failed to add doctor" };
   }
 }

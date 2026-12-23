@@ -305,7 +305,7 @@ export default function PatientLookupPage() {
                         />
                         <h3 className="text-base font-semibold mb-1">No matching patients</h3>
                         <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
-                            We couldn't find any patients matching your search criteria.
+                            We couldn&apos;t find any patients matching your search criteria.
                         </p>
                     </div>
                 ) : (

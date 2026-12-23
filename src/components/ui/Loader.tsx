@@ -3,6 +3,7 @@
 // src/shared/components/ui/full-screen-loader.tsx
 import { Loader2 } from "lucide-react";
 import { useThemeStore } from "@/shared/stores/theme-store";
+import Image from "next/image";
 
 interface FullScreenLoaderProps {
     message?: string;
@@ -48,7 +49,7 @@ export default function FullScreenLoader({ message = "Loading..." }: FullScreenL
                                 : "bg-white ring-2 ring-indigo-500/30"
                         }`}
                     >
-                        <img
+                        <Image
                             src="/favicon.ico"
                             alt="Clinic Logo"
                             className="h-10 w-10 rounded object-contain"

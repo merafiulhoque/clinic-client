@@ -58,7 +58,9 @@ export default function PublicDoctorSearchPage() {
 
     const onSubmit = (data: SearchFormData) => {
         const cleanedData = Object.fromEntries(
-            Object.entries(data).filter(([_, v]) => v !== "" && v !== undefined)
+            Object.entries(data).filter(
+                (entry) => entry[1] !== "" && entry[1] !== undefined
+            )
         ) as SearchFormData;
 
         setSearchParams({ ...cleanedData, page: 1, limit: 20 });

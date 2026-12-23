@@ -29,7 +29,7 @@ export async function assignDoctorAction(data: AssignDoctorToClinicData) {
     });
     
     return { success: true, message: response };
-  } catch (error: any) {
-    return { success: false, message: error.message || "Failed to assign doctor" };
+  } catch (error: unknown) {
+    return { success: false, message: error instanceof Error ? error.message : "Failed to assign doctor" };
   }
 }

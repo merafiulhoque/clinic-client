@@ -49,9 +49,9 @@ export default function PasswordResetLinkPage() {
         try {
             const message = await requestPasswordResetLinkAction(data.email);
             setResponseMessage(message);
-        } catch (err: any) {
+        } catch (err: unknown) {
             showToast({
-                text: err.message || "Failed to send password reset link",
+                text: err instanceof Error ? err.message : "Failed to send password reset link",
                 bgColor: "bg-red-600",
             });
         }

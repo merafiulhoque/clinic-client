@@ -2,7 +2,7 @@
 
 import { use, useState } from "react";
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
@@ -51,7 +51,7 @@ export default function PasswordResetPage({
     const {
         register,
         handleSubmit,
-        watch,
+        control,
         formState: { errors, isSubmitting },
     } = useForm<ResetPasswordFormValues>({
         resolver: zodResolver(resetPasswordFormSchema),
@@ -62,18 +62,22 @@ export default function PasswordResetPage({
     });
 
     // Live match indicator
-    const watchedPassword = watch("password");
-    const watchedConfirm = watch("confirmPassword");
+    const [watchedPassword, watchedConfirm] = useWatch({
+        control,
+        name: ["password", "confirmPassword"],
+    });
+
     const bothFilled = !!(watchedPassword && watchedConfirm);
-    const passwordsMatch = bothFilled && watchedPassword === watchedConfirm;
+    const passwordsMatch =
+        bothFilled && watchedPassword === watchedConfirm;
 
     const onSubmit = async (data: ResetPasswordFormValues) => {
         try {
             const message = await resetPasswordAction(uuid, data.password);
             setSuccessMessage(message || "Password updated successfully.");
-        } catch (err: any) {
+        } catch (err: unknown) {
             showToast({
-                text: err.message || "Failed to reset password",
+                text: err instanceof Error ? err.message : "Failed to reset password",
                 bgColor: "bg-red-600",
             });
         }

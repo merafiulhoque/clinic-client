@@ -22,7 +22,7 @@ export async function getMeAction(): Promise<AuthUser | null> {
       },
     });
     return user;
-  } catch (error) {
+  } catch {
     return null;
   }
 }

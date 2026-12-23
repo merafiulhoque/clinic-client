@@ -34,8 +34,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
     const {
         data: schedules,
         isLoading,
-        isError,
-        error,
+        isError
     } = useQuery({
         queryKey: ["doctor-schedule", publicId],
         queryFn: () => getDoctorScheduleAction(publicId),

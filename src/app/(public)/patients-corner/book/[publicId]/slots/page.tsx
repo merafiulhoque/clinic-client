@@ -61,9 +61,9 @@ export default function ViewSlotsPage({
                 text: "Slot reserved! Please complete your payment within 30 minutes.",
                 bgColor: "bg-amber-600",
             });
-        } catch (err: any) {
+        } catch (err: unknown) {
             showToast({
-                text: err.message || "Failed to book appointment",
+                text: err instanceof Error ? err.message : "Failed to book appointment",
                 bgColor: "bg-red-600",
             });
         }

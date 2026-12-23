@@ -30,8 +30,8 @@ export async function createClinicAction(data: ClinicCreateData) {
         });
 
         return { success: true, message: response };
-    } catch (error: any) {
+    } catch (error: unknown) {
         // The api utility parses the { error: "msg" } JSON and throws it
-        return { success: false, message: error.message || "Failed to create clinic" };
+        return { success: false, message: error instanceof Error ? error.message : "Failed to create clinic" };
     }
 }

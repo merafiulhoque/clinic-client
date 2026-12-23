@@ -219,7 +219,7 @@ export default function CreateClinicPage() {
                                 className={inputClass(!!errors.ownerName)}
                             />
                             <label htmlFor="ownerName" className={labelClass(!!errors.ownerName)}>
-                                Owner's Name <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                Owner&apos;s Name <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
                             </label>
                         </div>
                         {errors.ownerName ? (

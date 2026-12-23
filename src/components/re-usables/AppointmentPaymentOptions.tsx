@@ -21,25 +21,15 @@ import { verifyPaymentAction } from "@/actions/payment/verifyPayment";
 import { createOrderAction } from "@/actions/payment/createOrder";
 import { ConfirmedAppointmentCard } from "./ConfirmedAppointmentCard";
 import { useThemeStore } from "@/shared/stores/theme-store";
+import { isRazorpayOrderResponse, RazorpayCheckoutOptions, RazorpayFailureResponse, RazorpayInstance, RazorpayOrderResponse, RazorpaySuccessResponse } from "@/shared/types/razorpayTypes";
 
-interface RazorpayOrderResponse {
-    id: string;
-    amount: number;
-    currency: string;
-}
 
-interface RazorpaySuccessResponse {
-    razorpay_order_id: string;
-    razorpay_payment_id: string;
-    razorpay_signature: string;
-}
 
 declare global {
     interface Window {
-        Razorpay: new (options: Record<string, unknown>) => {
-            open: () => void;
-            on: (event: string, handler: (response: any) => void) => void;
-        };
+        Razorpay: new (
+            options: RazorpayCheckoutOptions
+        ) => RazorpayInstance;
     }
 }
 
@@ -106,16 +96,30 @@ export function AppointmentPaymentOptions({
     // 2. Create Razorpay order on backend & launch checkout.js
     const createOrderMutation = useMutation({
         mutationFn: async (): Promise<RazorpayOrderResponse> => {
-            const res: any = await createOrderAction({
+            const res: unknown = await createOrderAction({
                 appointmentId: appointment.appointmentId,
                 paymentType: selectedChoice,
             });
 
-            if (res && typeof res === "object" && res.success === false) {
-                throw new Error(res.message || "Invalid payment order request");
+            if (
+            typeof res === "object" &&
+            res !== null &&
+            "success" in res &&
+            res.success === false
+            ) {
+            const message =
+                "message" in res && typeof res.message === "string"
+                ? res.message
+                : "Invalid payment order request";
+
+            throw new Error(message);
             }
 
-            return res as RazorpayOrderResponse;
+            if (!isRazorpayOrderResponse(res)) {
+            throw new Error("Invalid Razorpay order response");
+            }
+
+            return res;
         },
         onSuccess: (order) => {
             if (typeof window === "undefined" || !window.Razorpay) {
@@ -154,7 +158,7 @@ export function AppointmentPaymentOptions({
                 },
             });
 
-            rzp.on("payment.failed", (response: any) => {
+            rzp.on("payment.failed", (response: RazorpayFailureResponse) => {
                 showToast({
                     text:
                         response?.error?.description ||

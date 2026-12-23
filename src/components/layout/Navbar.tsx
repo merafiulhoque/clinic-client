@@ -15,6 +15,7 @@ import { useAuthStore } from "@/shared/stores/auth-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { useThemeStore } from "@/shared/stores/theme-store";
 import { formatClinicName } from "@/shared/utils/formatClinicName";
+import Image from "next/image";
 
 export function Navbar() {
     const router = useRouter();
@@ -34,6 +35,7 @@ export function Navbar() {
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setMounted(true);
 
         function handleClickOutside(event: MouseEvent) {
@@ -76,7 +78,7 @@ export function Navbar() {
             {/* ===== Left: Logo + Clinic Dropdown ===== */}
             <div className="flex items-center gap-3 sm:gap-6 min-w-0">
                 {/* Logo */}
-                <img
+                <Image
                     src="/favicon.ico"
                     alt="Clinic Logo"
                     className={`w-8 h-8 rounded-md object-contain shrink-0 ring-1 transition-all duration-200 hover:scale-105 ${
