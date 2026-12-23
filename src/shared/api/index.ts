@@ -1,4 +1,3 @@
-// src/shared/lib/api/index.ts
 import { RequestOptions } from "@/shared/types";
 
 export async function api<T>(
@@ -7,7 +6,7 @@ export async function api<T>(
         method = "GET",
         body,
         credentials = "omit",
-        headers = {}
+        headers = {},
     }: RequestOptions = {}
 ): Promise<T> {
     const baseUrl = process.env.API_BASE_URL;
@@ -28,32 +27,67 @@ export async function api<T>(
         ...(body !== undefined && method !== "GET"
             ? { body: JSON.stringify(body) }
             : {}),
-        cache: "no-store"
+        cache: "no-store",
     });
-    const contentType = res.headers.get("content-type");
-
-    // Handle non-2xx backend error responses by throwing an Error
-    if (!res.ok) {
-        let errorMessage = "Something went wrong";
-        if (contentType && contentType.includes("application/json")) {
-            const errorData = await res.json();
-            // Extract the error message from your backend's { error: "msg" } format
-            errorMessage = errorData.error || errorMessage;
-        } else {
-            errorMessage = await res.text();
-        }
-        throw new Error(errorMessage);
-    }
 
     if (res.status === 204) {
-        return undefined as T
+        if (!res.ok) {
+            throw new Error("Something went wrong. Please try again.");
+        }
+
+        return undefined as T;  
     }
 
-    // Handle 2xx success responses by returning the raw data
-    if (contentType && contentType.includes("application/json")) {
-        return (await res.json()) as T;
-    } else {
-        // Handle plain text success responses
-        return (await res.text()) as unknown as T;
+
+    const contentType = res.headers.get("content-type") ?? "";
+
+    // Error responses must follow { error: "message" }.
+    if (!res.ok) {
+        if(res.status === 404){
+            throw new Error("Resource not found")
+        }
+
+        if (contentType.includes("application/json")) {
+            const errorData = await res.json().catch(() => null);
+
+            throw new Error(
+                typeof errorData?.error === "string"
+                    ? errorData.error
+                    : "Something went wrong. Please try again."
+            );
+        }
+
+        console.error("Unexpected non-JSON API error response", {
+            endpoint,
+            status: res.status,
+            contentType,
+        });
+
+        throw new Error("Server temporarily unavailable. Please try again later.");
     }
+
+    // Successful JSON response.
+    if (contentType.includes("application/json")) {
+        return (await res.json()) as T;
+    }
+
+    // Successful text response.
+    const text = await res.text();
+
+    // Detect unexpected Cloudflare challenge HTML.
+    const isCloudflareChallenge =
+        /^\s*(<!doctype\s+html|<html\b)/i.test(text) &&
+        (/Just a moment/i.test(text) ||
+            /challenges\.cloudflare\.com|cf-chl-/i.test(text));
+
+    if (isCloudflareChallenge) {
+        console.error("Cloudflare challenge returned by API", {
+            endpoint,
+            status: res.status,
+        });
+
+        throw new Error("Server temporarily unavailable. Please try again later.");
+    }
+
+    return text as unknown as T;
 }
