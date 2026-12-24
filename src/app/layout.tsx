@@ -25,23 +25,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const stored = localStorage.getItem("clinic-theme-storage");
-                const theme = stored
-                  ? JSON.parse(stored)?.state?.theme
-                  : "light";
+        <Script id="theme-initialization" strategy="beforeInteractive">
+          {`
+            try {
+              const stored = localStorage.getItem("clinic-theme-storage");
+              const theme = stored
+                ? JSON.parse(stored)?.state?.theme
+                : "light";
 
-                document.documentElement.setAttribute(
-                  "data-theme",
-                  theme === "dark" ? "dark" : "light"
-                );
-              } catch (e) {}
-            `,
-          }}
-        />
+              document.documentElement.setAttribute(
+                "data-theme",
+                theme === "dark" ? "dark" : "light"
+              );
+            } catch (e) {}
+          `}
+        </Script>
       </head>
       <body className={inter.className}>
         <QueryProvider>

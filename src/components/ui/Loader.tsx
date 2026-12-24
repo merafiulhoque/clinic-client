@@ -52,6 +52,8 @@ export default function FullScreenLoader({ message = "Loading..." }: FullScreenL
                         <Image
                             src="/favicon.ico"
                             alt="Clinic Logo"
+                            width={40}
+                            height={40}
                             className="h-10 w-10 rounded object-contain"
                         />
                     </div>

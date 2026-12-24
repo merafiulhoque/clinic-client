@@ -65,9 +65,6 @@ export default function PatientQueuePage() {
                 selectedSchedule!.date
             ),
         enabled: selectedSchedule !== null,
-        // Layer 2 — cross-device sync via polling
-        refetchInterval: 10_000,
-        refetchIntervalInBackground: false,
     });
 
     const handleDateChange = (nextDate: string) => {

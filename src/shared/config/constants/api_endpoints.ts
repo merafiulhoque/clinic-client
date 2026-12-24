@@ -1,59 +1,75 @@
 export const API_ENDPOINTS = {
+    // Authentication
     AUTH: {
         SIGN_UP: "/api/v1/auth/signup",
         SIGN_IN: "/api/v1/auth/signin",
         SIGN_OUT: "/api/v1/auth/signout",
         ME: "/api/v1/auth/me",
         GET_PASSWORD_LINK: "/api/v1/auth/password-reset-link",
-        PASSWORD_RESET: "/api/v1/auth/password-reset"
+        PASSWORD_RESET: "/api/v1/auth/password-reset",
     },
+
+    // Clinics and clinic members
     CLINIC: {
         CREATE: "/api/v1/clinic/create",
         GET_INFO: "/api/v1/clinic/get-info",
-        GET_STAT: (clinicId: number | string) => `/api/v1/clinic/${clinicId}/get-stat`
+        GET_STAT: (clinicId: number | string) =>
+            `/api/v1/clinic/${clinicId}/get-stat`,
     },
     CLINIC_MEMBER: {
         CREATE: "/api/v1/member/create",
-        MEMBERS: (clinicId: number)=> `/api/v1/member/${clinicId}/members`
+        MEMBERS: (clinicId: number) => `/api/v1/member/${clinicId}/members`,
     },
+
+    // Doctors and schedules
     DOCTOR: {
         CREATE: "/api/v1/doctor/create",
         GET_LIST: "/api/v1/doctor/get-list",
-        ALL: "/api/v1/doctor/all-doctors-lookup"
+        ALL: "/api/v1/doctor/all-doctors-lookup",
+    },
+    DOCTOR_CLINIC: {
+        ASSIGN: "/api/v1/doctor-clinic/assign",
+        CLINICS_AND_DOCTORS: "/api/v1/doctor-clinic/all",
     },
     SCHEDULE: {
         CREATE: "/api/v1/schedule/create",
     },
-    DOCTOR_CLINIC: {
-        ASSIGN: "/api/v1/doctor-clinic/assign",
-        CLINICS_AND_DOCTORS: "/api/v1/doctor-clinic/all"
-    },
+
+    // Public doctor search and booking
     PUBLIC: {
         VIEW_DOCTORS: "/api/v1/public-corner/view-doctors",
         BOOK_SLOT: "/api/v1/public-corner/book-slot",
-        // Dynamic path helpers for doctorClinicId parameters
         GET_SCHEDULE: (doctorClinicId: number | string) =>
             `/api/v1/public-corner/${doctorClinicId}/schedule`,
         GET_SLOTS: (doctorClinicId: number | string) =>
             `/api/v1/public-corner/${doctorClinicId}/slots`,
     },
 
-    OWNER_VIEW_APPOINTMENTS: (clinicId: string | number, query: string ) => `/api/v1/patient-module/${clinicId}/appointments?${query}`,
-    OWNER_WALKING_PATIENT_REGISTRATION: `/api/v1/patient-module/walkin-patient-registration`,
-    OWNER_GET_TODAYS_SCHEDULES: (clinicId: number | string) => `/api/v1/patient-module/${clinicId}/schedules`,
+    // Owner patient management
+    OWNER_VIEW_APPOINTMENTS: (
+        clinicId: string | number,
+        query: string
+    ) => `/api/v1/patient-module/${clinicId}/appointments?${query}`,
+    OWNER_WALKING_PATIENT_REGISTRATION:
+        "/api/v1/patient-module/walkin-patient-registration",
+    OWNER_GET_TODAYS_SCHEDULES: (clinicId: number | string) =>
+        `/api/v1/patient-module/${clinicId}/schedules`,
     OWNER_PATIENT_LOOKUP: (clinicId: number | string, query: string) =>
-    `/api/v1/patient-module/${clinicId}/patient-lookup${query ? `?${query}` : ""}`,
-
-    CREATE_BOOKING_PAYMENT_ORDER: `/api/v1/payments/create-order`,
-    VERIFY_BOOKING_PAYMENT_SIGNATURE: `/api/v1/payments/verify-payment`,
-
-    GET_APPOINTMENTS_OTP: `/api/v1/appointments/get-otp`,
-    VERIFY_APPOINTMENTS_OTP: `/api/v1/appointments/verify-otp`,
-    VIEW_APPOINTMENT_STATUS:(appointmentId: string | number) => `/api/v1/appointments/${appointmentId}/status`,
-
+        `/api/v1/patient-module/${clinicId}/patient-lookup${
+            query ? `?${query}` : ""
+        }`,
     OWNER_GET_SCHEDULES: (clinicId: number, date: string) =>
-    `/api/v1/patient-module/${clinicId}/schedules?date=${encodeURIComponent(date)}`,
-
+        `/api/v1/patient-module/${clinicId}/schedules?date=${encodeURIComponent(date)}`,
     GET_PATIENT_QUEUE: (doctorScheduleId: number, date: string) =>
-    `/api/v1/patient-module/${doctorScheduleId}/patient-queue?date=${encodeURIComponent(date)}`,
+        `/api/v1/patient-module/${doctorScheduleId}/patient-queue?date=${encodeURIComponent(date)}`,
+
+    // Payments
+    CREATE_BOOKING_PAYMENT_ORDER: "/api/v1/payments/create-order",
+    VERIFY_BOOKING_PAYMENT_SIGNATURE: "/api/v1/payments/verify-payment",
+
+    // Appointment status and verification
+    GET_APPOINTMENTS_OTP: "/api/v1/appointments/get-otp",
+    VERIFY_APPOINTMENTS_OTP: "/api/v1/appointments/verify-otp",
+    VIEW_APPOINTMENT_STATUS: (appointmentId: string | number) =>
+        `/api/v1/appointments/${appointmentId}/status`,
 } as const;

@@ -157,7 +157,7 @@ export default function WalkInAppointmentPage() {
                             Book Another Walk-In
                         </button>
                         <Link
-                            href={`${APP_URLS.OWNER_DASHBOARD}/patient-module/appointments`}
+                            href={APP_URLS.OWNER_VIEW_APPOINTMENTS}
                             className={`flex-1 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg text-sm font-semibold
                             transition-all duration-200 ease-out
                             hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]

@@ -10,7 +10,6 @@ export const createOrderAction = async (
     data: unknown
 ): Promise<RazorpayOrder> => {
     const parsed = validateSchema(data, createPaymentOrderSchema);
-    console.log(parsed.error?.flatten().fieldErrors)
     if (!parsed.success) {
         throw new Error("Invalid input provided");
     }

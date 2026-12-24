@@ -81,6 +81,8 @@ export function Navbar() {
                 <Image
                     src="/favicon.ico"
                     alt="Clinic Logo"
+                    height={32}
+                    width={32}
                     className={`w-8 h-8 rounded-md object-contain shrink-0 ring-1 transition-all duration-200 hover:scale-105 ${
                         isDark ? "ring-emerald-500/30" : "ring-amber-300/60"
                     }`}

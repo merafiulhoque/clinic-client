@@ -490,7 +490,7 @@ export default function PublicDoctorSearchPage() {
                                                         </div>
 
                                                         <Link
-                                                            href={APP_URLS.VIEW_SCHEDULE(
+                                                            href={APP_URLS.BOOK_APPOINTMENT(
                                                                 clinic.doctorClinicId
                                                             )}
                                                             className={`group inline-flex items-center justify-center gap-1.5 w-full h-9 px-3 rounded-lg text-xs font-semibold border
