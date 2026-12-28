@@ -210,8 +210,8 @@ export default function CreateSchedulePage() {
                         <span
                             className={`bg-clip-text text-transparent ${
                                 isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                    ? "bg-linear-to-r from-emerald-400 to-amber-300"
+                                    : "bg-linear-to-r from-indigo-500 to-amber-500"
                             }`}
                         >
                             Schedule
@@ -249,7 +249,7 @@ export default function CreateSchedulePage() {
                                     : "text-zinc-600 hover:text-indigo-600 hover:bg-indigo-50"
                             }`}
                         >
-                            Only for {activeClinic.clinicName}
+                            Only for {activeClinic.clinicName} - {activeClinic.clinicLocation}
                         </button>
                         <button
                             type="button"
