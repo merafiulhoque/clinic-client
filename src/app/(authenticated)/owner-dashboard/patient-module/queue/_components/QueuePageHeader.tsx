@@ -27,7 +27,7 @@ export function QueuePageHeader({
     return (
         <div
             className={`flex flex-col gap-4 pb-5 border-b animate-fade-slide-up ${
-                isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                "border-border-subtle"
             }`}
         >
             {/* ===== Top: Title + Subtitle ===== */}
@@ -36,9 +36,7 @@ export function QueuePageHeader({
                     Patient{" "}
                     <span
                         className={`bg-clip-text text-transparent ${
-                            isDark
-                                ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                            "bg-gradient-to-r from-gradient-from to-gradient-to"
                         }`}
                     >
                         Queue
@@ -46,7 +44,7 @@ export function QueuePageHeader({
                 </h1>
                 <p
                     className={`text-xs sm:text-sm ${
-                        isDark ? "text-zinc-400" : "text-zinc-600"
+                        "text-muted-foreground"
                     }`}
                 >
                     Select a date to load clinic schedules and open a doctor&apos;s queue.
@@ -60,12 +58,12 @@ export function QueuePageHeader({
                     <label
                         htmlFor="queue-date"
                         className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] mb-1.5 ${
-                            isDark ? "text-zinc-400" : "text-zinc-500"
+                            "text-foreground-tertiary"
                         }`}
                     >
                         <Calendar
                             className={`h-3.5 w-3.5 ${
-                                isDark ? "text-emerald-400" : "text-indigo-500"
+                                "text-accent-medium"
                             }`}
                         />
                         Date

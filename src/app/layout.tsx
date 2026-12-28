@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css"; // Assuming you have standard Tailwind globals
 
 import { QueryProvider } from "@/shared/state-management/providers/query-provider";
+import { ThemeProvider } from "@/shared/state-management/providers/theme-provider";
 import { Toaster } from "@/components/ui/Toaster";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -42,12 +43,14 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={inter.className}>
-        <QueryProvider>
-          {children}
-        </QueryProvider>
+        <ThemeProvider>
+          <QueryProvider>
+            {children}
+          </QueryProvider>
 
-        {/* Render toaster outside of QueryProvider at the root level */}
-        <Toaster />
+          {/* Render toaster outside of QueryProvider at the root level */}
+          <Toaster />
+        </ThemeProvider>
 
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"

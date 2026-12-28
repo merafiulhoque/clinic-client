@@ -23,7 +23,7 @@ export default function SectionHeader({
                 </span>
                 <h3
                     className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${
-                        isDark ? "text-zinc-400" : "text-zinc-600"
+                        "text-muted-foreground"
                     }`}
                 >
                     {title}

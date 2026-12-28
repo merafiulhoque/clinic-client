@@ -167,23 +167,19 @@ export function AppointmentOtpModal({
         >
             <div
                 className={`relative w-full max-w-md rounded-2xl border shadow-2xl p-6 sm:p-7 animate-fade-slide-up transition-colors duration-300 ${
-                    isDark
-                        ? "bg-zinc-900 border-emerald-500/20 shadow-emerald-500/10 text-white"
-                        : "bg-white border-amber-200 shadow-indigo-500/10 text-black"
+                    "bg-surface-solid border-border shadow-card-hover text-foreground"
                 }`}
             >
                 {/* ===== Header ===== */}
                 <div
                     className={`flex items-start justify-between gap-3 border-b pb-4 mb-5 ${
-                        isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                        "border-border-subtle"
                     }`}
                 >
                     <div className="flex items-start gap-3">
                         <div
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                    : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                                "bg-accent-soft ring-accent-border text-accent"
                             }`}
                         >
                             <ShieldCheck className="h-5 w-5" />
@@ -194,7 +190,7 @@ export function AppointmentOtpModal({
                             </h2>
                             <p
                                 className={`text-xs mt-0.5 truncate ${
-                                    isDark ? "text-zinc-400" : "text-zinc-600"
+                                    "text-muted-foreground"
                                 }`}
                             >
                                 Enter the 6-digit code sent to{" "}
@@ -209,9 +205,7 @@ export function AppointmentOtpModal({
                         disabled={verifyOtpMutation.isPending}
                         aria-label="Close modal"
                         className={`p-2 rounded-lg transition-colors shrink-0 disabled:opacity-50 ${
-                            isDark
-                                ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-50"
+                            "text-foreground-tertiary hover:text-accent-hover hover:bg-accent-soft"
                         }`}
                     >
                         <X className="h-4 w-4" />
@@ -225,7 +219,7 @@ export function AppointmentOtpModal({
                         <label
                             htmlFor="otp-box-0"
                             className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                                isDark ? "text-zinc-400" : "text-zinc-500"
+                                "text-foreground-tertiary"
                             }`}
                         >
                             6-Digit OTP
@@ -234,9 +228,7 @@ export function AppointmentOtpModal({
                             className={`inline-flex items-center gap-1 font-mono text-xs font-semibold ${
                                 isExpired
                                     ? "text-red-500"
-                                    : isDark
-                                    ? "text-amber-400"
-                                    : "text-amber-600"
+                                    : "text-warning"
                             }`}
                         >
                             <Clock className="h-3.5 w-3.5" />
@@ -304,9 +296,7 @@ export function AppointmentOtpModal({
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                         }`}
                     >
                         {verifyOtpMutation.isPending ? (

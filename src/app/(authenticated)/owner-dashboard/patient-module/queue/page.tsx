@@ -141,9 +141,7 @@ export default function PatientQueuePage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -163,14 +161,12 @@ export default function PatientQueuePage() {
             {schedulesQuery.isLoading ? (
                 <div
                     className={`rounded-xl border p-4 ${
-                        isDark
-                            ? "bg-zinc-900/40 border-emerald-500/20"
-                            : "bg-amber-50/40 border-amber-200"
+                        isDark ? "bg-zinc-900/40 border-border" : "bg-amber-50/40 border-border"
                     }`}
                 >
                     <div
                         className={`h-10 w-full rounded-lg animate-pulse ${
-                            isDark ? "bg-zinc-800" : "bg-zinc-200"
+                            "bg-surface-neutral-soft"
                         }`}
                     />
                 </div>

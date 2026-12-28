@@ -123,9 +123,7 @@ export default function AssignDoctorPage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -137,15 +135,13 @@ export default function AssignDoctorPage() {
                         Assign{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                "bg-gradient-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Doctor
                         </span>
                     </h1>
-                    <p className={`text-sm mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-sm mt-1 text-muted-foreground`}>
                         Link registered doctors to your clinics and set their consultation fees.
                     </p>
                 </div>
@@ -155,15 +151,13 @@ export default function AssignDoctorPage() {
             {selectedDoctor ? (
                 <div
                     className={`max-w-xl rounded-2xl border shadow-xl p-5 sm:p-6 animate-fade-slide-up ${
-                        isDark
-                            ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                            : "bg-white border-amber-200 shadow-indigo-500/5"
+                        "bg-surface border-border shadow-card"
                     }`}
                 >
                     {/* Selected Doctor Header */}
                     <div
                         className={`flex items-start justify-between gap-3 border-b pb-4 mb-6 ${
-                            isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                            "border-border-subtle"
                         }`}
                     >
                         <div className="min-w-0">
@@ -172,7 +166,7 @@ export default function AssignDoctorPage() {
                             </h3>
                             <p
                                 className={`text-xs font-mono mt-1 ${
-                                    isDark ? "text-zinc-500" : "text-zinc-500"
+                                    "text-zinc-500"
                                 }`}
                             >
                                 ID: {selectedDoctor.doctorId}
@@ -186,9 +180,7 @@ export default function AssignDoctorPage() {
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             disabled:opacity-50 disabled:pointer-events-none
                             ${
-                                isDark
-                                    ? "border-zinc-700 text-zinc-400 hover:border-red-500/50 hover:text-red-300 hover:bg-red-500/10 focus-visible:ring-red-400 focus-visible:ring-offset-zinc-900"
-                                    : "border-zinc-300 text-zinc-600 hover:border-red-400 hover:text-red-600 hover:bg-red-50 focus-visible:ring-red-500 focus-visible:ring-offset-white"
+                                isDark ? "border-border-control text-muted-foreground hover:border-red-500/50 hover:text-danger-hover hover:bg-danger-surface focus-visible:ring-red-400 focus-visible:ring-offset-action-offset" : "border-border-control text-muted-foreground hover:border-red-400 hover:text-danger-hover hover:bg-danger-surface focus-visible:ring-red-500 focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             Cancel
@@ -220,14 +212,14 @@ export default function AssignDoctorPage() {
                                                ${errors.clinicId ? "border-red-500 focus:border-red-500 focus:ring-red-500/30" : ""}`
                                     }`}
                                 >
-                                    <option value="0" className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}>
+                                    <option value="0" className="bg-surface-solid text-foreground">
                                         -- Choose a Clinic --
                                     </option>
                                     {availableClinics.map((clinic) => (
                                         <option
                                             key={clinic.clinicId}
                                             value={clinic.clinicId}
-                                            className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                                            className="bg-surface-solid text-foreground"
                                         >
                                             {clinic.clinicName} ({clinic.clinicLocation})
                                         </option>
@@ -249,7 +241,7 @@ export default function AssignDoctorPage() {
                                 {/* Custom chevron */}
                                 <ChevronDown
                                     className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 ${
-                                        isDark ? "text-zinc-400" : "text-zinc-500"
+                                        "text-foreground-tertiary"
                                     }`}
                                 />
                             </div>
@@ -266,7 +258,7 @@ export default function AssignDoctorPage() {
                             <div className="relative">
                                 <span
                                     className={`absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium pointer-events-none ${
-                                        isDark ? "text-zinc-400" : "text-zinc-500"
+                                        "text-foreground-tertiary"
                                     }`}
                                 >
                                     ₹
@@ -298,7 +290,7 @@ export default function AssignDoctorPage() {
                         {/* Submit */}
                         <div
                             className={`pt-4 flex justify-end border-t ${
-                                isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                                "border-border-subtle"
                             }`}
                         >
                             <button
@@ -310,9 +302,7 @@ export default function AssignDoctorPage() {
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                 disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                                 ${
-                                    isDark
-                                        ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                        : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                    "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                                 }`}
                             >
                                 {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
@@ -327,12 +317,10 @@ export default function AssignDoctorPage() {
                     {doctors.length === 0 ? (
                         <div
                             className={`col-span-full p-8 text-center rounded-2xl border animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-zinc-900/40 border-emerald-500/20"
-                                    : "bg-amber-50/60 border-amber-200"
+                                "bg-surface-muted border-border"
                             }`}
                         >
-                            <p className={isDark ? "text-zinc-400" : "text-zinc-600"}>
+                            <p className="text-muted-foreground">
                                 No doctors available. Please add a doctor first.
                             </p>
                         </div>
@@ -346,17 +334,13 @@ export default function AssignDoctorPage() {
                                 hover:-translate-y-1 hover:shadow-lg
                                 animate-fade-slide-up
                                 ${
-                                    isDark
-                                        ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5 hover:border-emerald-400/50 hover:shadow-emerald-500/10"
-                                        : "bg-white border-amber-200 shadow-indigo-500/5 hover:border-indigo-400/50 hover:shadow-indigo-500/10"
+                                    "bg-surface border-border shadow-card hover:border-border-hover-soft hover:shadow-card-hover"
                                 }`}
                             >
                                 <div className="flex items-start gap-3 mb-6">
                                     <div
                                         className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                                            isDark
-                                                ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                                                : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                                            "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                                         }`}
                                     >
                                         <Stethoscope className="w-5 h-5" />
@@ -367,9 +351,7 @@ export default function AssignDoctorPage() {
                                         </h3>
                                         <span
                                             className={`inline-block mt-1 font-mono text-[10px] px-1.5 py-0.5 rounded ring-1 ${
-                                                isDark
-                                                    ? "bg-zinc-800/80 text-zinc-400 ring-zinc-700"
-                                                    : "bg-amber-50 text-zinc-600 ring-amber-200"
+                                                "bg-surface-label text-muted-foreground ring-muted-border"
                                             }`}
                                         >
                                             ID: {doctor.doctorId}
@@ -383,9 +365,7 @@ export default function AssignDoctorPage() {
                                     transition-all duration-200 active:scale-[0.98]
                                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                     ${
-                                        isDark
-                                            ? "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 hover:border-emerald-400 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                            : "border-indigo-300 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-400 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                        "border-border-accent-strong text-accent-hover hover:bg-accent-soft hover:border-border-hover-solid focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                                     }`}
                                 >
                                     Assign to Clinic

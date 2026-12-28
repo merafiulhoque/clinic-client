@@ -101,9 +101,7 @@ export default function AddDoctorPage() {
                 transition-all duration-200 animate-fade-slide-up
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                 ${
-                    isDark
-                        ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                        : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                    "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                 }`}
             >
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -117,9 +115,7 @@ export default function AddDoctorPage() {
             >
                 <div
                     className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${
-                        isDark
-                            ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                            : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                        "bg-accent-soft ring-accent-border text-accent"
                     }`}
                 >
                     <UserPlus className="h-5 w-5" />
@@ -129,15 +125,13 @@ export default function AddDoctorPage() {
                         Add New{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                "bg-gradient-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Doctor
                         </span>
                     </h1>
-                    <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-sm text-muted-foreground`}>
                         Register a new medical professional in the system.
                     </p>
                 </div>
@@ -146,18 +140,14 @@ export default function AddDoctorPage() {
             {/* ===== Form Card ===== */}
             <div
                 className={`relative overflow-hidden rounded-2xl border shadow-xl p-5 sm:p-6 md:p-8 animate-fade-slide-up ${
-                    isDark
-                        ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                        : "bg-white border-amber-200 shadow-indigo-500/5"
+                    "bg-surface border-border shadow-card"
                 }`}
                 style={{ animationDelay: "0.1s" }}
             >
                 {/* Top accent line */}
                 <div
                     className={`pointer-events-none absolute inset-x-0 top-0 h-px opacity-70 bg-gradient-to-r ${
-                        isDark
-                            ? "from-transparent via-emerald-400/60 to-transparent"
-                            : "from-transparent via-indigo-400/60 to-transparent"
+                        "from-transparent via-gradient-line-60 to-transparent"
                     }`}
                 />
 
@@ -179,7 +169,7 @@ export default function AddDoctorPage() {
                                     className={inputClass(!!errors.email)}
                                 />
                                 <label htmlFor="email" className={labelClass(!!errors.email)}>
-                                    Email <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                    Email <span className="text-warning">*</span>
                                 </label>
                             </div>
                             {errors.email && (
@@ -202,7 +192,7 @@ export default function AddDoctorPage() {
                                     className={`${inputClass(!!errors.password)} pr-11`}
                                 />
                                 <label htmlFor="password" className={labelClass(!!errors.password)}>
-                                    Password <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                    Password <span className="text-warning">*</span>
                                 </label>
                                 <button
                                     type="button"
@@ -210,9 +200,7 @@ export default function AddDoctorPage() {
                                     disabled={isPending}
                                     tabIndex={-1}
                                     className={`absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md transition-colors disabled:opacity-50 ${
-                                        isDark
-                                            ? "text-zinc-400 hover:text-emerald-400 hover:bg-emerald-500/10"
-                                            : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-500/10"
+                                        "text-foreground-tertiary hover:text-accent hover:bg-accent-hover-surface"
                                     }`}
                                     aria-label={showPassword ? "Hide password" : "Show password"}
                                 >
@@ -241,7 +229,7 @@ export default function AddDoctorPage() {
                                     className={inputClass(!!errors.firstName)}
                                 />
                                 <label htmlFor="firstName" className={labelClass(!!errors.firstName)}>
-                                    First Name <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                    First Name <span className="text-warning">*</span>
                                 </label>
                             </div>
                             {errors.firstName && (
@@ -295,7 +283,7 @@ export default function AddDoctorPage() {
                                 />
                                 <label htmlFor="registrationNo" className={labelClass(!!errors.registrationNo)}>
                                     Registration No.{" "}
-                                    <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                    <span className="text-warning">*</span>
                                 </label>
                             </div>
                             {errors.registrationNo && (
@@ -366,12 +354,12 @@ export default function AddDoctorPage() {
                     {/* ===== Footer ===== */}
                     <div
                         className={`mt-2 flex flex-col-reverse items-stretch justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center ${
-                            isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                            "border-border-subtle"
                         }`}
                     >
-                        <p className={`text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-500"}`}>
+                        <p className={`text-[11px] text-zinc-500`}>
                             Fields marked{" "}
-                            <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>{" "}
+                            <span className="text-warning">*</span>{" "}
                             are required.
                         </p>
 
@@ -384,9 +372,7 @@ export default function AddDoctorPage() {
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                             ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}

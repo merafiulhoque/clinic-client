@@ -91,23 +91,15 @@ export function AppointmentStatusReceipt({
     const paymentStatusStyle = (status: string | number) => {
         const s = String(status).toUpperCase();
         if (s.includes("PAID") || s.includes("SUCCESS") || s.includes("COMPLETE")) {
-            return isDark
-                ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                : "bg-emerald-50 text-emerald-700 ring-emerald-200";
+            return "bg-success-surface text-success ring-success-border";
         }
         if (s.includes("PENDING")) {
-            return isDark
-                ? "bg-amber-500/10 text-amber-300 ring-amber-500/30"
-                : "bg-amber-50 text-amber-700 ring-amber-200";
+            return "bg-warning-surface text-warning ring-warning-border";
         }
         if (s.includes("FAIL") || s.includes("CANCEL")) {
-            return isDark
-                ? "bg-red-500/10 text-red-300 ring-red-500/30"
-                : "bg-red-50 text-red-700 ring-red-200";
+            return "bg-danger-surface text-danger ring-danger-border";
         }
-        return isDark
-            ? "bg-zinc-800 text-zinc-300 ring-zinc-700"
-            : "bg-zinc-100 text-zinc-700 ring-zinc-300";
+        return "bg-surface-inset text-foreground-secondary ring-border-control";
     };
 
     // 1. Verify Razorpay payment signature
@@ -235,9 +227,7 @@ export function AppointmentStatusReceipt({
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     disabled:opacity-50 disabled:pointer-events-none
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -252,9 +242,7 @@ export function AppointmentStatusReceipt({
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-indigo-300 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 hover:border-indigo-400 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        isDark ? "border-emerald-500/30 bg-accent-soft text-accent-hover hover:bg-emerald-500/20 hover:border-border-hover-solid focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset" : "border-indigo-300 bg-accent-soft text-accent-hover hover:bg-indigo-100 hover:border-border-hover-solid focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <Download className="h-3.5 w-3.5" />
@@ -267,25 +255,21 @@ export function AppointmentStatusReceipt({
                 className={`rounded-2xl border shadow-xl p-5 sm:p-6 md:p-8 space-y-6 animate-fade-slide-up transition-colors duration-300
                 print:border-black print:bg-white print:text-black print:shadow-none print:rounded-none
                 ${
-                    isDark
-                        ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                        : "bg-white border-amber-200 shadow-indigo-500/5"
+                    "bg-surface border-border shadow-card"
                 }`}
             >
                 {/* ===== Header ===== */}
                 <div
                     className={`flex flex-wrap items-start justify-between gap-4 border-b pb-5
                     print:border-black print:pb-4
-                    ${isDark ? "border-emerald-500/10" : "border-amber-200/60"}`}
+                    border-border-subtle`}
                 >
                     <div className="flex items-start gap-3">
                         <div
                             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1
                             print:bg-black print:text-white print:ring-black
                             ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                    : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                                "bg-accent-soft ring-accent-border text-accent"
                             }`}
                         >
                             <Receipt className="h-5 w-5" />
@@ -293,7 +277,7 @@ export function AppointmentStatusReceipt({
                         <div>
                             <p
                                 className={`text-[10px] font-semibold uppercase tracking-[0.18em] print:text-zinc-600 ${
-                                    isDark ? "text-zinc-400" : "text-zinc-500"
+                                    "text-foreground-tertiary"
                                 }`}
                             >
                                 Appointment Slip
@@ -303,9 +287,7 @@ export function AppointmentStatusReceipt({
                                 <span
                                     className={`bg-clip-text text-transparent print:text-black
                                     ${
-                                        isDark
-                                            ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                            : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                        "bg-gradient-to-r from-gradient-from to-gradient-to"
                                     }`}
                                 >
                                     #{appointmentId}
@@ -321,12 +303,8 @@ export function AppointmentStatusReceipt({
                             print:bg-black print:text-white print:ring-black
                             ${
                                 details.isInQueue
-                                    ? isDark
-                                        ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                                        : "bg-emerald-50 text-emerald-700 ring-emerald-200"
-                                    : isDark
-                                    ? "bg-amber-500/10 text-amber-300 ring-amber-500/30"
-                                    : "bg-amber-50 text-amber-700 ring-amber-200"
+                                    ? "bg-success-surface text-success ring-success-border"
+                                    : "bg-warning-surface text-warning ring-warning-border"
                             }`}
                         >
                             {details.isInQueue ? (
@@ -354,46 +332,46 @@ export function AppointmentStatusReceipt({
                 </div>
 
                 {/* ===== Patient & Schedule ===== */}
-                <Section title="Patient & Schedule" isDark={isDark}>
+                <Section title="Patient & Schedule">
                     <DetailItem
                         icon={<User />}
                         label="Patient Name"
                         value={details.patientName}
-                        isDark={isDark}
+
                     />
                     <DetailItem
                         icon={<Phone />}
                         label="Phone Number"
                         value={details.patientPhone}
-                        isDark={isDark}
+
                     />
                     <DetailItem
                         icon={<Calendar />}
                         label="Appointment Date"
                         value={formatDate(details.appointmentDate)}
-                        isDark={isDark}
+
                     />
                     <DetailItem
                         icon={<Clock />}
                         label="Slot Time"
                         value={details.appointmentTime}
-                        isDark={isDark}
+
                     />
                 </Section>
 
                 {/* ===== Doctor Details ===== */}
-                <Section title="Doctor Details" isDark={isDark}>
+                <Section title="Doctor Details">
                     <DetailItem
                         icon={<Stethoscope />}
                         label="Doctor"
                         value={`${details.doctorName}`}
-                        isDark={isDark}
+
                     />
                     <DetailItem
                         icon={<FileBadge />}
                         label="Registration No."
                         value={details.doctorRegistrationNo}
-                        isDark={isDark}
+
                     />
                     <DetailItem
                         icon={<Award />}
@@ -403,7 +381,7 @@ export function AppointmentStatusReceipt({
                                 ? ` (${details.doctorAdditionalQualification})`
                                 : ""
                         }`}
-                        isDark={isDark}
+
                     />
                     {(details.doctorSpecialization || details.doctorExperience) && (
                         <DetailItem
@@ -415,23 +393,21 @@ export function AppointmentStatusReceipt({
                             ]
                                 .filter(Boolean)
                                 .join(" • ")}
-                            isDark={isDark}
+
                         />
                     )}
                 </Section>
 
                 {/* ===== Payment Info ===== */}
-                <Section title="Payment Information" isDark={isDark}>
+                <Section title="Payment Information">
                     <div
                         className={`col-span-full rounded-xl border p-4 sm:p-5 space-y-2.5 text-sm
                         print:border-zinc-300 print:bg-transparent
                         ${
-                            isDark
-                                ? "bg-zinc-900/40 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface-muted border-border"
                         }`}
                     >
-                        <Row label="Payment Status" isDark={isDark}>
+                        <Row label="Payment Status">
                             <span
                                 className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide ring-1 ${paymentStatusStyle(
                                     details.paymentStatus
@@ -441,29 +417,29 @@ export function AppointmentStatusReceipt({
                             </span>
                         </Row>
 
-                        <Row label="Fee Plan" isDark={isDark}>
+                        <Row label="Fee Plan">
                             <span className="font-medium">
                                 {formatPaymentType(details.paymentType)}
                             </span>
                         </Row>
 
-                        <Row label="Payment Mode" isDark={isDark}>
+                        <Row label="Payment Mode">
                             <span className="font-medium">
                                 {formatEnumText(details.paymentMode)}
                             </span>
                         </Row>
 
-                        <Row label="Payment ID" isDark={isDark}>
+                        <Row label="Payment ID">
                             <span
                                 className={`font-mono text-xs break-all ${
-                                    isDark ? "text-zinc-300" : "text-zinc-700"
+                                    "text-foreground-secondary"
                                 }`}
                             >
                                 {details.paymentId || "—"}
                             </span>
                         </Row>
 
-                        <Row label="Payment Date" isDark={isDark}>
+                        <Row label="Payment Date">
                             <span className="font-medium">
                                 {formatDate(details.paymentDate)}
                             </span>
@@ -472,18 +448,18 @@ export function AppointmentStatusReceipt({
                         <div
                             className={`flex items-center justify-between border-t pt-3 mt-3
                             print:border-zinc-300
-                            ${isDark ? "border-emerald-500/20" : "border-amber-200"}`}
+                            border-border`}
                         >
                             <span
                                 className={`text-sm font-semibold ${
-                                    isDark ? "text-zinc-200" : "text-zinc-700"
+                                    "text-foreground-secondary-strong"
                                 }`}
                             >
                                 Amount
                             </span>
                             <span
                                 className={`text-lg font-bold font-mono ${
-                                    isDark ? "text-amber-400" : "text-indigo-600"
+                                    "text-action"
                                 }`}
                             >
                                 ₹{details.paymentAmount}
@@ -496,18 +472,18 @@ export function AppointmentStatusReceipt({
                 {isPendingPayment && (
                     <div
                         className={`space-y-4 border-t pt-5 print:hidden ${
-                            isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                            "border-border-subtle"
                         }`}
                     >
                         <div className="flex items-center gap-2">
                             <CreditCard
                                 className={`h-4 w-4 ${
-                                    isDark ? "text-emerald-400" : "text-indigo-500"
+                                    "text-accent-medium"
                                 }`}
                             />
                             <p
                                 className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                                    isDark ? "text-zinc-400" : "text-zinc-500"
+                                    "text-foreground-tertiary"
                                 }`}
                             >
                                 Complete Pending Payment
@@ -520,12 +496,8 @@ export function AppointmentStatusReceipt({
                                 className={`flex cursor-pointer items-center justify-between gap-3 p-4 rounded-xl border transition-all duration-200
                                 ${
                                     selectedPaymentType === PaymentType.REGISTRATION_FEE
-                                        ? isDark
-                                            ? "bg-emerald-500/10 border-emerald-400/60 ring-2 ring-emerald-500/30"
-                                            : "bg-indigo-50 border-indigo-400/60 ring-2 ring-indigo-500/30"
-                                        : isDark
-                                        ? "bg-zinc-900/40 border-zinc-700/60 hover:border-zinc-500"
-                                        : "bg-white border-zinc-200 hover:border-amber-300"
+                                        ? "bg-accent-soft border-border-hover ring-2 ring-accent-ring"
+                                        : "bg-surface-muted border-border-neutral-card hover:border-border-neutral-hover"
                                 }
                                 ${isPaying ? "opacity-60 pointer-events-none" : ""}`}
                             >
@@ -548,7 +520,7 @@ export function AppointmentStatusReceipt({
                                     <div className="min-w-0">
                                         <p
                                             className={`text-sm font-semibold ${
-                                                isDark ? "text-white" : "text-black"
+                                                "text-foreground"
                                             }`}
                                         >
                                             Registration Fee Only
@@ -556,9 +528,7 @@ export function AppointmentStatusReceipt({
                                         {hasFeeBreakdown && (
                                             <p
                                                 className={`text-xs mt-0.5 ${
-                                                    isDark
-                                                        ? "text-zinc-400"
-                                                        : "text-zinc-500"
+                                                    "text-foreground-tertiary"
                                                 }`}
                                             >
                                                 Pay doctor fee at clinic
@@ -574,12 +544,8 @@ export function AppointmentStatusReceipt({
                                 ${
                                     selectedPaymentType ===
                                     PaymentType.DOCTOR_CUM_REGISTRATION_FEE
-                                        ? isDark
-                                            ? "bg-emerald-500/10 border-emerald-400/60 ring-2 ring-emerald-500/30"
-                                            : "bg-indigo-50 border-indigo-400/60 ring-2 ring-indigo-500/30"
-                                        : isDark
-                                        ? "bg-zinc-900/40 border-zinc-700/60 hover:border-zinc-500"
-                                        : "bg-white border-zinc-200 hover:border-amber-300"
+                                        ? "bg-accent-soft border-border-hover ring-2 ring-accent-ring"
+                                        : "bg-surface-muted border-border-neutral-card hover:border-border-neutral-hover"
                                 }
                                 ${isPaying ? "opacity-60 pointer-events-none" : ""}`}
                             >
@@ -602,7 +568,7 @@ export function AppointmentStatusReceipt({
                                     <div className="min-w-0">
                                         <p
                                             className={`text-sm font-semibold ${
-                                                isDark ? "text-white" : "text-black"
+                                                "text-foreground"
                                             }`}
                                         >
                                             Registration + Doctor Fee
@@ -610,9 +576,7 @@ export function AppointmentStatusReceipt({
                                         {hasFeeBreakdown && (
                                             <p
                                                 className={`text-xs mt-0.5 ${
-                                                    isDark
-                                                        ? "text-zinc-400"
-                                                        : "text-zinc-500"
+                                                    "text-foreground-tertiary"
                                                 }`}
                                             >
                                                 Pay full consultation fee
@@ -633,9 +597,7 @@ export function AppointmentStatusReceipt({
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                             ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             {createOrderMutation.isPending ||
@@ -660,18 +622,16 @@ export function AppointmentStatusReceipt({
 // ===== Helper Components =====
 function Section({
     title,
-    isDark,
     children,
 }: {
     title: string;
-    isDark: boolean;
     children: React.ReactNode;
 }) {
     return (
         <div className="space-y-3">
             <h3
                 className={`text-[10px] font-semibold uppercase tracking-[0.18em] print:text-zinc-600 ${
-                    isDark ? "text-zinc-400" : "text-zinc-500"
+                    "text-foreground-tertiary"
                 }`}
             >
                 {title}
@@ -680,9 +640,7 @@ function Section({
                 className={`grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl border
                 print:border-zinc-300 print:bg-transparent print:p-3
                 ${
-                    isDark
-                        ? "bg-zinc-800/40 border-zinc-700/60"
-                        : "bg-amber-50/40 border-amber-200/60"
+                    "bg-surface-soft border-border-neutral-subtle"
                 }`}
             >
                 {children}
@@ -695,18 +653,16 @@ function DetailItem({
     icon,
     label,
     value,
-    isDark,
 }: {
     icon: React.ReactNode;
     label: string;
     value: string;
-    isDark: boolean;
 }) {
     return (
         <div className="flex items-start gap-2.5">
             <span
                 className={`mt-0.5 shrink-0 [&>svg]:w-4 [&>svg]:h-4 print:text-black ${
-                    isDark ? "text-emerald-400" : "text-indigo-500"
+                    "text-accent-medium"
                 }`}
             >
                 {icon}
@@ -714,14 +670,14 @@ function DetailItem({
             <div className="min-w-0">
                 <p
                     className={`text-[10px] uppercase tracking-wider font-medium print:text-zinc-600 ${
-                        isDark ? "text-zinc-500" : "text-zinc-500"
+                        "text-zinc-500"
                     }`}
                 >
                     {label}
                 </p>
                 <p
                     className={`text-sm font-semibold break-words print:text-black ${
-                        isDark ? "text-white" : "text-black"
+                        "text-foreground"
                     }`}
                 >
                     {value}
@@ -733,24 +689,22 @@ function DetailItem({
 
 function Row({
     label,
-    isDark,
     children,
 }: {
     label: string;
-    isDark: boolean;
     children: React.ReactNode;
 }) {
     return (
         <div className="flex items-center justify-between gap-3">
             <span
                 className={`text-sm print:text-zinc-600 ${
-                    isDark ? "text-zinc-400" : "text-zinc-600"
+                    "text-muted-foreground"
                 }`}
             >
                 {label}
             </span>
             <span
-                className={`text-right ${isDark ? "text-zinc-200" : "text-zinc-800"}`}
+                className={`text-right text-foreground-strong`}
             >
                 {children}
             </span>

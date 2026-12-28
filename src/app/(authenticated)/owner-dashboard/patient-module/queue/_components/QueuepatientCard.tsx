@@ -41,9 +41,7 @@ export function QueuePatientCard({
             animate-fade-slide-up
             ${isDimmed ? "opacity-40" : "opacity-100"}
             ${
-                isDark
-                    ? "bg-zinc-900/60 border-emerald-500/20 hover:border-emerald-400/50 shadow-emerald-500/5"
-                    : "bg-white border-amber-200 hover:border-indigo-400/50 shadow-indigo-500/5"
+                "bg-surface border-border hover:border-border-hover-soft shadow-card"
             }`}
         >
             {/* ===== Top row: index + name + status pill ===== */}
@@ -52,9 +50,7 @@ export function QueuePatientCard({
                     {/* Queue index */}
                     <span
                         className={`shrink-0 inline-flex items-center justify-center h-7 min-w-7 px-1.5 rounded-md font-mono text-[11px] font-bold ring-1 ${
-                            isDark
-                                ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                                : "bg-indigo-50 text-indigo-600 ring-indigo-200"
+                            "bg-accent-soft text-accent-hover ring-accent-border"
                         }`}
                     >
                         {index}
@@ -64,16 +60,14 @@ export function QueuePatientCard({
                     <div className="min-w-0 flex-1">
                         <h3
                             className={`text-base font-semibold leading-tight break-words ${
-                                isDark ? "text-white" : "text-black"
+                                "text-foreground"
                             }`}
                         >
                             {highlight(patient.patientName, searchQuery, isDark)}
                         </h3>
                         <span
                             className={`inline-block mt-1 font-mono text-[10px] px-1.5 py-0.5 rounded ring-1 ${
-                                isDark
-                                    ? "bg-zinc-800/80 text-zinc-400 ring-zinc-700"
-                                    : "bg-amber-50 text-zinc-600 ring-amber-200"
+                                "bg-surface-label text-muted-foreground ring-muted-border"
                             }`}
                         >
                             #{patient.id}
@@ -100,12 +94,12 @@ export function QueuePatientCard({
                 <div className="flex items-center gap-2">
                     <Phone
                         className={`w-3.5 h-3.5 shrink-0 ${
-                            isDark ? "text-emerald-400" : "text-indigo-500"
+                            "text-accent-medium"
                         }`}
                     />
                     <span
                         className={`text-sm font-mono break-all ${
-                            isDark ? "text-zinc-200" : "text-zinc-800"
+                            "text-foreground-strong"
                         }`}
                     >
                         {highlight(patient.patientPhone, searchQuery, isDark)}
@@ -117,12 +111,12 @@ export function QueuePatientCard({
                     <div className="flex items-center gap-1.5">
                         <Clock
                             className={`w-3.5 h-3.5 shrink-0 ${
-                                isDark ? "text-emerald-400" : "text-indigo-500"
+                                "text-accent-medium"
                             }`}
                         />
                         <span
                             className={`text-xs font-medium ${
-                                isDark ? "text-zinc-300" : "text-zinc-700"
+                                "text-foreground-secondary"
                             }`}
                         >
                             {minutesToTime(patient.startTime)}
@@ -140,7 +134,7 @@ export function QueuePatientCard({
             {showActionButton && (
                 <div
                     className={`mt-3 pt-3 border-t ${
-                        isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                        "border-border-subtle"
                     }`}
                 >
                     <button
@@ -151,9 +145,7 @@ export function QueuePatientCard({
                         active:translate-y-0 active:scale-[0.98]
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-focus-offset"
                         }`}
                     >
                         <Wallet className="h-3.5 w-3.5" />

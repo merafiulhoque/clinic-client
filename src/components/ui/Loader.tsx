@@ -16,19 +16,19 @@ export default function FullScreenLoader({ message = "Loading..." }: FullScreenL
     return (
         <div
             className={`fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm transition-colors duration-300 animate-fade-in ${
-                isDark ? "bg-black/80 text-white" : "bg-[#fdfcfb]/80 text-black"
+                isDark ? "bg-black/80 text-foreground" : "bg-[#fdfcfb]/80 text-foreground"
             }`}
         >
             {/* Glow blobs */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
                     className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-20 ${
-                        isDark ? "bg-emerald-500" : "bg-amber-200"
+                        "bg-glow-primary"
                     }`}
                 />
                 <div
                     className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-20 ${
-                        isDark ? "bg-amber-400" : "bg-indigo-300"
+                        "bg-glow-secondary"
                     }`}
                 />
             </div>
@@ -39,14 +39,12 @@ export default function FullScreenLoader({ message = "Loading..." }: FullScreenL
                 <div className="relative">
                     <span
                         className={`absolute inset-0 rounded-full animate-ping opacity-25 ${
-                            isDark ? "bg-emerald-500" : "bg-indigo-500"
+                            "bg-accent-medium"
                         }`}
                     />
                     <div
                         className={`relative p-4 rounded-full ${
-                            isDark
-                                ? "bg-zinc-900 ring-2 ring-emerald-500/30"
-                                : "bg-white ring-2 ring-indigo-500/30"
+                            "bg-surface-solid ring-2 ring-accent-ring"
                         }`}
                     >
                         <Image
@@ -63,12 +61,12 @@ export default function FullScreenLoader({ message = "Loading..." }: FullScreenL
                 <div className="flex items-center gap-2">
                     <Loader2
                         className={`h-5 w-5 animate-spin ${
-                            isDark ? "text-emerald-400" : "text-indigo-600"
+                            "text-accent"
                         }`}
                     />
                     <span
                         className={`text-sm font-medium ${
-                            isDark ? "text-zinc-300" : "text-zinc-700"
+                            "text-foreground-secondary"
                         }`}
                     >
                         {message}

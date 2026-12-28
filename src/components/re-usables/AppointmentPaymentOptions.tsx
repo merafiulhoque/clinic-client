@@ -20,7 +20,6 @@ import { showToast } from "@/shared/state-management/stores/toast-store";
 import { verifyPaymentAction } from "@/actions/payment/verifyPayment";
 import { createOrderAction } from "@/actions/payment/createOrder";
 import { ConfirmedAppointmentCard } from "./ConfirmedAppointmentCard";
-import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { isRazorpayOrderResponse, RazorpayCheckoutOptions, RazorpayFailureResponse, RazorpayInstance, RazorpayOrderResponse, RazorpaySuccessResponse } from "@/shared/types/razorpayTypes";
 
 
@@ -40,9 +39,6 @@ interface AppointmentPaymentOptionsProps {
 export function AppointmentPaymentOptions({
     appointment,
 }: AppointmentPaymentOptionsProps) {
-    const { theme } = useThemeStore();
-    const isDark = theme === "dark";
-
     const [selectedChoice, setSelectedChoice] = useState<PaymentType>(
         PaymentType.DOCTOR_CUM_REGISTRATION_FEE
     );
@@ -198,22 +194,20 @@ export function AppointmentPaymentOptions({
         <div
             className={`mx-auto max-w-xl w-full rounded-2xl border shadow-xl p-6 sm:p-8 animate-fade-slide-up transition-colors duration-300
             ${
-                isDark
-                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                    : "bg-white border-amber-200 shadow-indigo-500/5"
+                "bg-surface border-border shadow-card"
             }`}
         >
             {/* Header */}
             <div
                 className={`flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-5 mb-5
-                ${isDark ? "border-emerald-500/10" : "border-amber-200/60"}`}
+                border-border-subtle`}
             >
                 <div>
                     <h2 className="text-xl font-bold tracking-tight flex items-center gap-2">
-                        <CreditCard className={`h-5 w-5 ${isDark ? "text-emerald-400" : "text-indigo-500"}`} />
+                        <CreditCard className={`h-5 w-5 text-accent-medium`} />
                         Complete Payment
                     </h2>
-                    <p className={`text-xs mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-xs mt-1 text-muted-foreground`}>
                         Complete payment to confirm your booking.
                     </p>
                 </div>
@@ -221,14 +215,12 @@ export function AppointmentPaymentOptions({
                     <span
                         className={`inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ring-1
                         ${
-                            isDark
-                                ? "bg-amber-500/10 text-amber-300 ring-amber-500/30"
-                                : "bg-amber-50 text-amber-700 ring-amber-200"
+                            "bg-warning-surface text-warning ring-warning-border"
                         }`}
                     >
                         {appointment.AppointmentStatus}
                     </span>
-                    <span className={`flex items-center gap-1.5 text-xs font-mono font-semibold ${isExpired ? "text-red-500" : isDark ? "text-amber-400" : "text-amber-600"}`}>
+                    <span className={`flex items-center gap-1.5 text-xs font-mono font-semibold ${isExpired ? "text-red-500" : "text-warning"}`}>
                         <Clock className="h-3.5 w-3.5" />
                         {isExpired ? "Expired" : formatTime(timeLeft)}
                     </span>
@@ -240,17 +232,15 @@ export function AppointmentPaymentOptions({
                 <div
                     className={`grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl border
                     ${
-                        isDark
-                            ? "bg-zinc-800/40 border-zinc-700/60"
-                            : "bg-amber-50/40 border-amber-200/60"
+                        "bg-surface-soft border-border-neutral-subtle"
                     }`}
                 >
-                    <DetailItem icon={<User />} label="Patient" value={appointment.patientName} isDark={isDark} />
-                    <DetailItem icon={<Stethoscope />} label="Doctor" value={`${appointment.doctorName}`} isDark={isDark} />
-                    <DetailItem icon={<Building2 />} label="Clinic" value={appointment.clinicName} isDark={isDark} />
-                    <DetailItem icon={<MapPin />} label="Location" value={appointment.clinicLocation} isDark={isDark} />
-                    <DetailItem icon={<Calendar />} label="Date" value={appointment.appointmentDate} isDark={isDark} />
-                    <DetailItem icon={<Clock />} label="Time" value={appointment.appointmentTime} isDark={isDark} />
+                    <DetailItem icon={<User />} label="Patient" value={appointment.patientName} />
+                    <DetailItem icon={<Stethoscope />} label="Doctor" value={`${appointment.doctorName}`} />
+                    <DetailItem icon={<Building2 />} label="Clinic" value={appointment.clinicName} />
+                    <DetailItem icon={<MapPin />} label="Location" value={appointment.clinicLocation} />
+                    <DetailItem icon={<Calendar />} label="Date" value={appointment.appointmentDate} />
+                    <DetailItem icon={<Clock />} label="Time" value={appointment.appointmentTime} />
                 </div>
             </div>
 
@@ -258,7 +248,7 @@ export function AppointmentPaymentOptions({
             <div className="space-y-3 mb-6">
                 <p
                     className={`text-[10px] font-semibold uppercase tracking-[0.18em]
-                    ${isDark ? "text-zinc-400" : "text-zinc-500"}`}
+                    text-foreground-tertiary`}
                 >
                     Choose Payment Option
                 </p>
@@ -269,12 +259,8 @@ export function AppointmentPaymentOptions({
                         className={`flex cursor-pointer items-center justify-between p-4 rounded-xl border transition-all duration-200
                         ${
                             selectedChoice === PaymentType.REGISTRATION_FEE
-                                ? isDark
-                                    ? "bg-emerald-500/10 border-emerald-400/60 ring-2 ring-emerald-500/30"
-                                    : "bg-indigo-50 border-indigo-400/60 ring-2 ring-indigo-500/30"
-                                : isDark
-                                ? "bg-zinc-900/40 border-zinc-700/60 hover:border-zinc-500"
-                                : "bg-white border-zinc-200 hover:border-amber-300"
+                                ? "bg-accent-soft border-border-hover ring-2 ring-accent-ring"
+                                : "bg-surface-muted border-border-neutral-card hover:border-border-neutral-hover"
                         }
                         ${isMutating || isExpired ? "opacity-60 pointer-events-none" : ""}`}
                     >
@@ -288,15 +274,15 @@ export function AppointmentPaymentOptions({
                                 className="w-4 h-4 accent-emerald-500"
                             />
                             <div>
-                                <p className={`text-sm font-semibold ${isDark ? "text-white" : "text-black"}`}>
+                                <p className={`text-sm font-semibold text-foreground`}>
                                     Registration Fee Only
                                 </p>
-                                <p className={`text-xs mt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                                <p className={`text-xs mt-0.5 text-foreground-tertiary`}>
                                     Pay doctor fee (₹{appointment.doctorFees}) at the clinic
                                 </p>
                             </div>
                         </div>
-                        <span className={`text-sm font-bold font-mono ${isDark ? "text-white" : "text-black"}`}>
+                        <span className={`text-sm font-bold font-mono text-foreground`}>
                             ₹{appointment.registrationFees}
                         </span>
                     </label>
@@ -307,12 +293,8 @@ export function AppointmentPaymentOptions({
                             className={`flex cursor-pointer items-center justify-between p-4 rounded-xl border transition-all duration-200
                             ${
                                 selectedChoice === PaymentType.DOCTOR_CUM_REGISTRATION_FEE
-                                    ? isDark
-                                        ? "bg-emerald-500/10 border-emerald-400/60 ring-2 ring-emerald-500/30"
-                                        : "bg-indigo-50 border-indigo-400/60 ring-2 ring-indigo-500/30"
-                                    : isDark
-                                    ? "bg-zinc-900/40 border-zinc-700/60 hover:border-zinc-500"
-                                    : "bg-white border-zinc-200 hover:border-amber-300"
+                                    ? "bg-accent-soft border-border-hover ring-2 ring-accent-ring"
+                                    : "bg-surface-muted border-border-neutral-card hover:border-border-neutral-hover"
                             }
                             ${isMutating || isExpired ? "opacity-60 pointer-events-none" : ""}`}
                         >
@@ -326,15 +308,15 @@ export function AppointmentPaymentOptions({
                                     className="w-4 h-4 accent-emerald-500"
                                 />
                                 <div>
-                                    <p className={`text-sm font-semibold ${isDark ? "text-white" : "text-black"}`}>
+                                    <p className={`text-sm font-semibold text-foreground`}>
                                         Registration + Doctor Fee
                                     </p>
-                                    <p className={`text-xs mt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                                    <p className={`text-xs mt-0.5 text-foreground-tertiary`}>
                                         ₹{appointment.registrationFees} registration + ₹{appointment.doctorFees} doctor
                                     </p>
                                 </div>
                             </div>
-                            <span className={`text-sm font-bold font-mono ${isDark ? "text-white" : "text-black"}`}>
+                            <span className={`text-sm font-bold font-mono text-foreground`}>
                                 ₹{appointment.registrationFees + appointment.doctorFees}
                             </span>
                         </label>
@@ -343,13 +325,13 @@ export function AppointmentPaymentOptions({
             </div>
 
             {/* Summary & Action */}
-            <div className={`border-t pt-5 ${isDark ? "border-emerald-500/10" : "border-amber-200/60"}`}>
+            <div className={`border-t pt-5 border-border-subtle`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <p className={`text-xs font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                        <p className={`text-xs font-medium text-foreground-tertiary`}>
                             Total Amount
                         </p>
-                        <p className={`text-2xl font-bold font-mono ${isDark ? "text-amber-400" : "text-indigo-600"}`}>
+                        <p className={`text-2xl font-bold font-mono text-action`}>
                             ₹{totalPayable}
                         </p>
                     </div>
@@ -364,9 +346,7 @@ export function AppointmentPaymentOptions({
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                         }`}
                     >
                         {createOrderMutation.isPending ? (
@@ -405,29 +385,27 @@ function DetailItem({
     icon,
     label,
     value,
-    isDark,
 }: {
     icon: React.ReactNode;
     label: string;
     value: string;
-    isDark: boolean;
 }) {
     return (
         <div className="flex items-start gap-2.5">
             <span
                 className={`mt-0.5 shrink-0 [&>svg]:w-4 [&>svg]:h-4
-                ${isDark ? "text-emerald-400" : "text-indigo-500"}`}
+                text-accent-medium`}
             >
                 {icon}
             </span>
             <div className="min-w-0">
                 <p
                     className={`text-[10px] uppercase tracking-wider font-medium
-                    ${isDark ? "text-zinc-500" : "text-zinc-500"}`}
+                    text-zinc-500`}
                 >
                     {label}
                 </p>
-                <p className={`text-sm font-semibold truncate ${isDark ? "text-white" : "text-black"}`}>
+                <p className={`text-sm font-semibold truncate text-foreground`}>
                     {value}
                 </p>
             </div>

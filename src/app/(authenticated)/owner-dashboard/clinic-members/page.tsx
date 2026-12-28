@@ -27,9 +27,7 @@ export default function StaffModulePage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -40,26 +38,24 @@ export default function StaffModulePage() {
                     {/* Owner · Modules badge */}
                     <div
                         className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 ${
-                            isDark
-                                ? "border-emerald-500/20 bg-emerald-500/5"
-                                : "border-amber-200 bg-amber-50"
+                            "border-border bg-surface-tint"
                         }`}
                     >
                         <span className="relative flex h-1.5 w-1.5">
                             <span
                                 className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${
-                                    isDark ? "bg-emerald-400" : "bg-indigo-500"
+                                    "bg-accent-medium"
                                 }`}
                             />
                             <span
                                 className={`relative inline-flex h-1.5 w-1.5 rounded-full ${
-                                    isDark ? "bg-emerald-400" : "bg-indigo-500"
+                                    "bg-accent-medium"
                                 }`}
                             />
                         </span>
                         <span
                             className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                                isDark ? "text-emerald-300" : "text-indigo-600"
+                                "text-accent-hover"
                             }`}
                         >
                             Owner · Modules
@@ -71,9 +67,7 @@ export default function StaffModulePage() {
                             Staff{" "}
                             <span
                                 className={`bg-clip-text text-transparent ${
-                                    isDark
-                                        ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                        : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                    "bg-gradient-to-r from-gradient-from to-gradient-to"
                                 }`}
                             >
                                 Management
@@ -81,7 +75,7 @@ export default function StaffModulePage() {
                         </h1>
                         <p
                             className={`max-w-xl text-sm sm:text-base ${
-                                isDark ? "text-zinc-400" : "text-zinc-600"
+                                "text-muted-foreground"
                             }`}
                         >
                             Manage your clinic members, roles, and assignments.
@@ -93,7 +87,7 @@ export default function StaffModulePage() {
             {/* ===== Section Label ===== */}
             <div
                 className={`flex items-end justify-between gap-4 border-b pb-3 animate-fade-slide-up ${
-                    isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                    "border-border-subtle"
                 }`}
                 style={{ animationDelay: "0.1s" }}
             >
@@ -101,9 +95,7 @@ export default function StaffModulePage() {
                     <h2 className="text-sm font-semibold tracking-tight">Quick actions</h2>
                     <span
                         className={`rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900/50 text-zinc-400"
-                                : "border-zinc-300 bg-white text-zinc-600"
+                            "border-border-control bg-surface-control text-muted-foreground"
                         }`}
                     >
                         {CLINIC_MEMBER_MODULE_OPTIONS.length}
@@ -111,7 +103,7 @@ export default function StaffModulePage() {
                 </div>
                 <span
                     className={`hidden sm:block text-[11px] ${
-                        isDark ? "text-zinc-500" : "text-zinc-500"
+                        "text-zinc-500"
                     }`}
                 >
                     Select a task to continue
@@ -136,9 +128,7 @@ export default function StaffModulePage() {
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             animate-fade-slide-up
                             ${
-                                isDark
-                                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5 hover:border-emerald-400/60 hover:shadow-emerald-500/10 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                    : "bg-white border-amber-200 shadow-indigo-500/5 hover:border-indigo-400/60 hover:shadow-indigo-500/10 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                "bg-surface border-border shadow-card hover:border-border-hover hover:shadow-card-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                             }`}
                         >
                             {/* Top accent line */}
@@ -174,7 +164,7 @@ export default function StaffModulePage() {
 
                             <p
                                 className={`relative mb-6 flex-1 text-sm leading-relaxed ${
-                                    isDark ? "text-zinc-400" : "text-zinc-600"
+                                    "text-muted-foreground"
                                 }`}
                             >
                                 {option.description}
@@ -182,12 +172,12 @@ export default function StaffModulePage() {
 
                             <div
                                 className={`relative mt-auto flex items-center justify-between border-t pt-4 ${
-                                    isDark ? "border-zinc-800" : "border-amber-200/60"
+                                    "border-border-muted"
                                 }`}
                             >
                                 <span
                                     className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${
-                                        isDark ? "text-zinc-500" : "text-zinc-500"
+                                        "text-zinc-500"
                                     }`}
                                 >
                                     Open

@@ -89,27 +89,23 @@ export function PatientBookingForm({
         <form
             onSubmit={handleSubmit(onSubmit)}
             className={`rounded-2xl border shadow-xl p-5 sm:p-6 space-y-5 animate-fade-slide-up ${
-                isDark
-                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                    : "bg-white border-amber-200 shadow-indigo-500/5"
+                "bg-surface border-border shadow-card"
             }`}
         >
             <div
                 className={`flex items-center gap-2 border-b pb-3 ${
-                    isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                    "border-border-subtle"
                 }`}
             >
                 <User
                     className={`w-4 h-4 ${
-                        isDark ? "text-emerald-400" : "text-indigo-500"
+                        "text-accent-medium"
                     }`}
                 />
                 <h2 className="font-semibold text-base">Patient Details</h2>
                 <span
                     className={`ml-auto text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ring-1 ${
-                        isDark
-                            ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                            : "bg-indigo-50 text-indigo-600 ring-indigo-200"
+                        "bg-accent-soft text-accent-hover ring-accent-border"
                     }`}
                 >
                     {slotLabel}
@@ -121,7 +117,7 @@ export function PatientBookingForm({
                 <div className="relative">
                     <User
                         className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${
-                            isDark ? "text-zinc-500" : "text-zinc-400"
+                            "text-foreground-placeholder"
                         }`}
                     />
                     <input
@@ -151,7 +147,7 @@ export function PatientBookingForm({
                 <div className="relative">
                     <Phone
                         className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${
-                            isDark ? "text-zinc-500" : "text-zinc-400"
+                            "text-foreground-placeholder"
                         }`}
                     />
                     <input
@@ -183,7 +179,7 @@ export function PatientBookingForm({
             {/* Submit */}
             <div
                 className={`flex justify-end pt-4 border-t ${
-                    isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                    "border-border-subtle"
                 }`}
             >
                 <button
@@ -195,9 +191,7 @@ export function PatientBookingForm({
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                     ${
-                        isDark
-                            ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"
-                            : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}

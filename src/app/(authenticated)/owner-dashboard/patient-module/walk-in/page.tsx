@@ -21,7 +21,6 @@ import { TodayScheduleItem, WalkinBookingResult } from "@/shared/types";
 import { getTodaySchedulesAction } from "@/actions/patient-module/getTodaySchedule";
 import { createWalkinBookingAction } from "@/actions/patient-module/createWalkinBooking";
 import { PatientBookingForm } from "@/components/re-usables/PatientBookingForm";
-import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 
 const getTodayDate = () => new Date().toISOString().split("T")[0];
@@ -31,8 +30,6 @@ const getDoctorFullName = (s: TodayScheduleItem) =>
 
 export default function WalkInAppointmentPage() {
     const { activeClinic } = useClinicStore();
-    const { theme } = useThemeStore();
-    const isDark = theme === "dark";
     const queryClient = useQueryClient();
 
     const todayDate = getTodayDate();
@@ -84,18 +81,14 @@ export default function WalkInAppointmentPage() {
             <div className="max-w-xl mx-auto w-full">
                 <div
                     className={`rounded-2xl border shadow-xl p-6 sm:p-8 space-y-6 animate-fade-slide-up ${
-                        isDark
-                            ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                            : "bg-white border-amber-200 shadow-indigo-500/5"
+                        "bg-surface border-border shadow-card"
                     }`}
                 >
                     {/* Header */}
                     <div className="flex flex-col items-center text-center gap-3">
                         <div
                             className={`flex h-16 w-16 items-center justify-center rounded-full ring-2 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                    : "bg-emerald-50 ring-emerald-400/40 text-emerald-600"
+                                "bg-success-surface ring-success-ring-soft text-success"
                             }`}
                         >
                             <CheckCircle2 className="h-8 w-8" />
@@ -104,9 +97,7 @@ export default function WalkInAppointmentPage() {
                             Walk-In Appointment{" "}
                             <span
                                 className={`bg-clip-text text-transparent ${
-                                    isDark
-                                        ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                        : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                    "bg-gradient-to-r from-gradient-from to-gradient-to"
                                 }`}
                             >
                                 Confirmed
@@ -117,24 +108,22 @@ export default function WalkInAppointmentPage() {
                     {/* Details */}
                     <div
                         className={`rounded-xl border p-4 sm:p-5 space-y-2 text-sm ${
-                            isDark
-                                ? "bg-zinc-800/40 border-zinc-700/60"
-                                : "bg-amber-50/60 border-amber-200/60"
+                            "bg-surface-card-subtle border-border-neutral-subtle"
                         }`}
                     >
-                        <DetailRow label="Patient" value={bookingResult.patientName} isDark={isDark} />
-                        <DetailRow label="Doctor" value={`${bookingResult.doctorName}`} isDark={isDark} />
+                        <DetailRow label="Patient" value={bookingResult.patientName} />
+                        <DetailRow label="Doctor" value={`${bookingResult.doctorName}`} />
                         <DetailRow
                             label="Clinic"
                             value={`${bookingResult.clinicName} (${bookingResult.clinicLocation})`}
-                            isDark={isDark}
+
                         />
-                        <DetailRow label="Date" value={bookingResult.appointmentDate} isDark={isDark} />
-                        <DetailRow label="Time" value={bookingResult.appointmentTime} isDark={isDark} />
+                        <DetailRow label="Date" value={bookingResult.appointmentDate} />
+                        <DetailRow label="Time" value={bookingResult.appointmentTime} />
                         <DetailRow
                             label="Status"
                             value={bookingResult.AppointmentStatus}
-                            isDark={isDark}
+
                             isStatus
                         />
                     </div>
@@ -149,9 +138,7 @@ export default function WalkInAppointmentPage() {
                             hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
-                                isDark
-                                    ? "border-2 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 hover:border-emerald-400 focus-visible:ring-emerald-400 focus-visible:ring-offset-zinc-900"
-                                    : "border-2 border-indigo-300 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-400 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                "border-2 border-border-accent-strong text-accent-hover hover:bg-accent-soft hover:border-border-hover-solid focus-visible:ring-focus-ring focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             Book Another Walk-In
@@ -163,9 +150,7 @@ export default function WalkInAppointmentPage() {
                             hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             View Appointments
@@ -188,9 +173,7 @@ export default function WalkInAppointmentPage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -202,15 +185,13 @@ export default function WalkInAppointmentPage() {
                         Walk-In{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                "bg-gradient-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Appointment
                         </span>
                     </h1>
-                    <p className={`text-sm mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-sm mt-1 text-muted-foreground`}>
                         Today&apos;s schedules ({todayDate})
                         {activeClinic?.clinicName ? (
                             <>
@@ -226,14 +207,12 @@ export default function WalkInAppointmentPage() {
             <div className="space-y-3 animate-fade-slide-up" style={{ animationDelay: "0.05s" }}>
                 <h2
                     className={`text-[11px] font-semibold uppercase tracking-[0.18em] flex items-center gap-2 ${
-                        isDark ? "text-zinc-400" : "text-zinc-600"
+                        "text-muted-foreground"
                     }`}
                 >
                     <span
                         className={`inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold ${
-                            isDark
-                                ? "bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-500/30"
-                                : "bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200"
+                            "bg-accent-soft text-accent-hover ring-1 ring-accent-border"
                         }`}
                     >
                         1
@@ -246,9 +225,7 @@ export default function WalkInAppointmentPage() {
                 ) : isError ? (
                     <div
                         className={`p-6 rounded-2xl border text-center ${
-                            isDark
-                                ? "bg-red-500/10 border-red-500/30 text-red-300"
-                                : "bg-red-50 border-red-200 text-red-700"
+                            "bg-danger-surface border-danger-border text-danger"
                         }`}
                     >
                         <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -260,18 +237,16 @@ export default function WalkInAppointmentPage() {
                 ) : !schedules || schedules.length === 0 ? (
                     <div
                         className={`max-w-lg mx-auto p-8 rounded-2xl border text-center ${
-                            isDark
-                                ? "bg-zinc-900/60 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface border-border"
                         }`}
                     >
                         <CalendarDays
                             className={`w-10 h-10 mx-auto mb-3 ${
-                                isDark ? "text-zinc-600" : "text-zinc-400"
+                                "text-foreground-icon-muted"
                             }`}
                         />
                         <h3 className="text-lg font-semibold mb-1">No active schedules today</h3>
-                        <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                        <p className={`text-sm text-muted-foreground`}>
                             There are no doctor schedules available for today.
                         </p>
                     </div>
@@ -293,21 +268,15 @@ export default function WalkInAppointmentPage() {
                                     animate-fade-slide-up
                                     ${
                                         isSelected
-                                            ? isDark
-                                                ? "bg-emerald-500/10 border-emerald-400/60 ring-2 ring-emerald-500/30 shadow-emerald-500/10 shadow-md focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                                : "bg-indigo-50 border-indigo-400/60 ring-2 ring-indigo-500/30 shadow-indigo-500/10 shadow-md focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
-                                            : isDark
-                                            ? "bg-zinc-900/60 border-emerald-500/20 hover:border-emerald-400/50 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                            : "bg-white border-amber-200 hover:border-indigo-400/50 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                            ? "bg-accent-soft border-border-hover ring-2 ring-accent-ring shadow-card-hover shadow-md focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
+                                            : "bg-surface border-border hover:border-border-hover-soft focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                                     }`}
                                 >
                                     {/* Selected checkmark */}
                                     {isSelected && (
                                         <span
                                             className={`absolute top-3 right-3 inline-flex h-5 w-5 items-center justify-center rounded-full ${
-                                                isDark
-                                                    ? "bg-emerald-500 text-black"
-                                                    : "bg-indigo-600 text-white"
+                                                "bg-accent-strong text-action-foreground"
                                             }`}
                                         >
                                             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -318,9 +287,7 @@ export default function WalkInAppointmentPage() {
                                     <div className="flex items-start gap-3 w-full pr-8">
                                         <div
                                             className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                                                isDark
-                                                    ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                                                    : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                                                "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                                             }`}
                                         >
                                             <Stethoscope className="w-5 h-5" />
@@ -331,9 +298,7 @@ export default function WalkInAppointmentPage() {
                                             </p>
                                             <span
                                                 className={`inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ring-1 ${
-                                                    isDark
-                                                        ? "bg-amber-500/10 text-amber-300 ring-amber-500/30"
-                                                        : "bg-amber-50 text-amber-700 ring-amber-200"
+                                                    "bg-warning-surface text-warning ring-warning-border"
                                                 }`}
                                             >
                                                 {schedule.qualification}
@@ -344,12 +309,12 @@ export default function WalkInAppointmentPage() {
                                     {/* Time info */}
                                     <div
                                         className={`flex items-center gap-1.5 text-xs ${
-                                            isDark ? "text-zinc-300" : "text-zinc-700"
+                                            "text-foreground-secondary"
                                         }`}
                                     >
                                         <Clock
                                             className={`w-3.5 h-3.5 ${
-                                                isDark ? "text-emerald-400" : "text-indigo-500"
+                                                "text-accent-medium"
                                             }`}
                                         />
                                         <span className="font-mono">
@@ -361,7 +326,7 @@ export default function WalkInAppointmentPage() {
                                     {/* Booked status */}
                                     <div
                                         className={`text-xs ${
-                                            isDark ? "text-zinc-500" : "text-zinc-500"
+                                            "text-zinc-500"
                                         }`}
                                     >
                                         {schedule.lastAppointmentEnd !== null
@@ -385,14 +350,12 @@ export default function WalkInAppointmentPage() {
                 >
                     <h2
                         className={`text-[11px] font-semibold uppercase tracking-[0.18em] flex items-center gap-2 ${
-                            isDark ? "text-zinc-400" : "text-zinc-600"
+                            "text-muted-foreground"
                         }`}
                     >
                         <span
                             className={`inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold ${
-                                isDark
-                                    ? "bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-500/30"
-                                    : "bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200"
+                                "bg-accent-soft text-accent-hover ring-1 ring-accent-border"
                             }`}
                         >
                             2
@@ -401,9 +364,7 @@ export default function WalkInAppointmentPage() {
                     </h2>
                     <div
                         className={`rounded-2xl border shadow-sm p-4 sm:p-6 ${
-                            isDark
-                                ? "bg-zinc-900/60 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface border-border"
                         }`}
                     >
                         <PatientBookingForm
@@ -428,31 +389,27 @@ export default function WalkInAppointmentPage() {
 function DetailRow({
     label,
     value,
-    isDark,
     isStatus,
 }: {
     label: string;
     value: string;
-    isDark: boolean;
     isStatus?: boolean;
 }) {
     return (
         <div className="flex items-start justify-between gap-3">
-            <span className={`text-xs font-medium ${isDark ? "text-zinc-500" : "text-zinc-500"}`}>
+            <span className={`text-xs font-medium text-zinc-500`}>
                 {label}
             </span>
             {isStatus ? (
                 <span
                     className={`text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded ring-1 ${
-                        isDark
-                            ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                            : "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                        "bg-success-surface text-success ring-success-border"
                     }`}
                 >
                     {value}
                 </span>
             ) : (
-                <span className={`text-sm font-medium text-right ${isDark ? "text-white" : "text-black"}`}>
+                <span className={`text-sm font-medium text-right text-foreground`}>
                     {value}
                 </span>
             )}

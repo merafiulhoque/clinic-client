@@ -98,9 +98,7 @@ export default function CreateClinicPage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -111,9 +109,7 @@ export default function CreateClinicPage() {
             {/* ===== Card ===== */}
             <div
                 className={`rounded-2xl border shadow-xl backdrop-blur-sm p-6 sm:p-8 animate-fade-slide-up ${
-                    isDark
-                        ? "bg-zinc-900/80 border-emerald-500/20 shadow-emerald-500/5"
-                        : "bg-white border-amber-200 shadow-indigo-500/5"
+                    "bg-surface-raised border-border shadow-card"
                 }`}
                 style={{ animationDelay: "0.05s" }}
             >
@@ -122,14 +118,12 @@ export default function CreateClinicPage() {
                     <div className="flex justify-center">
                         <div
                             className={`p-3 rounded-full ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-2 ring-emerald-500/30"
-                                    : "bg-indigo-500/10 ring-2 ring-indigo-500/30"
+                                "bg-accent-soft-strong ring-2 ring-accent-ring"
                             }`}
                         >
                             <Building2
                                 className={`h-6 w-6 ${
-                                    isDark ? "text-emerald-400" : "text-indigo-500"
+                                    "text-accent-medium"
                                 }`}
                             />
                         </div>
@@ -138,15 +132,13 @@ export default function CreateClinicPage() {
                         Register{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                "bg-gradient-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Clinic
                         </span>
                     </h1>
-                    <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-sm text-muted-foreground`}>
                         Enter your clinic details to set up your workspace
                     </p>
                 </div>
@@ -165,7 +157,7 @@ export default function CreateClinicPage() {
                                 className={inputClass(!!errors.name)}
                             />
                             <label htmlFor="name" className={labelClass(!!errors.name)}>
-                                Clinic Name <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                Clinic Name <span className="text-warning">*</span>
                             </label>
                         </div>
                         {errors.name ? (
@@ -174,7 +166,7 @@ export default function CreateClinicPage() {
                                 {errors.name.message}
                             </p>
                         ) : (
-                            <p className={`mt-1.5 text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-500"}`}>
+                            <p className={`mt-1.5 text-[11px] text-zinc-500`}>
                                 e.g., Arogya Health Center
                             </p>
                         )}
@@ -192,7 +184,7 @@ export default function CreateClinicPage() {
                                 className={inputClass(!!errors.location)}
                             />
                             <label htmlFor="location" className={labelClass(!!errors.location)}>
-                                Location <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                Location <span className="text-warning">*</span>
                             </label>
                         </div>
                         {errors.location ? (
@@ -201,7 +193,7 @@ export default function CreateClinicPage() {
                                 {errors.location.message}
                             </p>
                         ) : (
-                            <p className={`mt-1.5 text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-500"}`}>
+                            <p className={`mt-1.5 text-[11px] text-zinc-500`}>
                                 e.g., Kolkata, West Bengal
                             </p>
                         )}
@@ -219,7 +211,7 @@ export default function CreateClinicPage() {
                                 className={inputClass(!!errors.ownerName)}
                             />
                             <label htmlFor="ownerName" className={labelClass(!!errors.ownerName)}>
-                                Owner&apos;s Name <span className={isDark ? "text-amber-300" : "text-amber-500"}>*</span>
+                                Owner&apos;s Name <span className="text-warning">*</span>
                             </label>
                         </div>
                         {errors.ownerName ? (
@@ -228,7 +220,7 @@ export default function CreateClinicPage() {
                                 {errors.ownerName.message}
                             </p>
                         ) : (
-                            <p className={`mt-1.5 text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-500"}`}>
+                            <p className={`mt-1.5 text-[11px] text-zinc-500`}>
                                 e.g., John Doe
                             </p>
                         )}
@@ -244,9 +236,7 @@ export default function CreateClinicPage() {
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                         }`}
                     >
                         {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}

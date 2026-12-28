@@ -3,17 +3,13 @@
 import { AuthInitializer } from "@/components/utility/auth-initializer";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Navbar } from "@/components/layout/Navbar";
-import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function AuthenticatedShell({ children }: { children: React.ReactNode }) {
-    const { theme } = useThemeStore();
-    const isDark = theme === "dark";
-
     return (
         <AuthInitializer>
             <div
                 className={`flex h-screen overflow-hidden transition-colors duration-300 ${
-                    isDark ? "bg-black text-white" : "bg-[#fdfcfb] text-black"
+                    "bg-page-surface text-foreground"
                 }`}
             >
                 <Sidebar />
