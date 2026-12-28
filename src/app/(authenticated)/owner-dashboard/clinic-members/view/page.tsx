@@ -88,7 +88,7 @@ export default function ViewClinicMembersPage() {
             {/* ===== Header ===== */}
             <div className="space-y-4 animate-fade-slide-up">
                 <Link
-                    href={`${APP_URLS.OWNER_DASHBOARD}/clinic-members`}
+                    href={APP_URLS.OWNER_CLINIC_MEMBERS}
                     className={`group inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2

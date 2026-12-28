@@ -12,6 +12,12 @@ describe("APP_URLS", () => {
         );
     });
 
+    it("builds an appointment slots URL for a public ID and date", () => {
+        expect(APP_URLS.BOOK_APPOINTMENT_SLOTS("doctor-id", "2026-12-28")).toBe(
+            "/patients-corner/book/doctor-id/slots?date=2026-12-28"
+        );
+    });
+
     it("uses an absolute path for the owner appointments page", () => {
         expect(APP_URLS.OWNER_VIEW_APPOINTMENTS).toBe(
             "/owner-dashboard/patient-module/appointments"

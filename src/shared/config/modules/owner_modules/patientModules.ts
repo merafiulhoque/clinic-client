@@ -6,25 +6,25 @@ export const PATIENT_MODULE_FOR_OWNER = [
     {
         title: "View Queue",
         description: "View Queues for Sitting Doctors",
-        href: `${APP_URLS.OWNER_DASHBOARD}/patient-module/queue`,
+        href: APP_URLS.OWNER_PATIENT_QUEUE,
         icon: Users
     },
     {
         title: "View Appointments",
         description: "Manage today's queue and upcoming patient appointments",
-        href: `${APP_URLS.OWNER_DASHBOARD}/patient-module/appointments`,
+        href: APP_URLS.OWNER_VIEW_APPOINTMENTS,
         icon: CalendarDays,
     },
     {
         title: "Walk-In Appointment",
         description: "Register a walk-in patient and book an immediate slot",
-        href: `${APP_URLS.OWNER_DASHBOARD}/patient-module/walk-in`,
+        href: APP_URLS.OWNER_WALK_IN_BOOKING,
         icon: UserPlus,
     },
     {
         title: "Patient Directory",
         description: "Search patient records and past visit history",
-        href: `${APP_URLS.OWNER_DASHBOARD}/patient-module/lookup`,
+        href: APP_URLS.OWNER_PATIENT_LOOKUP,
         icon: Search,
     },
 ];

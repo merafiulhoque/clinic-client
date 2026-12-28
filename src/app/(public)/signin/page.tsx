@@ -294,7 +294,7 @@ export default function SigningPage() {
                 style={{ animationDelay: "0.2s" }}
             >
                 <Link
-                    href="/"
+                    href={APP_URLS.HOME}
                     className={`group inline-flex items-center gap-2 text-sm transition-colors underline-offset-4 hover:underline ${
                         isDark
                             ? "text-zinc-400 hover:text-emerald-300"

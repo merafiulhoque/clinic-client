@@ -19,10 +19,7 @@ export const getOwnerSchedulesAction = async (
         throw new Error("Valid date (YYYY-MM-DD) is required");
     }
 
-    return await api<DoctorScheduleItem[]>(
-        API_ENDPOINTS.OWNER_GET_SCHEDULES(clinicId, date),
-        { method: "GET" }
-    );
+    return await api<DoctorScheduleItem[]>(API_ENDPOINTS.OWNER_GET_SCHEDULES(clinicId, date));
 };
 
 export const getPatientQueueAction = async (
@@ -38,10 +35,5 @@ export const getPatientQueueAction = async (
         throw new Error("Valid date (YYYY-MM-DD) is required");
     }
 
-    return await api<PatientQueueItem[]>(
-        API_ENDPOINTS.GET_PATIENT_QUEUE(doctorScheduleId, date),
-        {
-            method: "GET",
-        }
-    );
+    return await api<PatientQueueItem[]>(API_ENDPOINTS.GET_PATIENT_QUEUE(doctorScheduleId, date));
 };

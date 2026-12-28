@@ -47,7 +47,7 @@ export default function AddDoctorPage() {
         onSuccess: (data) => {
             showToast({ text: data.message, bgColor: "bg-green-600" });
             reset();
-            router.push(`${APP_URLS.OWNER_DASHBOARD}/doctors`);
+            router.push(APP_URLS.OWNER_DOCTORS);
         },
         onError: (error: Error) => {
             showToast({
@@ -96,7 +96,7 @@ export default function AddDoctorPage() {
 
             {/* ===== Back link ===== */}
             <Link
-                href={`${APP_URLS.OWNER_DASHBOARD}/doctors`}
+                href={APP_URLS.OWNER_DOCTORS}
                 className={`group inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium
                 transition-all duration-200 animate-fade-slide-up
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2

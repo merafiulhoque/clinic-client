@@ -3,75 +3,77 @@
 import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { AppointmentStatus, BookingPaymentStatus } from "@/shared/types";
 
+type Theme = "light" | "dark";
+
 // ===== Color maps (explicit, exhaustive) =====
 // Update here whenever a new enum value is added (frontend + backend together).
-// Keys must match the enum values exactly.
 
-const APPOINTMENT_STATUS_COLORS = {
+const APPOINTMENT_STATUS_COLORS: Record<Theme, Record<AppointmentStatus, string>> = {
     light: {
-        Pending: "bg-amber-50 text-amber-700 ring-amber-200",
-        Confirmed: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-        Cancelled: "bg-red-50 text-red-700 ring-red-200",
+        [AppointmentStatus.PENDING]: "bg-amber-50 text-amber-700 ring-amber-200",
+        [AppointmentStatus.CONFIRMED]: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+        [AppointmentStatus.CANCELLED]: "bg-red-50 text-red-700 ring-red-200",
     },
     dark: {
-        Pending: "bg-amber-500/10 text-amber-300 ring-amber-500/30",
-        Confirmed: "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30",
-        Cancelled: "bg-red-500/10 text-red-300 ring-red-500/30",
+        [AppointmentStatus.PENDING]: "bg-amber-500/10 text-amber-300 ring-amber-500/30",
+        [AppointmentStatus.CONFIRMED]: "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30",
+        [AppointmentStatus.CANCELLED]: "bg-red-500/10 text-red-300 ring-red-500/30",
     },
 };
 
-const PAYMENT_STATUS_COLORS = {
+const PAYMENT_STATUS_COLORS: Record<Theme, Record<BookingPaymentStatus, string>> = {
     light: {
-        Unpaid: "bg-amber-50 text-amber-700 ring-200 ring-amber-200",
-        "Partial Paid": "bg-sky-50 text-sky-700 ring-sky-200",
-        "Fully Paid": "bg-emerald-50 text-emerald-700 ring-emerald-200",
+        [BookingPaymentStatus.UNPAID]: "bg-amber-50 text-amber-700 ring-amber-200",
+        [BookingPaymentStatus.PARTIAL]: "bg-sky-50 text-sky-700 ring-sky-200",
+        [BookingPaymentStatus.PAID]: "bg-emerald-50 text-emerald-700 ring-emerald-200",
     },
     dark: {
-        Unpaid: "bg-amber-500/10 text-amber-300 ring-amber-500/30",
-        "Partial Paid": "bg-sky-500/10 text-sky-300 ring-sky-500/30",
-        "Fully Paid": "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30",
+        [BookingPaymentStatus.UNPAID]: "bg-amber-500/10 text-amber-300 ring-amber-500/30",
+        [BookingPaymentStatus.PARTIAL]: "bg-sky-500/10 text-sky-300 ring-sky-500/30",
+        [BookingPaymentStatus.PAID]: "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30",
     },
 };
 
 // ===== Dot color maps (small indicator inside pill) =====
-const APPOINTMENT_STATUS_DOTS = {
+
+const APPOINTMENT_STATUS_DOTS: Record<Theme, Record<AppointmentStatus, string>> = {
     light: {
-        Pending: "bg-amber-500",
-        Confirmed: "bg-emerald-500",
-        Cancelled: "bg-red-500",
+        [AppointmentStatus.PENDING]: "bg-amber-500",
+        [AppointmentStatus.CONFIRMED]: "bg-emerald-500",
+        [AppointmentStatus.CANCELLED]: "bg-red-500",
     },
     dark: {
-        Pending: "bg-amber-400",
-        Confirmed: "bg-emerald-400",
-        Cancelled: "bg-red-400",
+        [AppointmentStatus.PENDING]: "bg-amber-400",
+        [AppointmentStatus.CONFIRMED]: "bg-emerald-400",
+        [AppointmentStatus.CANCELLED]: "bg-red-400",
     },
 };
 
-const PAYMENT_STATUS_DOTS = {
+const PAYMENT_STATUS_DOTS: Record<Theme, Record<BookingPaymentStatus, string>> = {
     light: {
-        Unpaid: "bg-amber-500",
-        "Partial Paid": "bg-sky-500",
-        "Fully Paid": "bg-emerald-500",
+        [BookingPaymentStatus.UNPAID]: "bg-amber-500",
+        [BookingPaymentStatus.PARTIAL]: "bg-sky-500",
+        [BookingPaymentStatus.PAID]: "bg-emerald-500",
     },
     dark: {
-        Unpaid: "bg-amber-400",
-        "Partial Paid": "bg-sky-400",
-        "Fully Paid": "bg-emerald-400",
+        [BookingPaymentStatus.UNPAID]: "bg-amber-400",
+        [BookingPaymentStatus.PARTIAL]: "bg-sky-400",
+        [BookingPaymentStatus.PAID]: "bg-emerald-400",
     },
 };
 
-// ===== Fallback (unknown enum value) — safe in prod, warns in dev =====
-const FALLBACK_COLOR = {
+// ===== Fallback (unknown enum value) =====
+const FALLBACK_COLOR: Record<Theme, string> = {
     light: "bg-zinc-100 text-zinc-700 ring-zinc-300",
     dark: "bg-zinc-800 text-zinc-300 ring-zinc-700",
 };
 
-const FALLBACK_DOT = {
+const FALLBACK_DOT: Record<Theme, string> = {
     light: "bg-zinc-400",
     dark: "bg-zinc-500",
 };
 
-// ===== Props (discriminated union — strict typing) =====
+// ===== Props (discriminated union) =====
 interface AppointmentStatusPillProps {
     kind: "appointment";
     status: AppointmentStatus;
@@ -84,46 +86,30 @@ interface PaymentStatusPillProps {
 
 type StatusPillProps = AppointmentStatusPillProps | PaymentStatusPillProps;
 
-export function StatusPill({ kind, status }: StatusPillProps) {
+export function StatusPill(props: StatusPillProps) {
     const { theme } = useThemeStore();
-    const isDark = theme === "dark";
+    const t: Theme = theme === "dark" ? "dark" : "light";
 
-    let colorClass = isDark ? FALLBACK_COLOR.dark : FALLBACK_COLOR.light;
-    let dotClass = isDark ? FALLBACK_DOT.dark : FALLBACK_DOT.light;
+    let colorClass = FALLBACK_COLOR[t];
+    let dotClass = FALLBACK_DOT[t];
 
-    if (kind === "appointment") {
-        const map = isDark
-            ? APPOINTMENT_STATUS_COLORS.dark
-            : APPOINTMENT_STATUS_COLORS.light;
-        const dotMap = isDark
-            ? APPOINTMENT_STATUS_DOTS.dark
-            : APPOINTMENT_STATUS_DOTS.light;
-
-        const mapped = map[status as keyof typeof map];
-        if (mapped) {
-            colorClass = mapped;
-            dotClass = dotMap[status as keyof typeof dotMap] ?? dotClass;
+    if (props.kind === "appointment") {
+        const color = APPOINTMENT_STATUS_COLORS[t][props.status];
+        const dot = APPOINTMENT_STATUS_DOTS[t][props.status];
+        if (color) {
+            colorClass = color;
+            dotClass = dot;
         } else if (process.env.NODE_ENV !== "production") {
-            console.warn(
-                `[StatusPill] Unmapped appointment status: "${status}". Add to APPOINTMENT_STATUS_COLORS.`
-            );
+            console.warn(`[StatusPill] Unmapped appointment status: "${props.status}".`);
         }
     } else {
-        const map = isDark
-            ? PAYMENT_STATUS_COLORS.dark
-            : PAYMENT_STATUS_COLORS.light;
-        const dotMap = isDark
-            ? PAYMENT_STATUS_DOTS.dark
-            : PAYMENT_STATUS_DOTS.light;
-
-        const mapped = map[status as keyof typeof map];
-        if (mapped) {
-            colorClass = mapped;
-            dotClass = dotMap[status as keyof typeof dotMap] ?? dotClass;
+        const color = PAYMENT_STATUS_COLORS[t][props.status];
+        const dot = PAYMENT_STATUS_DOTS[t][props.status];
+        if (color) {
+            colorClass = color;
+            dotClass = dot;
         } else if (process.env.NODE_ENV !== "production") {
-            console.warn(
-                `[StatusPill] Unmapped payment status: "${status}". Add to PAYMENT_STATUS_COLORS.`
-            );
+            console.warn(`[StatusPill] Unmapped payment status: "${props.status}".`);
         }
     }
 
@@ -132,7 +118,7 @@ export function StatusPill({ kind, status }: StatusPillProps) {
             className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide ring-1 whitespace-nowrap ${colorClass}`}
         >
             <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} />
-            {status}
+            {props.status}
         </span>
     );
 }

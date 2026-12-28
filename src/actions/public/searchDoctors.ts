@@ -1,6 +1,7 @@
 "use server";
 
 import { api } from "@/shared/api";
+import { API_ENDPOINTS } from "@/shared/config/constants/api_endpoints";
 import { PublicDoctor } from "@/shared/types";
 import {  PublicDoctorSearchData, publicDoctorSearchSchema } from "@/shared/types/schemas";
 
@@ -19,8 +20,5 @@ export async function searchDoctorsAction(params: PublicDoctorSearchData): Promi
     }
   });
 
-  return api<PublicDoctor[]>(`/api/v1/public-corner/view-doctors?${queryParams.toString()}`, {
-    method: "GET",
-    // No authorization header needed for public corner
-  });
+  return api<PublicDoctor[]>(API_ENDPOINTS.PUBLIC.VIEW_DOCTORS(queryParams));
 }

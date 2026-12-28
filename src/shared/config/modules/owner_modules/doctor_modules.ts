@@ -14,49 +14,49 @@ export const DOCTOR_MODULE_OPTIONS = [
   {
     title: "Add Doctor",
     description: "Register a new doctor profile in the system.",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/add`,
+    href: APP_URLS.OWNER_DOCTOR_CREATE,
     icon: UserPlus,
   },
   {
     title: "View Doctors List",
     description: "Browse and manage all registered doctors.",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/list`,
+    href: APP_URLS.OWNER_DOCTOR_LIST,
     icon: Users,
   },
   {
     title: "Assign Doctor",
     description: "Assign a doctor to specific clinic departments or roles.",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/assign`,
+    href: APP_URLS.OWNER_DOCTOR_ASSIGN,
     icon: UserCheck,
   },
   {
     title: "Create Schedule",
     description: "Set up weekly availability and visiting hours.",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/schedule/create`,
+    href: APP_URLS.OWNER_DOCTOR_SCHEDULE_CREATE,
     icon: CalendarPlus,
   },
   {
     title: "Modify Schedule",
     description: "Update or override an existing doctor's schedule.",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/schedule/modify`,
+    href: APP_URLS.OWNER_DOCTOR_SCHEDULE_MODIFY,
     icon: CalendarClock,
   },
   {
     title: "Change Assignment",
     description: "Reassign a doctor to different clinics or shifts.",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/reassign`,
+    href: APP_URLS.OWNER_DOCTOR_REASSIGN,
     icon: RefreshCcw,
   },
   {
     title: "Mark Exit",
     description: "Process a doctor's departure and revoke access.",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/exit`,
+    href: APP_URLS.OWNER_DOCTOR_EXIT,
     icon: LogOut,
   },
   {
     title: "Lookup Doctor Database",
     description: "View Doctors Registered in this system",
-    href: `${APP_URLS.OWNER_DASHBOARD}/doctors/all-doctors-lookup`,
+    href: APP_URLS.OWNER_DOCTOR_LOOKUP,
     icon: SearchIcon  
   }
 ];

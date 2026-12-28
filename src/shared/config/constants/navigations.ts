@@ -33,17 +33,17 @@ export const SIDEBAR_CONFIG: Record<"OWNER" | "STAFF", SidebarItem[]> = {
         },
         {
             title: "Doctor Module",
-            href: `${APP_URLS.OWNER_DASHBOARD}/doctors`, // Will render cards: create, assign, exit
+            href: APP_URLS.OWNER_DOCTORS, // Will render cards: create, assign, exit
             icon: Stethoscope,
         },
         {
             title: "Staff Module",
-            href: `${APP_URLS.OWNER_DASHBOARD}/clinic-members`, // Will render cards for staff management
+            href: APP_URLS.OWNER_CLINIC_MEMBERS, // Will render cards for staff management
             icon: UserSquare2,
         },
         {
             title: "Patient Module",
-            href: `${APP_URLS.OWNER_DASHBOARD}/patient-module`, // Will render cards for patient records/analytics
+            href: APP_URLS.OWNER_PATIENT_MODULE, // Will render cards for patient records/analytics
             icon: Users,
         },
     ],
@@ -56,22 +56,22 @@ export const SIDEBAR_CONFIG: Record<"OWNER" | "STAFF", SidebarItem[]> = {
         },
         {
             title: "Book Appointment",
-            href: `${APP_URLS.CLINIC_MEMBER_DASHBOARD}/appointments/book`, // Direct task URL
+            href: APP_URLS.CLINIC_MEMBER_BOOK_APPOINTMENT, // Direct task URL
             icon: CalendarPlus,
         },
         {
             title: "Mark Arrival",
-            href: `${APP_URLS.CLINIC_MEMBER_DASHBOARD}/queue/arrival`, // Direct task URL
+            href: APP_URLS.CLINIC_MEMBER_QUEUE_ARRIVAL, // Direct task URL
             icon: ClipboardCheck,
         },
         {
             title: "Patient Queue",
-            href: `${APP_URLS.CLINIC_MEMBER_DASHBOARD}/queue/view`, // Direct task URL
+            href: APP_URLS.CLINIC_MEMBER_QUEUE_VIEW, // Direct task URL
             icon: ListOrdered,
         },
         {
             title: "Doctors Schedule",
-            href: `${APP_URLS.CLINIC_MEMBER_DASHBOARD}/schedule`, // Direct task URL
+            href: APP_URLS.CLINIC_MEMBER_SCHEDULE, // Direct task URL
             icon: CalendarDays,
         },
     ],

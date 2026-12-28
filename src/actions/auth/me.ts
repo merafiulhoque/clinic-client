@@ -1,7 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { api } from "@/shared/api";
+import { API_ENDPOINTS } from "@/shared/config/constants/api_endpoints";
 
 export type AuthUser = {
   id: string | number;
@@ -9,17 +9,10 @@ export type AuthUser = {
 };
 
 export async function getMeAction(): Promise<AuthUser | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("accessToken")?.value;
-
-  if (!token) return null;
-
+  
   try {
-    const user = await api<AuthUser>("/api/v1/auth/me", {
+    const user = await api<AuthUser>(API_ENDPOINTS.AUTH.ME, {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
     });
     return user;
   } catch {

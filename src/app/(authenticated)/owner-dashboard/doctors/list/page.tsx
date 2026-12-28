@@ -58,7 +58,7 @@ export default function DoctorsListPage() {
             {/* ===== Header & Navigation ===== */}
             <div className="space-y-4 animate-fade-slide-up">
                 <Link
-                    href={`${APP_URLS.OWNER_DASHBOARD}/doctors`}
+                    href={APP_URLS.OWNER_DOCTORS}
                     className={`group inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
@@ -92,7 +92,7 @@ export default function DoctorsListPage() {
                     </div>
 
                     <Link
-                        href={`${APP_URLS.OWNER_DASHBOARD}/doctors/add`}
+                        href={APP_URLS.OWNER_DOCTOR_CREATE}
                         className={`inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-semibold
                         transition-all duration-200 ease-out
                         hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
@@ -132,7 +132,7 @@ export default function DoctorsListPage() {
                         You haven&apos;t registered any doctors yet. Add your first doctor to get started.
                     </p>
                     <Link
-                        href={`${APP_URLS.OWNER_DASHBOARD}/doctors/add`}
+                        href={APP_URLS.OWNER_DOCTOR_CREATE}
                         className={`inline-flex items-center gap-1.5 px-6 py-2.5 rounded-lg text-sm font-semibold
                         transition-all duration-200 ease-out
                         hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]

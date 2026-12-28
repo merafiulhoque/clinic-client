@@ -24,8 +24,7 @@ describe("searchDoctorsAction", () => {
     });
 
     expect(apiMock).toHaveBeenCalledWith(
-      "/api/v1/public-corner/view-doctors?clinicName=north+clinic&doctorName=dr.+lee&page=1&limit=20",
-      { method: "GET" }
+      "/api/v1/public-corner/view-doctors?clinicName=north+clinic&doctorName=dr.+lee&page=1&limit=20"
     );
   });
 

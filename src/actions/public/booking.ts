@@ -1,6 +1,7 @@
 "use server";
 
 import { api } from "@/shared/api";
+import { API_ENDPOINTS } from "@/shared/config/constants/api_endpoints";
 import { AppointmentInfo, PublicSlot } from "@/shared/types";
 import { BookingFormData, bookingFormSchema } from "@/shared/types/schemas";
 import { decodeId } from "@/shared/utils/hashids";
@@ -14,9 +15,7 @@ export async function getSlotsAction(publicId: string, date: string): Promise<Pu
     throw new Error("Invalid clinic link");
   }
 
-  return api<PublicSlot[]>(`/api/v1/public-corner/${doctorClinicId}/slots?date=${date}`, {
-    method: "GET",
-  });
+  return await api<PublicSlot[]>(API_ENDPOINTS.PUBLIC.GET_SLOTS(doctorClinicId, date));
 }
 
 // 2. Book the appointment
@@ -30,10 +29,8 @@ export async function bookSlotAction(data: BookingFormData): Promise<Appointment
 
   // Your backend schema uses z.iso.date().transform() on the server, 
   // so we just pass the YYYY-MM-DD string exactly as it is.
-  const backendResponse = await api<AppointmentInfo>(`/api/v1/public-corner/book-slot`, {
+  return await api<AppointmentInfo>(API_ENDPOINTS.PUBLIC.BOOK_SLOT, {
     method: "POST",
     body: parsed.data,
   });
-  console.log(backendResponse)
-  return backendResponse
 }

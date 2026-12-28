@@ -47,9 +47,9 @@ export type ClinicStats = {
 
 
 export enum AppointmentStatus {
-  PENDING = "Pending",
-  CONFIRMED = "Confirmed",
-  CANCELLED = "Cancelled"
+  PENDING = "PENDING",
+  CONFIRMED = "CONFIRMED",
+  CANCELLED = "CANCELLED"
 };
 
 export interface AppointmentItem {
@@ -217,9 +217,9 @@ export type AppointmentOtpResponse = {
 };
 
 export enum BookingPaymentStatus {
-  UNPAID = "Unpaid", // totally not paid
-  PARTIAL = "Partial Paid", // only reg fees paid
-  PAID = "Fully Paid" ,// reg fee plus doctor fees both paid
+  UNPAID = "UNPAID", // totally not paid
+  PARTIAL = "PARTIAL", // only reg fees paid
+  PAID = "PAID" ,// reg fee plus doctor fees both paid
 }
 
 export interface DoctorInfo {

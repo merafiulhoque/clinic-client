@@ -5,7 +5,7 @@ export const MODULES = [
     {
         title: "Doctor Module",
         description: "Manage doctor profiles, assignments, and schedules.",
-        href: `${APP_URLS.OWNER_DASHBOARD}/doctors`,
+        href: APP_URLS.OWNER_DOCTORS,
         icon: Stethoscope,
         color: "text-blue-500",
         bgColor: "bg-blue-500/10",
@@ -13,7 +13,7 @@ export const MODULES = [
     {
         title: "Clinic Member Module",
         description: "Manage receptionists, roles, and system access.",
-        href: `${APP_URLS.OWNER_DASHBOARD}/clinic-members`,
+        href: APP_URLS.OWNER_CLINIC_MEMBERS,
         icon: UserSquare2,
         color: "text-green-500",
         bgColor: "bg-green-500/10",
@@ -21,7 +21,7 @@ export const MODULES = [
     {
         title: "Patient Module",
         description: "View patient records, history, and clinic analytics.",
-        href: `${APP_URLS.OWNER_DASHBOARD}/patient-module`,
+        href: APP_URLS.OWNER_PATIENT_MODULE,
         icon: Users,
         color: "text-purple-500",
         bgColor: "bg-purple-500/10",

@@ -10,7 +10,7 @@ import { useClinicStore, UserClinicInfo } from "@/shared/state-management/stores
 import FullScreenLoader from "@/components/ui/Loader";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { showToast } from "@/shared/state-management/stores/toast-store";
-import getUserClinicsAction from "@/actions/clinics/getUserClinicAction";
+import { getUserClinicsAction } from "@/actions/clinics/getUserClinicAction";
 import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { useSignOut } from "@/shared/state-management/hooks/useSignOut";
 

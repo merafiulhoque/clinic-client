@@ -1,8 +1,9 @@
 "use server";
 
 import { api } from "@/shared/api";
+import { API_ENDPOINTS } from "@/shared/config/constants/api_endpoints";
 import { CreateScheduleData, createScheduleSchema } from "@/shared/types/schemas";
-import { cookies } from "next/headers";
+
 
 export type DoctorOfClinic = {
   doctorClinicId: number;
@@ -15,32 +16,18 @@ export type ClinicWithDoctors = {
 };
 
 export async function getAllAssignedDoctorsAction(): Promise<ClinicWithDoctors[]> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("accessToken")?.value;
-
-  if (!token) throw new Error("Session expired");
-
   // Adjust this endpoint URL to match your newly created backend route
-  return api<ClinicWithDoctors[]>("/api/v1/doctor-clinic/all", {
-    method: "GET",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  return await api<ClinicWithDoctors[]>(API_ENDPOINTS.DOCTOR_CLINIC.CLINICS_AND_DOCTORS);
 }
 
 export async function createScheduleAction(data: CreateScheduleData) {
   const parsed = createScheduleSchema.safeParse(data);
   if (!parsed.success) return { success: false, message: "Invalid schedule data" };
 
-  const cookieStore = await cookies();
-  const token = cookieStore.get("accessToken")?.value;
-
-  if (!token) return { success: false, message: "Session expired" };
-
   try {
-    const response = await api<string>("/api/v1/schedule/create", {
+    const response = await api<string>(API_ENDPOINTS.SCHEDULE.CREATE, {
       method: "POST",
       body: parsed.data,
-      headers: { Authorization: `Bearer ${token}` },
     });
     return { success: true, message: response };
   } catch (error: unknown) {

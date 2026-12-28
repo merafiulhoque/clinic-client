@@ -107,7 +107,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
         if (!selectedDate) return;
 
         router.push(
-            `/patients-corner/book/${publicId}/slots?date=${selectedDate}`
+            APP_URLS.BOOK_APPOINTMENT_SLOTS(publicId, selectedDate)
         );
     };
 

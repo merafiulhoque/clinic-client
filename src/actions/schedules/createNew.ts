@@ -1,7 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { api } from "@/shared/api";
+import { API_ENDPOINTS } from "@/shared/config/constants/api_endpoints";
 import { CreateScheduleData, createScheduleSchema } from "@/shared/types/schemas";
 
 export async function createNewScheduleAction(data: CreateScheduleData) {
@@ -11,18 +11,10 @@ export async function createNewScheduleAction(data: CreateScheduleData) {
     return { success: false, message: "Invalid schedule data" };
   }
 
-  const cookieStore = await cookies();
-  const token = cookieStore.get("accessToken")?.value;
-
-  if (!token) {
-    return { success: false, message: "Session expired. Please sign in again." };
-  }
-
   try {
-    const response = await api<string>("/api/v1/schedule/create", {
+    const response = await api<string>(API_ENDPOINTS.SCHEDULE.CREATE, {
       method: "POST",
       body: parsed.data,
-      headers: { Authorization: `Bearer ${token}` },
     });
     
     return { success: true, message: response };
