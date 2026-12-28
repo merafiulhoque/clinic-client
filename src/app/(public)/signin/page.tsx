@@ -9,9 +9,9 @@ import { Loader2, Eye, EyeOff, AlertCircle, LogIn, ArrowLeft } from "lucide-reac
 
 import { userSigninSchema, UserSigninData } from "@/shared/types/schemas";
 import { signingAction } from "@/actions/auth/signin";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function SigningPage() {
     const { theme } = useThemeStore();

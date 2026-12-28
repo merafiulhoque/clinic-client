@@ -10,10 +10,10 @@ import {
     X,
 } from "lucide-react";
 
-import { useClinicStore, UserClinicInfo } from "@/shared/stores/clinic-store";
-import { useAuthStore } from "@/shared/stores/auth-store";
+import { useClinicStore, UserClinicInfo } from "@/shared/state-management/stores/clinic-store";
+import { useAuthStore } from "@/shared/state-management/stores/auth-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { formatClinicName } from "@/shared/utils/formatClinicName";
 import Image from "next/image";
 

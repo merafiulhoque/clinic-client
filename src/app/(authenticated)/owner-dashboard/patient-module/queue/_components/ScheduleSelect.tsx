@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, Stethoscope } from "lucide-react";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { DoctorScheduleItem } from "@/shared/types";
 import { minutesToTime } from "@/shared/utils/formatTime";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, Info } from "lucide-react";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 interface EmptyStateProps {
     /** Icon to display above the title. Pass a lucide-react icon element. */

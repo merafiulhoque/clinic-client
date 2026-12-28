@@ -6,13 +6,13 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { Building2, MapPin, Plus, ArrowRight, ArrowLeft, LogOut } from "lucide-react";
 
-import { useClinicStore, UserClinicInfo } from "@/shared/stores/clinic-store";
+import { useClinicStore, UserClinicInfo } from "@/shared/state-management/stores/clinic-store";
 import FullScreenLoader from "@/components/ui/Loader";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import getUserClinicsAction from "@/actions/clinics/getUserClinicAction";
-import { useThemeStore } from "@/shared/stores/theme-store";
-import { useSignOut } from "@/shared/hooks/useSignOut";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
+import { useSignOut } from "@/shared/state-management/hooks/useSignOut";
 
 export default function ClinicSelectionPage() {
     const router = useRouter();

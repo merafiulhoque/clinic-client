@@ -12,8 +12,8 @@ import {
     Stethoscope,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
-import { showToast } from "@/shared/stores/toast-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { minutesToTime } from "@/shared/utils/formatTime";
 import { BookingFormData } from "@/shared/types/schemas";
@@ -21,7 +21,7 @@ import { TodayScheduleItem, WalkinBookingResult } from "@/shared/types";
 import { getTodaySchedulesAction } from "@/actions/patient-module/getTodaySchedule";
 import { createWalkinBookingAction } from "@/actions/patient-module/createWalkinBooking";
 import { PatientBookingForm } from "@/components/re-usables/PatientBookingForm";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 
 const getTodayDate = () => new Date().toISOString().split("T")[0];

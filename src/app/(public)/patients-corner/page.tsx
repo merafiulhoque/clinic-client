@@ -22,7 +22,7 @@ import {
     searchFormSchema,
 } from "@/shared/types/schemas";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 
 export default function PublicDoctorSearchPage() {

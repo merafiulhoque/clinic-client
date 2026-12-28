@@ -14,7 +14,7 @@ import {
 
 import { ConfirmedAppointmentCardProps, PaymentType } from "@/shared/types";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 
 export function ConfirmedAppointmentCard({

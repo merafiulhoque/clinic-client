@@ -1,4 +1,4 @@
-import { UserClinicInfo } from "../stores/clinic-store";
+import { UserClinicInfo } from "@/shared/state-management/stores/clinic-store";
 
 export const formatClinicName = (
     clinic: UserClinicInfo | null

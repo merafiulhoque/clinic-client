@@ -1,4 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("./utility/token", () => ({
+  getToken: vi.fn().mockResolvedValue(undefined),
+  setToken: vi.fn().mockResolvedValue(undefined),
+  clearTokens: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(),
+}));
+
 import { api } from "./index";
 
 describe("api", () => {
@@ -27,18 +38,16 @@ describe("api", () => {
     });
 
     expect(result).toEqual({ id: 12 });
-    expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.test/doctors",
-      expect.objectContaining({
-        method: "POST",
-        body: JSON.stringify({ name: "Dr. Lee" }),
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer token",
-        },
-        cache: "no-store",
-      })
-    );
+
+    const [url, init] = fetchMock.mock.calls[0];
+    const headers = new Headers(init.headers);
+
+    expect(url).toBe("https://api.example.test/doctors");
+    expect(init.method).toBe("POST");
+    expect(init.body).toBe(JSON.stringify({ name: "Dr. Lee" }));
+    expect(init.cache).toBe("no-store");
+    expect(headers.get("Content-Type")).toBe("application/json");
+    expect(headers.get("Authorization")).toBe("Bearer token");
   });
 
   it("uses the API error message for failed JSON responses", async () => {

@@ -16,11 +16,11 @@ import {
     Loader2,
 } from "lucide-react";
 
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { emailSchema } from "@/shared/types/zodHelpers";
 import { requestPasswordResetLinkAction } from "@/actions/auth/requestPasswordLink";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 const resetLinkFormSchema = z.object({
     email: emailSchema,

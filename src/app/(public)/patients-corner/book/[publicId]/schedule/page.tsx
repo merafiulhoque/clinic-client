@@ -16,7 +16,7 @@ import {
 import { getDoctorScheduleAction } from "@/actions/public/getSchedule";
 import { minutesToTime } from "@/shared/utils/formatTime";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 
 export default function ViewSchedulePage({ params }: { params: Promise<{ publicId: string }> }) {

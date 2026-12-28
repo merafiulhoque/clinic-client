@@ -1,9 +1,10 @@
 "use server"
 
-import {cookies} from "next/headers";
 import {API_ENDPOINTS} from "@/shared/config/constants/api_endpoints";
 import {api} from "@/shared/api";
 import {UserSigninData, userSigninSchema} from "@/shared/types/schemas";
+import { setToken } from "@/shared/api/utility/token";
+import { ACCESS_TOKEN_TTL_SECONDS, REFRESH_TOKEN_TTL_SECONDS } from "@/shared/api/constants/appConstants";
 
 export async function signingAction(data: UserSigninData) {
     const parsed = userSigninSchema.safeParse(data);
@@ -18,32 +19,25 @@ export async function signingAction(data: UserSigninData) {
             {
                 method: "POST",
                 body: parsed.data,
+                skipAuth: true
             }
         );
 
-        const cookieStore = await cookies();
+        await setToken(
+            "accessToken",
+            response.accessToken,
+            ACCESS_TOKEN_TTL_SECONDS
+        )
 
-        // Set HTTP-only cookies to keep tokens secure on the server[cite: 3]
-        cookieStore.set("accessToken", response.accessToken, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
-            path: "/",
-            maxAge: 60 * 60, // 1 hour lifetime[cite: 1]
-        });
-
-        cookieStore.set("refreshToken", response.refreshToken, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
-            path: "/",
-            maxAge: 7 * 24 * 60 * 60, // 7 days lifetime[cite: 1]
-        });
+        await setToken(
+            "refreshToken",
+            response.refreshToken,
+            REFRESH_TOKEN_TTL_SECONDS
+        )
 
         return { success: true, message: "Signed in successfully" };
         
     } catch (error) {
-        // The api utility parses { error: "msg" } and throws it as error.message[cite: 2]
         return { success: false, message: error instanceof Error ? error.message : "Failed to sign in" };
     }
 }

@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { ArrowRight, Activity, Stethoscope, Users } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import { FALLBACK_ACCENT, MODULE_ACCENTS, MODULES } from "@/shared/config/modules/owner_modules/ownerMainModule";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { getClinicStatsAction } from "@/actions/clinics/getStat";
 import { useQuery } from "@tanstack/react-query";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export interface TabToggleItem {
     key: string;

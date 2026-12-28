@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { PATIENT_MODULE_FOR_OWNER } from "@/shared/config/modules/owner_modules/patientModules";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { CARD_ACCENTS } from "@/shared/config/modules/owner_modules/patientModules";
 
 

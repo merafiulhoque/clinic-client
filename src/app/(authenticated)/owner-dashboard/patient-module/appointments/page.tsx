@@ -14,10 +14,10 @@ import {
     Stethoscope,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import { ViewAppointmentParams } from "@/shared/types";
 import { viewAppointmentsAction } from "@/actions/patient-module/viewAppointments";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import FullScreenLoader from "@/components/ui/Loader";
 

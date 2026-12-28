@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { CARD_ACCENTS, DOCTOR_MODULE_OPTIONS } from "@/shared/config/modules/owner_modules/doctor_modules";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 
 export default function DoctorModulePage() {

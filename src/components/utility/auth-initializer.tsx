@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useAuthStore } from "@/shared/stores/auth-store";
+import { useAuthStore } from "@/shared/state-management/stores/auth-store";
 import { getMeAction } from "@/actions/auth/me";
 import FullScreenLoader from "@/components/ui/Loader";
 

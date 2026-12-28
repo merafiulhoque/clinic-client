@@ -28,8 +28,8 @@ import {
     ViewAppointmentStatusType,
 } from "@/shared/types";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { showToast } from "@/shared/stores/toast-store";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { AppointmentOtpModal } from "@/components/re-usables/AppointmentOtpModal";
 import { AppointmentStatusReceipt } from "@/components/re-usables/AppointmentStatusReceipt";
 import { sendAppointmentOtpAction } from "@/actions/appointments/appointmentOTP";

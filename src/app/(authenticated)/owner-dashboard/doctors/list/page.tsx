@@ -12,10 +12,10 @@ import {
 } from "lucide-react";
 
 import { getDoctorsListAction } from "@/actions/doctors/getDoctorsListAction";
-import { useDoctorStore } from "@/shared/stores/doctor-store";
+import { useDoctorStore } from "@/shared/state-management/stores/doctor-store";
 import FullScreenLoader from "@/components/ui/Loader";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function DoctorsListPage() {
     const { setDoctors } = useDoctorStore();

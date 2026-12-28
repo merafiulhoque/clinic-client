@@ -9,10 +9,10 @@ import { Loader2, Eye, EyeOff, AlertCircle, UserPlus, ArrowLeft } from "lucide-r
 
 import { userSignupSchema, UserSignupData } from "@/shared/types/schemas";
 import { signupAction } from "@/actions/auth/signup";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { useMutation } from "@tanstack/react-query";
-import { useThemeStore } from "@/shared/stores/theme-store"; // adjust path if needed
+import { useThemeStore } from "@/shared/state-management/stores/theme-store"; // adjust path if needed
 
 export default function SignupPage() {
     const router = useRouter();

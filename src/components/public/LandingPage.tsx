@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { CalendarCheck, Stethoscope, ArrowRight } from "lucide-react";
-import { useThemeStore } from "@/shared/stores/theme-store"; // adjust path if needed
+import { useThemeStore } from "@/shared/state-management/stores/theme-store"; // adjust path if needed
 
 export default function LandingPage() {
     const { theme } = useThemeStore();

@@ -14,9 +14,9 @@ import {
 
 import { clinicCreateSchema, ClinicCreateData } from "@/shared/types/schemas";
 import { createClinicAction } from "@/actions/clinics/createClinic";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function CreateClinicPage() {
     const router = useRouter();

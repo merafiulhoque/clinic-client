@@ -9,11 +9,11 @@ import {
     AlertCircle,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
-import { useClinicMemberStore } from "@/shared/stores/clinic-member-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
+import { useClinicMemberStore } from "@/shared/state-management/stores/clinic-member-store";
 import { getClinicMembersAction } from "@/actions/clinic-members/getMembers";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 
 // Role badge colors — theme-aware

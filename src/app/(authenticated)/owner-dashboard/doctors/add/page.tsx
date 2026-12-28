@@ -10,9 +10,9 @@ import { Loader2, ArrowLeft, UserPlus, Eye, EyeOff, AlertCircle } from "lucide-r
 
 import { createDoctorSchema, CreateDoctorData } from "@/shared/types/schemas";
 import { createDoctorAction } from "@/actions/doctors/createNewDoctor";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { SECTION_ACCENTS } from "@/shared/config/modules/owner_modules/doctor_modules";
 import SectionHeader from "@/components/ui/SectionHeader";
 

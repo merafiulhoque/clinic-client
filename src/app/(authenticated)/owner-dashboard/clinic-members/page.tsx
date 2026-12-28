@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { CARD_ACCENTS, CARD_ICONS, CLINIC_MEMBER_MODULE_OPTIONS } from "@/shared/config/modules/owner_modules/clinicMemberModule";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 
 

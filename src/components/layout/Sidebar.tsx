@@ -13,13 +13,13 @@ import {
     ArrowLeftRight,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
-import { useAuthStore } from "@/shared/stores/auth-store";
-import { useDoctorStore } from "@/shared/stores/doctor-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
+import { useAuthStore } from "@/shared/state-management/stores/auth-store";
+import { useDoctorStore } from "@/shared/state-management/stores/doctor-store";
 import { SIDEBAR_CONFIG } from "@/shared/config/constants/navigations";
 import { signoutAction } from "@/actions/auth/signout";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export function Sidebar() {
     const pathname = usePathname();

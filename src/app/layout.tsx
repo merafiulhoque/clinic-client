@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css"; // Assuming you have standard Tailwind globals
 
-import { QueryProvider } from "@/shared/providers/query-provider";
+import { QueryProvider } from "@/shared/state-management/providers/query-provider";
 import { Toaster } from "@/components/ui/Toaster";
 
 const inter = Inter({ subsets: ["latin"] });

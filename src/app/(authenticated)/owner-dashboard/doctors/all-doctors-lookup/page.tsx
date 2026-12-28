@@ -16,7 +16,7 @@ import {
     Loader2,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import { lookupDoctorsAction } from "@/actions/doctors/lookupAction";
 import {
     assignDoctorToClinicSchema,
@@ -24,7 +24,7 @@ import {
 } from "@/shared/types/schemas";
 import { assignDoctorAction } from "@/actions/doctors/assignDoctorAction";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 import { DoctorLookupResult } from "@/shared/types";
 

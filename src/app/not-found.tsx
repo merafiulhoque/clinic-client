@@ -1,6 +1,6 @@
 "use client";
 import { ArrowLeft, FileQuestion } from "lucide-react";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function NotFound() {
     const { theme } = useThemeStore();

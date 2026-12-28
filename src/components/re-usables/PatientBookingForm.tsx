@@ -7,7 +7,7 @@ import { AlertCircle, Loader2, Phone, User } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
 
 import { BookingFormData, bookingFormSchema } from "@/shared/types/schemas";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 interface PatientBookingFormProps {
     scheduleId: number;

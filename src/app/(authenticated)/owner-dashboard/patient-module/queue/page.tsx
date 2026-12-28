@@ -11,8 +11,8 @@ import {
 } from "@/actions/patient-module/queue";
 import { DoctorScheduleItem, PatientQueueItem } from "@/shared/types";
 import { BookingPaymentStatus } from "@/shared/types";
-import { useClinicStore } from "@/shared/stores/clinic-store";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { EmptyState } from "@/components/re-usables/EmptyState";
 import { QueuePageHeader } from "./_components/QueuePageHeader";

@@ -2,7 +2,7 @@
 "use client";
 
 import { QueryClientProvider } from "@tanstack/react-query";
-import { getQueryClient } from "@/shared/lib/query-client";
+import { getQueryClient } from "@/shared/state-management/lib/query-client";
 import { ReactNode } from "react";
 
 export function QueryProvider({ children }: { children: ReactNode }) {

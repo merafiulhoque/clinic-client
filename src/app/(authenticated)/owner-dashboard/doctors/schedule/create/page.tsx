@@ -15,7 +15,7 @@ import {
     Building2,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import {
     DoctorOfClinic,
     getAllAssignedDoctorsAction,
@@ -23,9 +23,9 @@ import {
 import { CreateScheduleData, createScheduleSchema } from "@/shared/types/schemas";
 import { createNewScheduleAction } from "@/actions/schedules/createNew";
 import { timeToMinutes } from "@/shared/utils/formatTime";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 import { Weekday } from "@/shared/constants";
 import { ScheduleFormValues } from "@/shared/types";

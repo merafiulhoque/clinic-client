@@ -1,6 +1,6 @@
 "use client";
 
-import { useToastStore } from "@/shared/stores/toast-store";
+import { useToastStore } from "@/shared/state-management/stores/toast-store";
 import { useEffect, useState } from "react";
 
 export function Toaster() {

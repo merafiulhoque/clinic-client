@@ -1,7 +1,7 @@
 "use server"
 
 // Replace UserClinics with UserClinicInfo in the import and return type
-import {UserClinicInfo} from "@/shared/stores/clinic-store";
+import {UserClinicInfo} from "@/shared/state-management/stores/clinic-store";
 import {cookies} from "next/headers";
 import {api} from "@/shared/api";
 import {API_ENDPOINTS} from "@/shared/config/constants/api_endpoints";

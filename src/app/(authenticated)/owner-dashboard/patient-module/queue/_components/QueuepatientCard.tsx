@@ -1,7 +1,7 @@
 "use client";
 
 import { Clock, Phone, Wallet } from "lucide-react";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { PatientQueueItem } from "@/shared/types";
 import { minutesToTime } from "@/shared/utils/formatTime";
 import { StatusPill } from "@/components/re-usables/StatusPill";

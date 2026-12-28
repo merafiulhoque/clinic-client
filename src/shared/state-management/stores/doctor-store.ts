@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DoctorListItem } from "../types";
+import { DoctorListItem } from "@/shared/types";
 
 interface DoctorState {
   doctors: DoctorListItem[];

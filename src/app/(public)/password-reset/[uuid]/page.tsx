@@ -18,10 +18,10 @@ import {
 } from "lucide-react";
 
 import { resetPasswordAction } from "@/actions/auth/resetPassword";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { passwordSchema } from "@/shared/types/zodHelpers";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 const resetPasswordFormSchema = z
     .object({

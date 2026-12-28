@@ -7,6 +7,7 @@ export const API_ENDPOINTS = {
         ME: "/api/v1/auth/me",
         GET_PASSWORD_LINK: "/api/v1/auth/password-reset-link",
         PASSWORD_RESET: "/api/v1/auth/password-reset",
+        REFRESH: "/api/v1/auth/refresh"
     },
 
     // Clinics and clinic members

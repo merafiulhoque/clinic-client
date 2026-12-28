@@ -13,11 +13,11 @@ import {
     X,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { PatientLookupParams } from "@/shared/types";
 import { patientLookupAction } from "@/actions/patient-module/patientLookup";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import FullScreenLoader from "@/components/ui/Loader";
 
 export default function PatientLookupPage() {

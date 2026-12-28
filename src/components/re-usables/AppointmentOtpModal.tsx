@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { AppointmentOtpResponse, ViewAppointments } from "@/shared/types";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { verifyAppointmentOtpAction } from "@/actions/appointments/appointmentOTP";
 
 interface AppointmentOtpModalProps {

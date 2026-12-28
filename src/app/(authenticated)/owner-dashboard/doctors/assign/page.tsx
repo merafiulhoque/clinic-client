@@ -13,17 +13,17 @@ import {
     AlertCircle,
 } from "lucide-react";
 
-import { useDoctorStore } from "@/shared/stores/doctor-store";
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useDoctorStore } from "@/shared/state-management/stores/doctor-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import {
     assignDoctorToClinicSchema,
     AssignDoctorToClinicData,
 } from "@/shared/types/schemas";
 import { assignDoctorAction } from "@/actions/doctors/assignDoctorAction";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { DoctorListItem } from "@/shared/types";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function AssignDoctorPage() {
     const queryClient = useQueryClient();

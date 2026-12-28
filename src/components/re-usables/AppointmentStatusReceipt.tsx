@@ -26,10 +26,10 @@ import {
     PaymentType,
     ViewAppointmentStatusType,
 } from "@/shared/types";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { createOrderAction } from "@/actions/payment/createOrder";
 import { verifyPaymentAction } from "@/actions/payment/verifyPayment";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { isRazorpayOrderResponse, RazorpayCheckoutOptions, RazorpayFailureResponse, RazorpayInstance, RazorpayOrderResponse, RazorpaySuccessResponse } from "@/shared/types/razorpayTypes";
 
 

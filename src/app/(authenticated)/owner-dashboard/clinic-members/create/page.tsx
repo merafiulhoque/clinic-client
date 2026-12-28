@@ -12,12 +12,12 @@ import {
     Loader2,
 } from "lucide-react";
 
-import { useClinicStore } from "@/shared/stores/clinic-store";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 import { MemberCreateData, memberCreateSchema } from "@/shared/types/schemas";
 import { createClinicMemberAction } from "@/actions/clinic-members/createNew";
-import { showToast } from "@/shared/stores/toast-store";
+import { showToast } from "@/shared/state-management/stores/toast-store";
 import { APP_URLS } from "@/shared/config/constants/urls";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function CreateClinicMemberPage() {
     const { activeClinic } = useClinicStore();

@@ -3,7 +3,7 @@
 import { AuthInitializer } from "@/components/utility/auth-initializer";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Navbar } from "@/components/layout/Navbar";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 export default function AuthenticatedShell({ children }: { children: React.ReactNode }) {
     const { theme } = useThemeStore();

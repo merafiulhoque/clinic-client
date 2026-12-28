@@ -2,7 +2,7 @@
 
 // src/shared/components/ui/full-screen-loader.tsx
 import { Loader2 } from "lucide-react";
-import { useThemeStore } from "@/shared/stores/theme-store";
+import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import Image from "next/image";
 
 interface FullScreenLoaderProps {

@@ -1,6 +1,6 @@
+import { Role } from "@/shared/types";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { Role } from "../types";
 
 
 export type UserClinicInfo = {
