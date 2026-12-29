@@ -11,6 +11,9 @@ export const validateSchema = <T extends ZodType>(
 }
 
 
+
+export const paramsNumberSchema = z.coerce.number().int().positive()
+
 export const emailSchema = z
     .string()
     .trim()

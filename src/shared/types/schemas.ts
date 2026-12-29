@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Weekday } from "../constants";
-import { capitalizeWords, emailSchema, formatMedicalQualifications, nameSchema, optionalNameSchema, passwordSchema, titleCase, titleCaseSchema } from "./zodHelpers";
-import { PaymentType, Role } from ".";
+import { capitalizeWords, emailSchema, formatMedicalQualifications, nameSchema, optionalNameSchema, paramsNumberSchema, passwordSchema, titleCase, titleCaseSchema } from "./zodHelpers";
+import { PaymentMode, PaymentType, Role } from ".";
 
 // auth related schemas
 export const userSignupSchema = z.object({
@@ -270,3 +270,12 @@ export const verifyAppointmentOtpSchema = z.object({
 });
 
 export type VerifyAppointmentOtpType = z.infer<typeof verifyAppointmentOtpSchema>;
+
+export const collectAmountSchema = z.object({
+  amount: z.number().min(0).positive(),
+  appointmentId: paramsNumberSchema,
+  paymentMode: z.enum(PaymentMode),
+  paymentType: z.enum(PaymentType)
+})
+
+export type CollectAmountType = z.infer<typeof collectAmountSchema>

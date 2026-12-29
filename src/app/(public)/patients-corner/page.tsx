@@ -152,7 +152,7 @@ export default function PublicDoctorSearchPage() {
                                 Find a{" "}
                                 <span
                                     className={`bg-clip-text text-transparent ${
-                                        "bg-gradient-to-r from-gradient-from to-gradient-to"
+                                        "bg-linear-to-r from-gradient-from to-gradient-to"
                                     }`}
                                 >
                                     Doctor

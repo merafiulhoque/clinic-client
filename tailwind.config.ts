@@ -26,6 +26,14 @@ const config: Config = {
                 "fade-in": "fade-in 0.2s ease-out both",
                 "slide-up": "slide-up 0.25s ease-out both",
             },
+            colors: {
+                foreground: { DEFAULT: "var(--foreground)" },
+                "foreground-secondary": "var(--foreground-secondary)",
+                accent: { DEFAULT: "var(--accent)", medium: "var(--accent-medium)", ring: "var(--accent-ring)" },
+                "surface-solid": "var(--surface-solid)",
+                "glow-primary": "var(--glow-primary)",
+                "glow-secondary": "var(--glow-secondary)",
+            },
         },
     },
 
