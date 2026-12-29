@@ -97,19 +97,19 @@ export default function PublicDoctorSearchPage() {
     return (
         <div
             className={`relative min-h-screen transition-colors duration-500 ${
-                isDark ? "bg-black text-white" : "bg-[#fdfcfb] text-black"
+                "bg-page-surface text-foreground"
             }`}
         >
             {/* ===== Background Decor ===== */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
                     className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-30 ${
-                        isDark ? "bg-emerald-500" : "bg-amber-200"
+                        "bg-glow-primary"
                     }`}
                 />
                 <div
                     className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 ${
-                        isDark ? "bg-amber-400" : "bg-indigo-300"
+                        "bg-glow-secondary"
                     }`}
                 />
                 <div
@@ -132,9 +132,7 @@ export default function PublicDoctorSearchPage() {
                         transition-all duration-200
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                            "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                         }`}
                     >
                         <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -144,9 +142,7 @@ export default function PublicDoctorSearchPage() {
                     <div className="flex items-center gap-4">
                         <div
                             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                    : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                                "bg-accent-soft ring-accent-border text-accent"
                             }`}
                         >
                             <Stethoscope className="h-6 w-6" />
@@ -156,15 +152,13 @@ export default function PublicDoctorSearchPage() {
                                 Find a{" "}
                                 <span
                                     className={`bg-clip-text text-transparent ${
-                                        isDark
-                                            ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                            : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                        "bg-linear-to-r from-gradient-from to-gradient-to"
                                     }`}
                                 >
                                     Doctor
                                 </span>
                             </h1>
-                            <p className={`text-sm mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <p className={`text-sm mt-1 text-muted-foreground`}>
                                 Search by name, specialization, clinic, or location.
                             </p>
                         </div>
@@ -175,9 +169,7 @@ export default function PublicDoctorSearchPage() {
                 <form
                     onSubmit={handleSubmit(onSubmit)}
                     className={`rounded-2xl border shadow-xl p-5 sm:p-6 animate-fade-slide-up ${
-                        isDark
-                            ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                            : "bg-white border-amber-200 shadow-indigo-500/5"
+                        "bg-surface border-border shadow-card"
                     }`}
                     style={{ animationDelay: "0.05s" }}
                 >
@@ -289,7 +281,7 @@ export default function PublicDoctorSearchPage() {
 
                     <div
                         className={`flex justify-end pt-5 mt-5 border-t ${
-                            isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                            "border-border-subtle"
                         }`}
                     >
                         <button
@@ -299,9 +291,7 @@ export default function PublicDoctorSearchPage() {
                             hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-focus-offset"
                             }`}
                         >
                             <Search className="w-4 h-4" />
@@ -315,22 +305,18 @@ export default function PublicDoctorSearchPage() {
                     {searchParams === null ? (
                         <div
                             className={`max-w-lg mx-auto mt-4 p-8 rounded-2xl border text-center shadow-lg animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                                    : "bg-white border-amber-200 shadow-indigo-500/5"
+                                "bg-surface border-border shadow-card"
                             }`}
                         >
                             <div
                                 className={`mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
-                                    isDark
-                                        ? "bg-emerald-500/10 ring-2 ring-emerald-500/30 text-emerald-400"
-                                        : "bg-indigo-500/10 ring-2 ring-indigo-500/30 text-indigo-500"
+                                    "bg-accent-soft-strong ring-2 ring-accent-ring text-accent-medium"
                                 }`}
                             >
                                 <Search className="w-8 h-8" />
                             </div>
                             <h3 className="text-lg font-semibold mb-2">Ready to search</h3>
-                            <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <p className={`text-sm text-muted-foreground`}>
                                 Enter any filters above or click Search to view all available doctors.
                             </p>
                         </div>
@@ -339,9 +325,7 @@ export default function PublicDoctorSearchPage() {
                     ) : isError ? (
                         <div
                             className={`p-6 rounded-2xl border text-center animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-red-500/10 border-red-500/30 text-red-300"
-                                    : "bg-red-50 border-red-200 text-red-700"
+                                "bg-danger-surface border-danger-border text-danger"
                             }`}
                         >
                             <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -353,22 +337,18 @@ export default function PublicDoctorSearchPage() {
                     ) : !doctors || doctors.length === 0 ? (
                         <div
                             className={`max-w-lg mx-auto mt-4 p-8 rounded-2xl border text-center shadow-lg animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                                    : "bg-white border-amber-200 shadow-indigo-500/5"
+                                "bg-surface border-border shadow-card"
                             }`}
                         >
                             <div
                                 className={`mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
-                                    isDark
-                                        ? "bg-emerald-500/10 ring-2 ring-emerald-500/30 text-emerald-400"
-                                        : "bg-indigo-500/10 ring-2 ring-indigo-500/30 text-indigo-500"
+                                    "bg-accent-soft-strong ring-2 ring-accent-ring text-accent-medium"
                                 }`}
                             >
                                 <Search className="w-8 h-8" />
                             </div>
                             <h3 className="text-lg font-semibold mb-2">No doctors found</h3>
-                            <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <p className={`text-sm text-muted-foreground`}>
                                 No doctors found matching your criteria.
                             </p>
                         </div>
@@ -381,23 +361,19 @@ export default function PublicDoctorSearchPage() {
                                     className={`rounded-2xl border shadow-sm p-5 sm:p-6 flex flex-col gap-5 animate-fade-slide-up
                                     transition-all duration-200 hover:shadow-lg
                                     ${
-                                        isDark
-                                            ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5 hover:border-emerald-400/50"
-                                            : "bg-white border-amber-200 shadow-indigo-500/5 hover:border-indigo-400/50"
+                                        "bg-surface border-border shadow-card hover:border-border-hover-soft"
                                     }`}
                                 >
                                     {/* Doctor header */}
                                     <div
                                         className={`flex flex-col gap-2 border-b pb-4 ${
-                                            isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                                            "border-border-subtle"
                                         }`}
                                     >
                                         <div className="flex items-start gap-3">
                                             <div
                                                 className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                                                    isDark
-                                                        ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                                                        : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                                                    "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                                                 }`}
                                             >
                                                 <Stethoscope className="w-5 h-5" />
@@ -408,9 +384,7 @@ export default function PublicDoctorSearchPage() {
                                                 </h2>
                                                 <span
                                                     className={`inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ring-1 ${
-                                                        isDark
-                                                            ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                                                            : "bg-indigo-50 text-indigo-600 ring-indigo-200"
+                                                        "bg-accent-soft text-accent-hover ring-accent-border"
                                                     }`}
                                                 >
                                                     {doctor.doctorSpecialization || "General"}
@@ -419,7 +393,7 @@ export default function PublicDoctorSearchPage() {
                                         </div>
                                         <p
                                             className={`text-xs ${
-                                                isDark ? "text-zinc-400" : "text-zinc-600"
+                                                "text-muted-foreground"
                                             }`}
                                         >
                                             {doctor.doctorQualification}
@@ -433,7 +407,7 @@ export default function PublicDoctorSearchPage() {
                                     <div className="flex flex-col gap-3">
                                         <h3
                                             className={`text-[11px] font-semibold uppercase tracking-wider ${
-                                                isDark ? "text-zinc-400" : "text-zinc-600"
+                                                "text-muted-foreground"
                                             }`}
                                         >
                                             Available at Clinics
@@ -448,18 +422,14 @@ export default function PublicDoctorSearchPage() {
                                                     <div
                                                         key={clinic.doctorClinicId}
                                                         className={`p-4 rounded-xl border flex flex-col gap-3 transition-colors ${
-                                                            isDark
-                                                                ? "bg-zinc-800/40 border-zinc-700/60 hover:border-emerald-500/40 hover:bg-emerald-500/5"
-                                                                : "bg-amber-50/60 border-amber-200/60 hover:border-indigo-300 hover:bg-indigo-50/40"
+                                                            "bg-surface-card-subtle border-border-neutral-subtle hover:border-border-hover-muted hover:bg-accent-tint"
                                                         }`}
                                                     >
                                                         <div className="flex flex-col gap-1.5">
                                                             <div className="flex items-center gap-1.5">
                                                                 <Building2
                                                                     className={`w-3.5 h-3.5 shrink-0 ${
-                                                                        isDark
-                                                                            ? "text-emerald-400"
-                                                                            : "text-indigo-500"
+                                                                        "text-accent-medium"
                                                                     }`}
                                                                 />
                                                                 <span className="font-semibold text-sm truncate">
@@ -468,9 +438,7 @@ export default function PublicDoctorSearchPage() {
                                                             </div>
                                                             <div
                                                                 className={`flex items-center text-xs gap-1.5 ${
-                                                                    isDark
-                                                                        ? "text-zinc-400"
-                                                                        : "text-zinc-500"
+                                                                    "text-foreground-tertiary"
                                                                 }`}
                                                             >
                                                                 <MapPin className="w-3 h-3 shrink-0" />
@@ -497,9 +465,7 @@ export default function PublicDoctorSearchPage() {
                                                             transition-all duration-200 active:scale-[0.98]
                                                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                                             ${
-                                                                isDark
-                                                                    ? "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 hover:border-emerald-400 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                                                    : "border-indigo-300 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-400 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                                                "border-border-accent-strong text-accent-hover hover:bg-accent-soft hover:border-border-hover-solid focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                                                             }`}
                                                         >
                                                             View Schedule & Book

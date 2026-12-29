@@ -19,6 +19,8 @@ interface QueuePatientCardProps {
     isDimmed?: boolean;
     /** When true, renders a "Collect Fee" button at the bottom of the card */
     showActionButton?: boolean;
+    /** Called when the "Collect Fee" button is clicked. Optional — button stays rendered but inert if not passed */
+    onCollectFee?: (patient: PatientQueueItem) => void;
 }
 
 export function QueuePatientCard({
@@ -28,6 +30,7 @@ export function QueuePatientCard({
     animationDelay = 0,
     isDimmed = false,
     showActionButton = false,
+    onCollectFee,
 }: QueuePatientCardProps) {
     const { theme } = useThemeStore();
     const isDark = theme === "dark";
@@ -49,7 +52,6 @@ export function QueuePatientCard({
             {/* ===== Top row: index + name + status pill ===== */}
             <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                    {/* Queue index */}
                     <span
                         className={`shrink-0 inline-flex items-center justify-center h-7 min-w-7 px-1.5 rounded-md font-mono text-[11px] font-bold ring-1 ${
                             isDark
@@ -60,7 +62,6 @@ export function QueuePatientCard({
                         {index}
                     </span>
 
-                    {/* Patient name */}
                     <div className="min-w-0 flex-1">
                         <h3
                             className={`text-base font-semibold leading-tight break-words ${
@@ -81,7 +82,6 @@ export function QueuePatientCard({
                     </div>
                 </div>
 
-                {/* Status pill */}
                 <div className="shrink-0">
                     <StatusPill kind="appointment" status={patient.status} />
                 </div>
@@ -94,9 +94,8 @@ export function QueuePatientCard({
                 }`}
             />
 
-            {/* ===== Bottom rows: phone + slot time + payment ===== */}
+            {/* ===== Bottom rows ===== */}
             <div className="space-y-2">
-                {/* Phone */}
                 <div className="flex items-center gap-2">
                     <Phone
                         className={`w-3.5 h-3.5 shrink-0 ${
@@ -112,7 +111,6 @@ export function QueuePatientCard({
                     </span>
                 </div>
 
-                {/* Slot time + payment pill row */}
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-1.5">
                         <Clock
@@ -136,7 +134,7 @@ export function QueuePatientCard({
                 </div>
             </div>
 
-            {/* ===== Action button (Collect Fee) ===== */}
+            {/* ===== Action button ===== */}
             {showActionButton && (
                 <div
                     className={`mt-3 pt-3 border-t ${
@@ -145,11 +143,16 @@ export function QueuePatientCard({
                 >
                     <button
                         type="button"
+                        onClick={
+                            onCollectFee ? () => onCollectFee(patient) : undefined
+                        }
+                        disabled={!onCollectFee}
                         className={`w-full inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg text-xs font-semibold
                         transition-all duration-200 ease-out
                         hover:-translate-y-0.5 hover:shadow-md
                         active:translate-y-0 active:scale-[0.98]
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+                        disabled:pointer-events-none disabled:opacity-50
                         ${
                             isDark
                                 ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"

@@ -15,6 +15,8 @@ interface QueueTableProps {
     matchingIds?: Set<number>;
     /** When true, renders an "Action" column with a "Collect Fee" button per row */
     showActionColumn?: boolean;
+    /** Called when the "Collect Fee" button is clicked. Optional — button stays rendered but inert if not passed */
+    onCollectFee?: (patient: PatientQueueItem) => void;
 }
 
 export function QueueTable({
@@ -22,6 +24,7 @@ export function QueueTable({
     searchQuery = "",
     matchingIds,
     showActionColumn = false,
+    onCollectFee,
 }: QueueTableProps) {
     const { theme } = useThemeStore();
     const isDark = theme === "dark";
@@ -169,11 +172,18 @@ export function QueueTable({
                                     <td className="px-4 py-3 text-right">
                                         <button
                                             type="button"
+                                            onClick={
+                                                onCollectFee
+                                                    ? () => onCollectFee(patient)
+                                                    : undefined
+                                            }
+                                            disabled={!onCollectFee}
                                             className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[11px] font-semibold
                                             transition-all duration-200 ease-out
                                             hover:-translate-y-0.5 hover:shadow-md
                                             active:translate-y-0 active:scale-[0.98]
                                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+                                            disabled:pointer-events-none disabled:opacity-50
                                             ${
                                                 isDark
                                                     ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"

@@ -67,9 +67,7 @@ export default function PatientLookupPage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -81,15 +79,13 @@ export default function PatientLookupPage() {
                         Patient{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                "bg-gradient-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Directory
                         </span>
                     </h1>
-                    <p className={`text-sm mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-sm mt-1 text-muted-foreground`}>
                         Search patient records
                         {activeClinic?.clinicName ? (
                             <>
@@ -106,18 +102,14 @@ export default function PatientLookupPage() {
             <form
                 onSubmit={handleSearch}
                 className={`p-5 sm:p-6 rounded-2xl border shadow-sm space-y-5 animate-fade-slide-up ${
-                    isDark
-                        ? "bg-zinc-900/60 border-emerald-500/20"
-                        : "bg-white border-amber-200"
+                    "bg-surface border-border"
                 }`}
                 style={{ animationDelay: "0.05s" }}
             >
                 {/* Tip Banner */}
                 <div
                     className={`flex items-start gap-2.5 p-3 rounded-lg text-xs ${
-                        isDark
-                            ? "bg-amber-500/10 text-amber-200 ring-1 ring-amber-500/30"
-                            : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
+                        isDark ? "bg-warning-surface text-amber-200 ring-1 ring-warning-border" : "bg-warning-surface text-amber-800 ring-1 ring-warning-border"
                     }`}
                 >
                     <Lightbulb className="w-4 h-4 shrink-0 mt-0.5" />
@@ -133,7 +125,7 @@ export default function PatientLookupPage() {
                         <div className="relative">
                             <Phone
                                 className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${
-                                    isDark ? "text-emerald-400" : "text-indigo-500"
+                                    "text-accent-medium"
                                 }`}
                             />
                             <input
@@ -160,9 +152,7 @@ export default function PatientLookupPage() {
                                 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-sm peer-placeholder-shown:font-normal
                                 peer-focus:top-1 peer-focus:translate-y-0 peer-focus:text-[11px] peer-focus:font-medium
                                 ${
-                                    isDark
-                                        ? "text-emerald-400/90 peer-placeholder-shown:text-emerald-400 peer-focus:text-emerald-400"
-                                        : "text-indigo-600/90 peer-placeholder-shown:text-indigo-600 peer-focus:text-indigo-600"
+                                    isDark ? "text-accent/90 peer-placeholder-shown:text-emerald-400 peer-focus:text-accent" : "text-accent/90 peer-placeholder-shown:text-indigo-600 peer-focus:text-accent"
                                 }`}
                             >
                                 Phone Number <span className="opacity-70">(Preferred)</span>
@@ -175,7 +165,7 @@ export default function PatientLookupPage() {
                         <div className="relative">
                             <User
                                 className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${
-                                    isDark ? "text-zinc-500" : "text-zinc-400"
+                                    "text-foreground-placeholder"
                                 }`}
                             />
                             <input
@@ -202,9 +192,7 @@ export default function PatientLookupPage() {
                                 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-sm peer-placeholder-shown:font-normal
                                 peer-focus:top-1 peer-focus:translate-y-0 peer-focus:text-[11px] peer-focus:font-medium
                                 ${
-                                    isDark
-                                        ? "text-zinc-500 peer-focus:text-emerald-400 peer-placeholder-shown:text-zinc-400"
-                                        : "text-zinc-500 peer-focus:text-indigo-600 peer-placeholder-shown:text-zinc-500"
+                                    isDark ? "text-zinc-500 peer-focus:text-accent peer-placeholder-shown:text-zinc-400" : "text-zinc-500 peer-focus:text-accent peer-placeholder-shown:text-zinc-500"
                                 }`}
                             >
                                 Patient Name <span className="opacity-70">(Optional)</span>
@@ -224,9 +212,7 @@ export default function PatientLookupPage() {
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                         }`}
                     >
                         <Search className="h-4 w-4" />
@@ -241,9 +227,7 @@ export default function PatientLookupPage() {
                             transition-all duration-200 active:scale-[0.98]
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
-                                isDark
-                                    ? "border-zinc-700 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800 focus-visible:ring-zinc-400 focus-visible:ring-offset-zinc-900"
-                                    : "border-zinc-300 text-zinc-700 hover:border-zinc-400 hover:bg-zinc-50 focus-visible:ring-zinc-500 focus-visible:ring-offset-white"
+                                isDark ? "border-border-control text-foreground-secondary hover:border-zinc-500 hover:bg-zinc-800 focus-visible:ring-zinc-400 focus-visible:ring-offset-action-offset" : "border-border-control text-foreground-secondary hover:border-zinc-400 hover:bg-zinc-50 focus-visible:ring-zinc-500 focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             <X className="h-3.5 w-3.5" />
@@ -259,18 +243,16 @@ export default function PatientLookupPage() {
                     /* Initial empty state */
                     <div
                         className={`max-w-lg mx-auto p-8 rounded-2xl border text-center ${
-                            isDark
-                                ? "bg-zinc-900/60 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface border-border"
                         }`}
                     >
                         <Search
                             className={`w-10 h-10 mx-auto mb-3 ${
-                                isDark ? "text-zinc-600" : "text-zinc-400"
+                                "text-foreground-icon-muted"
                             }`}
                         />
                         <h3 className="text-base font-semibold mb-1">Start your search</h3>
-                        <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                        <p className={`text-sm text-muted-foreground`}>
                             Enter a phone number or name and click Search to look up patients.
                         </p>
                     </div>
@@ -279,9 +261,7 @@ export default function PatientLookupPage() {
                 ) : isError ? (
                     <div
                         className={`p-6 rounded-2xl border text-center ${
-                            isDark
-                                ? "bg-red-500/10 border-red-500/30 text-red-300"
-                                : "bg-red-50 border-red-200 text-red-700"
+                            "bg-danger-surface border-danger-border text-danger"
                         }`}
                     >
                         <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -293,18 +273,16 @@ export default function PatientLookupPage() {
                 ) : !patients || patients.length === 0 ? (
                     <div
                         className={`max-w-lg mx-auto p-8 rounded-2xl border text-center ${
-                            isDark
-                                ? "bg-zinc-900/60 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface border-border"
                         }`}
                     >
                         <User
                             className={`w-10 h-10 mx-auto mb-3 ${
-                                isDark ? "text-zinc-600" : "text-zinc-400"
+                                "text-foreground-icon-muted"
                             }`}
                         />
                         <h3 className="text-base font-semibold mb-1">No matching patients</h3>
-                        <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                        <p className={`text-sm text-muted-foreground`}>
                             We couldn&apos;t find any patients matching your search criteria.
                         </p>
                     </div>
@@ -313,17 +291,13 @@ export default function PatientLookupPage() {
                         {/* Desktop table */}
                         <div
                             className={`hidden md:block overflow-hidden rounded-xl border ${
-                                isDark
-                                    ? "border-emerald-500/20"
-                                    : "border-amber-200"
+                                "border-border"
                             }`}
                         >
                             <table className="w-full text-left text-sm">
                                 <thead
                                     className={`border-b ${
-                                        isDark
-                                            ? "border-emerald-500/20 bg-zinc-900/80"
-                                            : "border-amber-200 bg-amber-50/50"
+                                        "border-border bg-surface-raised"
                                     }`}
                                 >
                                     <tr>
@@ -334,37 +308,33 @@ export default function PatientLookupPage() {
                                 </thead>
                                 <tbody
                                     className={
-                                        isDark
-                                            ? "divide-y divide-emerald-500/10"
-                                            : "divide-y divide-amber-200/60"
+                                        "divide-y divide-border-subtle"
                                     }
                                 >
                                     {patients.map((patient, index) => (
                                         <tr
                                             key={`${patient.patientPhone}-${index}`}
                                             className={`transition-colors ${
-                                                isDark
-                                                    ? "hover:bg-zinc-800/50"
-                                                    : "hover:bg-amber-50/30"
+                                                "hover:bg-surface-hover"
                                             }`}
                                         >
                                             <td
                                                 className={`p-4 font-mono text-xs ${
-                                                    isDark ? "text-zinc-500" : "text-zinc-500"
+                                                    "text-zinc-500"
                                                 }`}
                                             >
                                                 {String(index + 1).padStart(2, "0")}
                                             </td>
                                             <td
                                                 className={`p-4 font-medium ${
-                                                    isDark ? "text-white" : "text-black"
+                                                    "text-foreground"
                                                 }`}
                                             >
                                                 {patient.patientName}
                                             </td>
                                             <td
                                                 className={`p-4 font-mono ${
-                                                    isDark ? "text-emerald-300" : "text-indigo-600"
+                                                    "text-accent-hover"
                                                 }`}
                                             >
                                                 {patient.patientPhone}
@@ -381,17 +351,13 @@ export default function PatientLookupPage() {
                                 <div
                                     key={`${patient.patientPhone}-${index}`}
                                     className={`p-4 rounded-xl border shadow-sm ${
-                                        isDark
-                                            ? "bg-zinc-900/60 border-emerald-500/20"
-                                            : "bg-white border-amber-200"
+                                        "bg-surface border-border"
                                     }`}
                                 >
                                     <div className="flex items-start gap-3">
                                         <div
                                             className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                                                isDark
-                                                    ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                                                    : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                                                "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                                             }`}
                                         >
                                             <User className="w-5 h-5" />
@@ -402,7 +368,7 @@ export default function PatientLookupPage() {
                                             </h3>
                                             <p
                                                 className={`text-sm font-mono mt-0.5 ${
-                                                    isDark ? "text-emerald-300" : "text-indigo-600"
+                                                    "text-accent-hover"
                                                 }`}
                                             >
                                                 {patient.patientPhone}
@@ -410,7 +376,7 @@ export default function PatientLookupPage() {
                                         </div>
                                         <span
                                             className={`font-mono text-[10px] shrink-0 ${
-                                                isDark ? "text-zinc-500" : "text-zinc-400"
+                                                "text-foreground-placeholder"
                                             }`}
                                         >
                                             #{index + 1}

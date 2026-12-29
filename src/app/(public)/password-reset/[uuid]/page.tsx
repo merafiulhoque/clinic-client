@@ -114,19 +114,19 @@ export default function PasswordResetPage({
     return (
         <div
             className={`relative min-h-screen flex flex-col items-center justify-center p-4 overflow-hidden transition-colors duration-500 ${
-                isDark ? "bg-black text-white" : "bg-[#fdfcfb] text-black"
+                "bg-page-surface text-foreground"
             }`}
         >
             {/* ===== Background Decor ===== */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
                     className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-30 ${
-                        isDark ? "bg-emerald-500" : "bg-amber-200"
+                        "bg-glow-primary"
                     }`}
                 />
                 <div
                     className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 ${
-                        isDark ? "bg-amber-400" : "bg-indigo-300"
+                        "bg-glow-secondary"
                     }`}
                 />
                 <div
@@ -141,9 +141,7 @@ export default function PasswordResetPage({
             {/* ===== Card ===== */}
             <div
                 className={`relative z-10 w-full max-w-md p-8 sm:p-10 rounded-2xl border shadow-xl backdrop-blur-sm animate-fade-slide-up ${
-                    isDark
-                        ? "bg-zinc-900/80 border-emerald-500/20 shadow-emerald-500/5"
-                        : "bg-white border-amber-200 shadow-indigo-500/5"
+                    "bg-surface-raised border-border shadow-card"
                 }`}
             >
                 {/* Header */}
@@ -151,14 +149,12 @@ export default function PasswordResetPage({
                     <div className="flex justify-center">
                         <div
                             className={`p-3 rounded-full ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-2 ring-emerald-500/30"
-                                    : "bg-indigo-500/10 ring-2 ring-indigo-500/30"
+                                "bg-accent-soft-strong ring-2 ring-accent-ring"
                             }`}
                         >
                             <ShieldCheck
                                 className={`h-7 w-7 ${
-                                    isDark ? "text-emerald-400" : "text-indigo-500"
+                                    "text-accent-medium"
                                 }`}
                             />
                         </div>
@@ -167,15 +163,13 @@ export default function PasswordResetPage({
                         Set New{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                "bg-gradient-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Password
                         </span>
                     </h1>
-                    <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-sm text-muted-foreground`}>
                         Enter and confirm your new password below.
                     </p>
                 </div>
@@ -185,14 +179,12 @@ export default function PasswordResetPage({
                     <div className="space-y-5 animate-fade-slide-up">
                         <div
                             className={`flex items-start gap-3 p-4 rounded-xl ring-1 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-100"
-                                    : "bg-emerald-50 ring-emerald-200 text-emerald-900"
+                                "bg-success-surface ring-success-border text-success-contrast"
                             }`}
                         >
                             <CheckCircle2
                                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                                    isDark ? "text-emerald-400" : "text-emerald-600"
+                                    "text-success"
                                 }`}
                             />
                             <div className="min-w-0 flex-1 space-y-1">
@@ -210,9 +202,7 @@ export default function PasswordResetPage({
                             hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             Go to Sign In
@@ -226,7 +216,7 @@ export default function PasswordResetPage({
                             <div className="relative">
                                 <ShieldCheck
                                     className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${
-                                        isDark ? "text-zinc-500" : "text-zinc-400"
+                                        "text-foreground-placeholder"
                                     }`}
                                 />
                                 <input
@@ -246,9 +236,7 @@ export default function PasswordResetPage({
                                     disabled={isSubmitting}
                                     tabIndex={-1}
                                     className={`absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md transition-colors disabled:opacity-50 ${
-                                        isDark
-                                            ? "text-zinc-400 hover:text-emerald-400 hover:bg-emerald-500/10"
-                                            : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-500/10"
+                                        "text-foreground-tertiary hover:text-accent hover:bg-accent-hover-surface"
                                     }`}
                                     aria-label={showPassword ? "Hide password" : "Show password"}
                                 >
@@ -272,7 +260,7 @@ export default function PasswordResetPage({
                             <div className="relative">
                                 <ShieldCheck
                                     className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${
-                                        isDark ? "text-zinc-500" : "text-zinc-400"
+                                        "text-foreground-placeholder"
                                     }`}
                                 />
                                 <input
@@ -295,9 +283,7 @@ export default function PasswordResetPage({
                                     disabled={isSubmitting}
                                     tabIndex={-1}
                                     className={`absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md transition-colors disabled:opacity-50 ${
-                                        isDark
-                                            ? "text-zinc-400 hover:text-emerald-400 hover:bg-emerald-500/10"
-                                            : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-500/10"
+                                        "text-foreground-tertiary hover:text-accent hover:bg-accent-hover-surface"
                                     }`}
                                     aria-label={showConfirm ? "Hide password" : "Show password"}
                                 >
@@ -314,9 +300,7 @@ export default function PasswordResetPage({
                                 <p
                                     className={`mt-1.5 flex items-center gap-1.5 text-xs font-medium ${
                                         passwordsMatch
-                                            ? isDark
-                                                ? "text-emerald-400"
-                                                : "text-emerald-600"
+                                            ? "text-success"
                                             : "text-red-500"
                                     }`}
                                 >
@@ -352,9 +336,7 @@ export default function PasswordResetPage({
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                             ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                             }`}
                         >
                             {isSubmitting ? (
@@ -368,15 +350,13 @@ export default function PasswordResetPage({
                 {/* Back to Sign In */}
                 <div
                     className={`mt-6 pt-6 border-t flex justify-center ${
-                        isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                        "border-border-subtle"
                     }`}
                 >
                     <Link
                         href={APP_URLS.SIGN_IN}
                         className={`group inline-flex items-center gap-2 text-xs font-medium transition-colors underline-offset-4 hover:underline ${
-                            isDark
-                                ? "text-zinc-400 hover:text-emerald-300"
-                                : "text-zinc-600 hover:text-indigo-600"
+                            "text-muted-foreground hover:text-accent-hover"
                         }`}
                     >
                         <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -393,9 +373,7 @@ export default function PasswordResetPage({
                 <Link
                     href={APP_URLS.HOME}
                     className={`group inline-flex items-center gap-2 text-sm transition-colors underline-offset-4 hover:underline ${
-                        isDark
-                            ? "text-zinc-400 hover:text-emerald-300"
-                            : "text-zinc-600 hover:text-indigo-600"
+                        "text-muted-foreground hover:text-accent-hover"
                     }`}
                 >
                     <Home className="h-4 w-4" />

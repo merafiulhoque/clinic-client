@@ -62,19 +62,19 @@ export default function SignupPage() {
     return (
         <div
             className={`relative min-h-screen flex flex-col items-center justify-center p-4 overflow-hidden transition-colors duration-500 ${
-                isDark ? "bg-black text-white" : "bg-white text-black"
+                "bg-background text-foreground"
             }`}
         >
             {/* ===== Background Decor ===== */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
                     className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-30 ${
-                        isDark ? "bg-emerald-500" : "bg-amber-200"
+                        "bg-glow-primary"
                     }`}
                 />
                 <div
                     className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 ${
-                        isDark ? "bg-amber-400" : "bg-indigo-300"
+                        "bg-glow-secondary"
                     }`}
                 />
                 <div
@@ -89,9 +89,7 @@ export default function SignupPage() {
             {/* ===== Card ===== */}
             <div
                 className={`relative z-10 w-full max-w-md p-8 sm:p-10 rounded-2xl shadow-xl backdrop-blur-sm animate-fade-slide-up transition-colors duration-300 ${
-                    isDark
-                        ? "bg-zinc-900/80 border border-emerald-500/20 shadow-emerald-500/5"
-                        : "bg-white border border-amber-200 shadow-indigo-500/5"
+                    "bg-surface-raised border border-border shadow-card"
                 }`}
             >
                 {/* Header */}
@@ -99,14 +97,12 @@ export default function SignupPage() {
                     <div className="flex justify-center">
                         <div
                             className={`p-3 rounded-full ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-2 ring-emerald-500/30"
-                                    : "bg-indigo-500/10 ring-2 ring-indigo-500/30"
+                                "bg-accent-soft-strong ring-2 ring-accent-ring"
                             }`}
                         >
                             <UserPlus
                                 className={`h-7 w-7 ${
-                                    isDark ? "text-emerald-400" : "text-indigo-500"
+                                    "text-accent-medium"
                                 }`}
                             />
                         </div>
@@ -116,7 +112,7 @@ export default function SignupPage() {
                     </h1>
                     <p
                         className={`text-sm ${
-                            isDark ? "text-zinc-400" : "text-zinc-600"
+                            "text-muted-foreground"
                         }`}
                     >
                         Enter your email below to create your clinic owner account
@@ -216,9 +212,7 @@ export default function SignupPage() {
                             tabIndex={-1}
                             className={`absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md transition-colors disabled:opacity-50
                             ${
-                                isDark
-                                    ? "text-zinc-400 hover:text-emerald-400 hover:bg-emerald-500/10"
-                                    : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-500/10"
+                                "text-foreground-tertiary hover:text-accent hover:bg-accent-hover-surface"
                             }`}
                             aria-label={showPassword ? "Hide password" : "Show password"}
                         >
@@ -246,9 +240,7 @@ export default function SignupPage() {
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                         }`}
                     >
                         {isPending ? (
@@ -260,15 +252,13 @@ export default function SignupPage() {
 
                 {/* Footer — Sign In link */}
                 <div className="text-center text-sm mt-6">
-                    <span className={isDark ? "text-zinc-400" : "text-zinc-600"}>
+                    <span className="text-muted-foreground">
                         Already have an account?{" "}
                     </span>
                     <Link
                         href={APP_URLS.SIGN_IN}
                         className={`font-semibold transition-colors underline-offset-4 hover:underline ${
-                            isDark
-                                ? "text-emerald-400 hover:text-emerald-300"
-                                : "text-indigo-600 hover:text-indigo-500"
+                            "text-accent hover:text-accent-hover-medium"
                         }`}
                     >
                         Sign In
@@ -284,9 +274,7 @@ export default function SignupPage() {
                 <Link
                     href={APP_URLS.HOME}
                     className={`group inline-flex items-center gap-2 text-sm transition-colors underline-offset-4 hover:underline ${
-                        isDark
-                            ? "text-zinc-400 hover:text-emerald-300"
-                            : "text-zinc-600 hover:text-indigo-600"
+                        "text-muted-foreground hover:text-accent-hover"
                     }`}
                 >
                     <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />

@@ -51,12 +51,12 @@ export function ScheduleSelect({
             <label
                 htmlFor="schedule-select"
                 className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] ${
-                    isDark ? "text-zinc-400" : "text-zinc-500"
+                    "text-foreground-tertiary"
                 }`}
             >
                 <Stethoscope
                     className={`h-3.5 w-3.5 ${
-                        isDark ? "text-emerald-400" : "text-indigo-500"
+                        "text-accent-medium"
                     }`}
                 />
                 Select Doctor Schedule
@@ -82,7 +82,7 @@ export function ScheduleSelect({
                 >
                     <option
                         value=""
-                        className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                        className="bg-surface-solid text-foreground"
                     >
                         {hasSchedules
                             ? "-- Select a Doctor --"
@@ -93,7 +93,7 @@ export function ScheduleSelect({
                         <option
                             key={schedule.doctorScheduleId}
                             value={schedule.doctorScheduleId}
-                            className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                            className="bg-surface-solid text-foreground"
                         >
                             {formatScheduleLabel(schedule)}
                         </option>
@@ -103,7 +103,7 @@ export function ScheduleSelect({
                 {/* Custom chevron */}
                 <ChevronDown
                     className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 ${
-                        isDark ? "text-zinc-400" : "text-zinc-500"
+                        "text-foreground-tertiary"
                     }`}
                 />
             </div>

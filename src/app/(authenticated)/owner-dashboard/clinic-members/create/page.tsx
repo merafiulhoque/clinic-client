@@ -73,9 +73,7 @@ export default function CreateClinicMemberPage() {
         return (
             <div
                 className={`p-6 rounded-xl border max-w-md mx-auto mt-10 text-center animate-fade-slide-up ${
-                    isDark
-                        ? "bg-red-500/10 border-red-500/30 text-red-300"
-                        : "bg-red-50 border-red-200 text-red-700"
+                    "bg-danger-surface border-danger-border text-danger"
                 }`}
             >
                 <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -127,9 +125,7 @@ export default function CreateClinicMemberPage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -139,9 +135,7 @@ export default function CreateClinicMemberPage() {
                 <div className="flex items-center gap-4">
                     <div
                         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${
-                            isDark
-                                ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                            "bg-accent-soft ring-accent-border text-accent"
                         }`}
                     >
                         <UserPlus className="h-5 w-5" />
@@ -151,15 +145,13 @@ export default function CreateClinicMemberPage() {
                             Create Clinic{" "}
                             <span
                                 className={`bg-clip-text text-transparent ${
-                                    isDark
-                                        ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                        : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                    "bg-gradient-to-r from-gradient-from to-gradient-to"
                                 }`}
                             >
                                 Member
                             </span>
                         </h1>
-                        <p className={`text-sm truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                        <p className={`text-sm truncate text-muted-foreground`}>
                             Adding member to:{" "}
                             <span className="font-semibold">
                                 {activeClinic.clinicName}
@@ -173,18 +165,14 @@ export default function CreateClinicMemberPage() {
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className={`relative overflow-hidden flex flex-col gap-5 p-5 sm:p-6 md:p-8 rounded-2xl border shadow-xl animate-fade-slide-up ${
-                    isDark
-                        ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                        : "bg-white border-amber-200 shadow-indigo-500/5"
+                    "bg-surface border-border shadow-card"
                 }`}
                 style={{ animationDelay: "0.1s" }}
             >
                 {/* Top accent line */}
                 <div
                     className={`pointer-events-none absolute inset-x-0 top-0 h-px opacity-70 bg-gradient-to-r ${
-                        isDark
-                            ? "from-transparent via-emerald-400/60 to-transparent"
-                            : "from-transparent via-indigo-400/60 to-transparent"
+                        "from-transparent via-gradient-line-60 to-transparent"
                     }`}
                 />
 
@@ -283,25 +271,25 @@ export default function CreateClinicMemberPage() {
                         >
                             <option
                                 value=""
-                                className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                                className="bg-surface-solid text-foreground"
                             >
                                 -- Select Role --
                             </option>
                             <option
                                 value="MANAGER"
-                                className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                                className="bg-surface-solid text-foreground"
                             >
                                 Manager
                             </option>
                             <option
                                 value="RECEPTIONIST"
-                                className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                                className="bg-surface-solid text-foreground"
                             >
                                 Receptionist
                             </option>
                             <option
                                 value="STAFF"
-                                className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                                className="bg-surface-solid text-foreground"
                             >
                                 Staff
                             </option>
@@ -320,7 +308,7 @@ export default function CreateClinicMemberPage() {
 
                         <ChevronDown
                             className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 ${
-                                isDark ? "text-zinc-400" : "text-zinc-500"
+                                "text-foreground-tertiary"
                             }`}
                         />
                     </div>
@@ -335,7 +323,7 @@ export default function CreateClinicMemberPage() {
                 {/* Submit */}
                 <div
                     className={`flex justify-end pt-4 border-t ${
-                        isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                        "border-border-subtle"
                     }`}
                 >
                     <button
@@ -347,9 +335,7 @@ export default function CreateClinicMemberPage() {
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                         }`}
                     >
                         {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}

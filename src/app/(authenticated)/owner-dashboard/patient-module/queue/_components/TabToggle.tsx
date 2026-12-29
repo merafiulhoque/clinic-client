@@ -21,9 +21,7 @@ export function TabToggle({ tabs, activeTab, onTabChange }: TabToggleProps) {
     return (
         <div
             className={`inline-flex p-1 rounded-xl border ${
-                isDark
-                    ? "bg-zinc-900/60 border-emerald-500/20"
-                    : "bg-white border-amber-200"
+                "bg-surface border-border"
             }`}
             role="tablist"
             aria-label="Appointment views"
@@ -42,12 +40,8 @@ export function TabToggle({ tabs, activeTab, onTabChange }: TabToggleProps) {
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
                             isActive
-                                ? isDark
-                                    ? "bg-gradient-to-r from-emerald-500/20 to-emerald-500/5 text-emerald-300 ring-1 ring-emerald-500/30 shadow-sm focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                    : "bg-indigo-600 text-white shadow-sm focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
-                                : isDark
-                                ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                : "text-zinc-600 hover:text-indigo-600 hover:bg-indigo-50 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                ? isDark ? "bg-gradient-to-r from-emerald-500/20 to-emerald-500/5 text-accent-selected-foreground ring-1 ring-emerald-500/30 shadow-sm focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset" : "bg-indigo-600 text-accent-selected-foreground shadow-sm focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
+                                : "text-muted-foreground hover:text-accent-hover hover:bg-accent-soft focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                         }`}
                     >
                         {tab.label}
@@ -58,9 +52,7 @@ export function TabToggle({ tabs, activeTab, onTabChange }: TabToggleProps) {
                                         ? isDark
                                             ? "bg-emerald-500/30 text-emerald-100"
                                             : "bg-white/20 text-white"
-                                        : isDark
-                                        ? "bg-zinc-800 text-zinc-400"
-                                        : "bg-zinc-100 text-zinc-600"
+                                        : "bg-surface-inset text-muted-foreground"
                                 }`}
                             >
                                 {tab.count}

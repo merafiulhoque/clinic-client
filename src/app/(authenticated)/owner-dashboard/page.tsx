@@ -40,21 +40,17 @@ export default function OwnerDashboardPage() {
                     Owner{" "}
                     <span
                         className={`bg-clip-text text-transparent ${
-                            isDark
-                                ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                            "bg-gradient-to-r from-gradient-from to-gradient-to"
                         }`}
                     >
                         Dashboard
                     </span>
                 </h1>
-                <p className={`text-sm sm:text-base ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                <p className={`text-sm sm:text-base text-muted-foreground`}>
                     Overview and management modules for{" "}
                     <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-md text-sm font-semibold ring-1 ${
-                            isDark
-                                ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                                : "bg-indigo-50 text-indigo-600 ring-indigo-200"
+                            "bg-accent-soft text-accent-hover ring-accent-border"
                         }`}
                     >
                         {activeClinic? activeClinic.clinicName + " - " + activeClinic.clinicLocation : "your clinic"}
@@ -74,15 +70,13 @@ export default function OwnerDashboardPage() {
                             className={`p-6 rounded-xl border shadow-sm flex items-center justify-between
                             transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md animate-fade-slide-up
                             ${
-                                isDark
-                                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5 hover:border-emerald-400/50"
-                                    : "bg-white border-amber-200 shadow-indigo-500/5 hover:border-indigo-300"
+                                "bg-surface border-border shadow-card hover:border-border-hover-subtle"
                             }`}
                         >
                             <div>
                                 <p
                                     className={`text-sm font-medium ${
-                                        isDark ? "text-zinc-400" : "text-zinc-600"
+                                        "text-muted-foreground"
                                     }`}
                                 >
                                     {stat.label}
@@ -91,9 +85,7 @@ export default function OwnerDashboardPage() {
                             </div>
                             <div
                                 className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                                    isDark
-                                        ? "bg-emerald-500/10 text-emerald-400"
-                                        : "bg-indigo-500/10 text-indigo-500"
+                                    "bg-accent-soft-strong text-accent-medium"
                                 }`}
                             >
                                 <Icon className="w-5 h-5" />
@@ -122,11 +114,9 @@ export default function OwnerDashboardPage() {
                                 active:translate-y-0 active:scale-[0.99]
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                 animate-fade-slide-up
-                                ${
-                                    isDark
-                                        ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5 hover:border-emerald-400/60 hover:shadow-emerald-500/10 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                        : "bg-white border-amber-200 shadow-indigo-500/5 hover:border-indigo-400/60 hover:shadow-indigo-500/10 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
-                                }`}
+                                bg-surface border-border shadow-card
+                                hover:border-border-hover hover:shadow-card-hover
+                                focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset`}
                             >
                                 <div
                                     className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${
@@ -145,9 +135,7 @@ export default function OwnerDashboardPage() {
                                 </h3>
 
                                 <p
-                                    className={`text-sm flex-1 ${
-                                        isDark ? "text-zinc-400" : "text-zinc-600"
-                                    }`}
+                                    className="text-sm flex-1 text-muted-foreground"
                                 >
                                     {module.description}
                                 </p>
@@ -156,7 +144,7 @@ export default function OwnerDashboardPage() {
                                     className={`mt-6 flex items-center text-sm font-medium
                                     opacity-100 md:opacity-80 md:group-hover:opacity-100
                                     transition-all duration-200
-                                    ${isDark ? "text-emerald-400" : "text-indigo-600"}`}
+                                    text-accent`}
                                 >
                                     Open Module
                                     <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" />

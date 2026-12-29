@@ -12,19 +12,19 @@ export default function LandingPage() {
     return (
         <main
             className={`relative min-h-screen flex flex-col items-center justify-center p-6 text-center overflow-hidden transition-colors duration-500 ${
-                isDark ? "bg-black text-white" : "bg-white text-black"
+                "bg-background text-foreground"
             }`}
         >
             {/* ===== Background Decor (pure CSS) ===== */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
                     className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-30 ${
-                        isDark ? "bg-emerald-500" : "bg-amber-200"
+                        "bg-glow-primary"
                     }`}
                 />
                 <div
                     className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 ${
-                        isDark ? "bg-amber-400" : "bg-indigo-300"
+                        "bg-glow-secondary"
                     }`}
                 />
                 <div
@@ -43,17 +43,15 @@ export default function LandingPage() {
                 <div className="flex justify-center animate-fade-slide-up">
                     <div
                         className={`relative p-5 rounded-full transition-all duration-300 ${
-                            isDark
-                                ? "bg-emerald-500/10 ring-2 ring-emerald-500/30"
-                                : "bg-indigo-500/10 ring-2 ring-indigo-500/30"
+                            "bg-accent-soft-strong ring-2 ring-accent-ring"
                         }`}
                     >
                         <Stethoscope
-                            className={`h-12 w-12 ${isDark ? "text-emerald-400" : "text-indigo-500"}`}
+                            className={`h-12 w-12 text-accent-medium`}
                         />
                         <span
                             className={`absolute inset-0 rounded-full opacity-20 ${
-                                isDark ? "bg-emerald-500" : "bg-indigo-500"
+                                "bg-accent-medium"
                             }`}
                         />
                     </div>
@@ -67,9 +65,7 @@ export default function LandingPage() {
                         Patient{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                    : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                "bg-gradient-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Appointments
@@ -97,9 +93,7 @@ export default function LandingPage() {
                         hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"
-                                : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-focus-offset-white"
                         }`}
                     >
                         <CalendarCheck className="h-5 w-5" />
@@ -113,9 +107,7 @@ export default function LandingPage() {
                         hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900 text-zinc-100 hover:border-emerald-400 hover:text-emerald-300 hover:bg-zinc-800 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                : "border-zinc-300 bg-white text-zinc-800 hover:border-indigo-500 hover:text-indigo-600 hover:bg-amber-50 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            isDark ? "border-border-control bg-surface-solid text-zinc-100 hover:border-emerald-400 hover:text-accent-hover hover:bg-zinc-800 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset-white" : "border-border-control bg-surface-solid text-zinc-800 hover:border-indigo-500 hover:text-accent-hover hover:bg-amber-50 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset-white"
                         }`}
                     >
                         Sign In
@@ -135,9 +127,7 @@ export default function LandingPage() {
                         hover:-translate-y-0.5 hover:shadow-2xl active:translate-y-0 active:scale-[0.98]
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "bg-gradient-to-r from-emerald-500 to-emerald-600 text-black ring-2 ring-emerald-400/40 hover:from-emerald-400 hover:to-emerald-500 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                : "bg-gradient-to-r from-amber-400 to-yellow-500 text-black ring-2 ring-amber-400/50 hover:from-amber-300 hover:to-yellow-400 focus-visible:ring-amber-500 focus-visible:ring-offset-white"
+                            isDark ? "bg-gradient-to-r from-emerald-500 to-emerald-600 text-black ring-2 ring-emerald-400/40 hover:from-emerald-400 hover:to-emerald-500 focus-visible:ring-emerald-400 focus-visible:ring-offset-focus-offset-white" : "bg-gradient-to-r from-amber-400 to-yellow-500 text-black ring-2 ring-amber-400/50 hover:from-amber-300 hover:to-yellow-400 focus-visible:ring-amber-500 focus-visible:ring-offset-focus-offset-white"
                         }`}
                     >
                         <Stethoscope className="h-5 w-5" />
@@ -154,9 +144,7 @@ export default function LandingPage() {
                     <Link
                         href={APP_URLS.SIGN_UP}
                         className={`group inline-flex items-center gap-2 text-sm transition-colors duration-200 underline-offset-4 hover:underline ${
-                            isDark
-                                ? "text-zinc-400 hover:text-emerald-300"
-                                : "text-zinc-600 hover:text-indigo-600"
+                            "text-muted-foreground hover:text-accent-hover"
                         }`}
                     >
                         New clinic owner? Create an account

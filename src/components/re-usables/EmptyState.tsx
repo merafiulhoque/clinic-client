@@ -1,7 +1,6 @@
 "use client";
 
 import { AlertCircle, Info } from "lucide-react";
-import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 
 interface EmptyStateProps {
     /** Icon to display above the title. Pass a lucide-react icon element. */
@@ -26,46 +25,16 @@ export function EmptyState({
     action,
     compact = false,
 }: EmptyStateProps) {
-    const { theme } = useThemeStore();
-    const isDark = theme === "dark";
-
     const isError = variant === "error";
 
-    // ===== Outer card =====
     const cardClass = isError
-        ? isDark
-            ? "bg-red-500/10 border-red-500/30 text-red-300"
-            : "bg-red-50 border-red-200 text-red-700"
-        : isDark
-        ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-        : "bg-white border-amber-200 shadow-indigo-500/5";
-
-    // ===== Icon badge =====
+        ? "bg-danger-surface border-danger-border text-danger"
+        : "bg-surface border-border shadow-card";
     const iconBadgeClass = isError
-        ? isDark
-            ? "bg-red-500/10 ring-red-500/30 text-red-400"
-            : "bg-red-100 ring-red-200 text-red-500"
-        : isDark
-        ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-        : "bg-indigo-50 ring-indigo-200 text-indigo-600";
-
-    // ===== Title text =====
-    const titleClass = isError
-        ? isDark
-            ? "text-red-200"
-            : "text-red-800"
-        : isDark
-        ? "text-white"
-        : "text-black";
-
-    // ===== Message text =====
-    const messageClass = isError
-        ? isDark
-            ? "text-red-300/90"
-            : "text-red-700/90"
-        : isDark
-        ? "text-zinc-400"
-        : "text-zinc-600";
+        ? "bg-danger-icon-surface ring-danger-border text-danger-icon"
+        : "bg-accent-soft ring-accent-border text-accent";
+    const titleClass = isError ? "text-danger-title" : "text-foreground";
+    const messageClass = isError ? "text-danger" : "text-muted-foreground";
 
     // ===== Fallback icon (when none is passed) =====
     const FallbackIcon = isError ? AlertCircle : Info;

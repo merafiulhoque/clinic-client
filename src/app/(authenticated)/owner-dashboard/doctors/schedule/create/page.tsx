@@ -130,9 +130,7 @@ export default function CreateSchedulePage() {
         return (
             <div
                 className={`p-6 rounded-xl border max-w-md mx-auto mt-10 text-center animate-fade-slide-up ${
-                    isDark
-                        ? "bg-red-500/10 border-red-500/30 text-red-300"
-                        : "bg-red-50 border-red-200 text-red-700"
+                    "bg-danger-surface border-danger-border text-danger"
                 }`}
             >
                 <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -195,9 +193,7 @@ export default function CreateSchedulePage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -209,9 +205,7 @@ export default function CreateSchedulePage() {
                         Create Doctor{" "}
                         <span
                             className={`bg-clip-text text-transparent ${
-                                isDark
-                                    ? "bg-linear-to-r from-emerald-400 to-amber-300"
-                                    : "bg-linear-to-r from-indigo-500 to-amber-500"
+                                "bg-linear-to-r from-gradient-from to-gradient-to"
                             }`}
                         >
                             Schedule
@@ -229,9 +223,7 @@ export default function CreateSchedulePage() {
                     {/* Filter pills */}
                     <div
                         className={`flex gap-2 p-1.5 rounded-xl border w-fit ${
-                            isDark
-                                ? "bg-zinc-900/50 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface-control border-border"
                         }`}
                     >
                         <button
@@ -241,12 +233,8 @@ export default function CreateSchedulePage() {
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
                                 filterMode === "CURRENT"
-                                    ? isDark
-                                        ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40 shadow-sm"
-                                        : "bg-indigo-600 text-white shadow-sm"
-                                    : isDark
-                                    ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                    : "text-zinc-600 hover:text-indigo-600 hover:bg-indigo-50"
+                                    ? isDark ? "bg-accent-selected text-accent-selected-foreground ring-1 ring-emerald-500/40 shadow-sm" : "bg-accent-selected text-accent-selected-foreground shadow-sm"
+                                    : "text-muted-foreground hover:text-accent-hover hover:bg-accent-soft"
                             }`}
                         >
                             Only for {activeClinic.clinicName} - {activeClinic.clinicLocation}
@@ -258,12 +246,8 @@ export default function CreateSchedulePage() {
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
                                 filterMode === "ALL"
-                                    ? isDark
-                                        ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40 shadow-sm"
-                                        : "bg-indigo-600 text-white shadow-sm"
-                                    : isDark
-                                    ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                    : "text-zinc-600 hover:text-indigo-600 hover:bg-indigo-50"
+                                    ? isDark ? "bg-accent-selected text-accent-selected-foreground ring-1 ring-emerald-500/40 shadow-sm" : "bg-accent-selected text-accent-selected-foreground shadow-sm"
+                                    : "text-muted-foreground hover:text-accent-hover hover:bg-accent-soft"
                             }`}
                         >
                             All Clinics
@@ -274,9 +258,7 @@ export default function CreateSchedulePage() {
                     {filteredData.length === 0 ? (
                         <div
                             className={`p-8 text-center rounded-2xl border animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-zinc-900/40 border-emerald-500/20 text-zinc-400"
-                                    : "bg-amber-50/60 border-amber-200 text-zinc-600"
+                                "bg-surface-muted border-border text-muted-foreground"
                             }`}
                         >
                             <Stethoscope className="w-8 h-8 mx-auto mb-2 opacity-50" />
@@ -293,22 +275,18 @@ export default function CreateSchedulePage() {
                                         key={clinicData.clinicId}
                                         style={{ animationDelay: `${cIdx * 60}ms` }}
                                         className={`rounded-2xl border p-5 animate-fade-slide-up ${
-                                            isDark
-                                                ? "bg-zinc-900/60 border-emerald-500/20"
-                                                : "bg-white border-amber-200"
+                                            "bg-surface border-border"
                                         }`}
                                     >
                                         {/* Clinic header */}
                                         <div
                                             className={`flex items-center gap-2 border-b pb-3 mb-4 ${
-                                                isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                                                "border-border-subtle"
                                             }`}
                                         >
                                             <div
                                                 className={`p-1.5 rounded-lg ${
-                                                    isDark
-                                                        ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                                                        : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                                                    "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                                                 }`}
                                             >
                                                 <Building2 className="w-4 h-4" />
@@ -321,7 +299,7 @@ export default function CreateSchedulePage() {
                                         {clinicData.doctorsOfThisClinic.length === 0 ? (
                                             <p
                                                 className={`text-sm ${
-                                                    isDark ? "text-zinc-500" : "text-zinc-500"
+                                                    "text-zinc-500"
                                                 }`}
                                             >
                                                 No doctors assigned.
@@ -340,16 +318,12 @@ export default function CreateSchedulePage() {
                                                         active:translate-y-0 active:scale-[0.99]
                                                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                                         ${
-                                                            isDark
-                                                                ? "border-emerald-500/20 bg-zinc-800/40 hover:border-emerald-400/60 hover:bg-emerald-500/5 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                                                : "border-amber-200 bg-amber-50/40 hover:border-indigo-300 hover:bg-indigo-50/60 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                                            isDark ? "border-border bg-surface-soft hover:border-emerald-400/60 hover:bg-emerald-500/5 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset" : "border-border bg-surface-soft hover:border-indigo-300 hover:bg-indigo-50/60 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                                                         }`}
                                                     >
                                                         <div
                                                             className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                                                                isDark
-                                                                    ? "bg-emerald-500/10 text-emerald-400"
-                                                                    : "bg-indigo-100 text-indigo-500"
+                                                                isDark ? "bg-emerald-500/10 text-accent-medium" : "bg-indigo-100 text-accent-medium"
                                                             }`}
                                                         >
                                                             <Stethoscope className="w-4 h-4" />
@@ -373,17 +347,13 @@ export default function CreateSchedulePage() {
                     {/* Selected doctor header */}
                     <div
                         className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-5 rounded-2xl border animate-fade-slide-up ${
-                            isDark
-                                ? "bg-zinc-900/60 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface border-border"
                         }`}
                     >
                         <div className="flex items-center gap-3 min-w-0">
                             <div
                                 className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                                    isDark
-                                        ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                                        : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                                    "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                                 }`}
                             >
                                 <Stethoscope className="w-5 h-5" />
@@ -394,7 +364,7 @@ export default function CreateSchedulePage() {
                                 </p>
                                 <p
                                     className={`text-xs truncate ${
-                                        isDark ? "text-zinc-400" : "text-zinc-600"
+                                        "text-muted-foreground"
                                     }`}
                                 >
                                     Clinic: {selectedDoctor.clinicName}
@@ -408,9 +378,7 @@ export default function CreateSchedulePage() {
                             transition-all duration-200 active:scale-[0.98]
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             ${
-                                isDark
-                                    ? "border-zinc-700 text-zinc-300 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                    : "border-zinc-300 text-zinc-700 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                "border-border-control text-foreground-secondary hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                             }`}
                         >
                             Change Doctor
@@ -421,9 +389,7 @@ export default function CreateSchedulePage() {
                     <form
                         onSubmit={handleSubmit(onSubmit)}
                         className={`flex flex-col gap-6 p-5 sm:p-6 rounded-2xl border animate-fade-slide-up ${
-                            isDark
-                                ? "bg-zinc-900/60 border-emerald-500/20"
-                                : "bg-white border-amber-200"
+                            "bg-surface border-border"
                         }`}
                         style={{ animationDelay: "0.05s" }}
                     >
@@ -451,7 +417,7 @@ export default function CreateSchedulePage() {
                                     >
                                         <option
                                             value=""
-                                            className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                                            className="bg-surface-solid text-foreground"
                                         >
                                             -- Select Day --
                                         </option>
@@ -459,7 +425,7 @@ export default function CreateSchedulePage() {
                                             <option
                                                 key={day}
                                                 value={day}
-                                                className={isDark ? "bg-zinc-900 text-white" : "bg-white text-black"}
+                                                className="bg-surface-solid text-foreground"
                                             >
                                                 {day}
                                             </option>
@@ -480,7 +446,7 @@ export default function CreateSchedulePage() {
 
                                     <ChevronDown
                                         className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 ${
-                                            isDark ? "text-zinc-400" : "text-zinc-500"
+                                            "text-foreground-tertiary"
                                         }`}
                                     />
                                 </div>
@@ -548,7 +514,7 @@ export default function CreateSchedulePage() {
                         {/* Submit */}
                         <div
                             className={`flex justify-end pt-4 border-t ${
-                                isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                                "border-border-subtle"
                             }`}
                         >
                             <button
@@ -560,9 +526,7 @@ export default function CreateSchedulePage() {
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                 disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                                 ${
-                                    isDark
-                                        ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                        : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                    "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                                 }`}
                             >
                                 {isPending ? (

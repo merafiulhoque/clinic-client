@@ -18,7 +18,7 @@ import { minutesToTime } from "@/shared/utils/formatTime";
 import FullScreenLoader from "@/components/ui/Loader";
 import { EmptyState } from "@/components/re-usables/EmptyState";
 import { QueueTable } from "./QueueTable";
-import { QueuePatientCard } from "./QueuepatientCard";
+import { QueuePatientCard } from "./QueuePatientCard";
 
 type QueueViewMode = "appointments" | "queue" | "all";
 
@@ -34,6 +34,8 @@ interface QueueViewProps {
     onBack: () => void;
     /** Controls label, empty-state text, and action column visibility */
     viewMode: QueueViewMode;
+    /** Called when the "Collect Fee" button is clicked on a row/card. Optional — button stays disabled if not passed */
+    onCollectFee?: (patient: PatientQueueItem) => void;
 }
 
 const VIEW_MODE_COPY: Record<
@@ -74,6 +76,7 @@ export function QueueView({
     errorMessage,
     onBack,
     viewMode,
+    onCollectFee,
 }: QueueViewProps) {
     const { theme } = useThemeStore();
     const isDark = theme === "dark";
@@ -83,7 +86,6 @@ export function QueueView({
     const copy = VIEW_MODE_COPY[viewMode];
     const showAction = viewMode === "appointments";
 
-    // ===== Compute matching patient IDs (used for dimming) =====
     const matchingIds = useMemo(() => {
         const q = searchQuery.trim().toLowerCase();
         if (!q || !queue) return new Set<number>();
@@ -185,7 +187,7 @@ export function QueueView({
                 </button>
             </div>
 
-            {/* ===== Search Bar (only shown when queue has data) ===== */}
+            {/* ===== Search Bar ===== */}
             {!isLoading && !isError && queue && queue.length > 0 && (
                 <div className="animate-fade-slide-up" style={{ animationDelay: "0.05s" }}>
                     <div className="relative">
@@ -282,7 +284,6 @@ export function QueueView({
                     />
                 ) : (
                     <>
-                        {/* Count header */}
                         <div className="flex items-center gap-2 mb-3">
                             <h3
                                 className={`text-[11px] font-semibold uppercase tracking-[0.18em] flex items-center gap-1.5 ${
@@ -314,6 +315,7 @@ export function QueueView({
                                 searchQuery={searchQuery}
                                 matchingIds={matchingIds}
                                 showActionColumn={showAction}
+                                onCollectFee={onCollectFee}
                             />
                         </div>
 
@@ -330,6 +332,7 @@ export function QueueView({
                                         isSearching && !matchingIds.has(patient.id)
                                     }
                                     showActionButton={showAction}
+                                    onCollectFee={onCollectFee}
                                 />
                             ))}
                         </div>

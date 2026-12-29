@@ -254,3 +254,10 @@ export type ScheduleFormValues = {
     startTimeStr: string;
     endTimeStr: string;
 };
+
+export type GetCollectableAmountResponse = {
+  registrationFees: number,
+  doctorFees: number,
+  bookingPaymentStatus: BookingPaymentStatus
+}
+

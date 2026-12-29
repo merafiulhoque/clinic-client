@@ -74,7 +74,7 @@ export default function ViewSlotsPage({
         return (
             <div
                 className={`min-h-screen px-4 py-10 transition-colors duration-500 ${
-                    isDark ? "bg-black text-white" : "bg-[#fdfcfb] text-black"
+                    "bg-page-surface text-foreground"
                 }`}
             >
                 <AppointmentPaymentOptions appointment={bookedAppointment} />
@@ -85,19 +85,19 @@ export default function ViewSlotsPage({
     return (
         <div
             className={`relative min-h-screen transition-colors duration-500 ${
-                isDark ? "bg-black text-white" : "bg-[#fdfcfb] text-black"
+                "bg-page-surface text-foreground"
             }`}
         >
             {/* ===== Background Decor ===== */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
                     className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-30 ${
-                        isDark ? "bg-emerald-500" : "bg-amber-200"
+                        "bg-glow-primary"
                     }`}
                 />
                 <div
                     className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 ${
-                        isDark ? "bg-amber-400" : "bg-indigo-300"
+                        "bg-glow-secondary"
                     }`}
                 />
                 <div
@@ -119,9 +119,7 @@ export default function ViewSlotsPage({
                         transition-all duration-200
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                            "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                         }`}
                     >
                         <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -131,9 +129,7 @@ export default function ViewSlotsPage({
                     <div className="flex items-center gap-4">
                         <div
                             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                    : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                                "bg-accent-soft ring-accent-border text-accent"
                             }`}
                         >
                             <CalendarCheck className="h-6 w-6" />
@@ -143,15 +139,13 @@ export default function ViewSlotsPage({
                                 Available Time{" "}
                                 <span
                                     className={`bg-clip-text text-transparent ${
-                                        isDark
-                                            ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                            : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                        "bg-gradient-to-r from-gradient-from to-gradient-to"
                                     }`}
                                 >
                                     Slots
                                 </span>
                             </h1>
-                            <p className={`text-sm mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <p className={`text-sm mt-1 text-muted-foreground`}>
                                 Showing available times for:{" "}
                                 <span className="font-semibold text-amber-500">{date}</span>
                             </p>
@@ -166,9 +160,7 @@ export default function ViewSlotsPage({
                     ) : isError ? (
                         <div
                             className={`p-6 rounded-2xl border text-center ${
-                                isDark
-                                    ? "bg-red-500/10 border-red-500/30 text-red-300"
-                                    : "bg-red-50 border-red-200 text-red-700"
+                                "bg-danger-surface border-danger-border text-danger"
                             }`}
                         >
                             <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -180,17 +172,15 @@ export default function ViewSlotsPage({
                     ) : !slots || slots.length === 0 ? (
                         <div
                             className={`p-8 rounded-2xl border text-center ${
-                                isDark
-                                    ? "bg-zinc-900/60 border-emerald-500/20"
-                                    : "bg-white border-amber-200"
+                                "bg-surface border-border"
                             }`}
                         >
                             <Clock
                                 className={`w-8 h-8 mx-auto mb-2 ${
-                                    isDark ? "text-zinc-600" : "text-zinc-400"
+                                    "text-foreground-icon-muted"
                                 }`}
                             />
-                            <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <p className={`text-sm text-muted-foreground`}>
                                 No available slots found for this date.
                             </p>
                         </div>
@@ -198,12 +188,12 @@ export default function ViewSlotsPage({
                         <div>
                             <h2
                                 className={`text-sm font-semibold uppercase tracking-wider mb-3 flex items-center gap-2 ${
-                                    isDark ? "text-zinc-400" : "text-zinc-600"
+                                    "text-muted-foreground"
                                 }`}
                             >
                                 <Clock
                                     className={`w-4 h-4 ${
-                                        isDark ? "text-emerald-400" : "text-indigo-500"
+                                        "text-accent-medium"
                                     }`}
                                 />
                                 Select a Time Slot
@@ -224,12 +214,8 @@ export default function ViewSlotsPage({
                                             animate-fade-slide-up
                                             ${
                                                 isSelected
-                                                    ? isDark
-                                                        ? "bg-gradient-to-br from-emerald-500 to-emerald-600 text-black border-emerald-400 shadow-lg shadow-emerald-500/30 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                                        : "bg-gradient-to-br from-indigo-500 to-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-500/30 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
-                                                    : isDark
-                                                    ? "bg-zinc-900/60 text-zinc-200 border-emerald-500/20 hover:border-emerald-400/60 hover:bg-emerald-500/5 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                                    : "bg-white text-zinc-700 border-amber-200 hover:border-indigo-400 hover:bg-indigo-50 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                                    ? isDark ? "bg-gradient-to-br from-emerald-500 to-emerald-600 text-action-foreground border-emerald-400 shadow-lg shadow-emerald-500/30 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset" : "bg-gradient-to-br from-indigo-500 to-indigo-600 text-action-foreground border-indigo-400 shadow-lg shadow-indigo-500/30 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
+                                                    : isDark ? "bg-surface text-foreground-secondary-strong border-border hover:border-emerald-400/60 hover:bg-emerald-500/5 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset" : "bg-surface text-foreground-secondary-strong border-border hover:border-indigo-400 hover:bg-indigo-50 focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                                             }`}
                                         >
                                             {minutesToTime(slot.availableTime)}

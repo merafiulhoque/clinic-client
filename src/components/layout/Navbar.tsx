@@ -70,9 +70,7 @@ export function Navbar() {
     return (
         <header
             className={`h-16 border-b flex items-center justify-between px-3 sm:px-4 sticky top-0 z-40 backdrop-blur-md transition-colors duration-300 ${
-                isDark
-                    ? "bg-zinc-950/80 border-emerald-500/10 text-white"
-                    : "bg-white/80 border-amber-200/60 text-black"
+                "bg-surface-header border-border-subtle text-foreground"
             }`}
         >
             {/* ===== Left: Logo + Clinic Dropdown ===== */}
@@ -96,9 +94,7 @@ export function Navbar() {
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         active:scale-[0.98]
                         ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900/50 text-white hover:border-emerald-400 hover:bg-zinc-800 focus-visible:ring-emerald-400 focus-visible:ring-offset-zinc-950"
-                                : "border-zinc-300 bg-white text-black hover:border-indigo-400 hover:bg-amber-50 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            isDark ? "border-border-control bg-surface-control text-foreground hover:border-border-hover-solid hover:bg-zinc-800 focus-visible:ring-focus-ring focus-visible:ring-offset-zinc-950" : "border-border-control bg-surface-control text-foreground hover:border-border-hover-solid hover:bg-amber-50 focus-visible:ring-focus-ring focus-visible:ring-offset-white"
                         }`}
                     >
                         <span className="truncate max-w-[110px] sm:max-w-[200px]">
@@ -114,9 +110,7 @@ export function Navbar() {
                     {isDropdownOpen && availableClinics.length > 0 && (
                         <div
                             className={`absolute top-full left-0 mt-2 w-64 rounded-xl border shadow-lg z-50 overflow-hidden animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-zinc-900 border-emerald-500/20 shadow-emerald-500/5"
-                                    : "bg-white border-amber-200 shadow-indigo-500/10"
+                                isDark ? "bg-surface-solid border-border shadow-emerald-500/5" : "bg-surface-solid border-border shadow-indigo-500/10"
                             }`}
                         >
                             {availableClinics.map((item) => (
@@ -134,12 +128,8 @@ export function Navbar() {
                                     <span
                                         className={`text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded ring-1 shrink-0 ${
                                             item.role === "OWNER"
-                                                ? isDark
-                                                    ? "text-emerald-300 ring-emerald-500/40 bg-emerald-500/10"
-                                                    : "text-indigo-600 ring-indigo-400/40 bg-indigo-50"
-                                                : isDark
-                                                ? "text-amber-300 ring-amber-500/40 bg-amber-500/10"
-                                                : "text-amber-600 ring-amber-400/40 bg-amber-50"
+                                                ? isDark ? "text-accent-hover ring-emerald-500/40 bg-accent-soft" : "text-accent-hover ring-indigo-400/40 bg-accent-soft"
+                                                : isDark ? "text-amber-300 ring-amber-500/40 bg-warning-surface" : "text-amber-600 ring-amber-400/40 bg-warning-surface"
                                         }`}
                                     >
                                         {item.role}
@@ -155,23 +145,19 @@ export function Navbar() {
             <div className="hidden md:flex flex-1 max-w-md mx-6">
                 <div
                     className={`relative flex items-center w-full px-3 py-2 rounded-lg border transition-all duration-200 ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/30"
-                            : "border-zinc-300 bg-white focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-500/30"
+                        isDark ? "border-border-control bg-surface-control focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/30" : "border-border-control bg-surface-control focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-500/30"
                     }`}
                 >
                     <Search
                         className={`w-4 h-4 mr-2 shrink-0 ${
-                            isDark ? "text-zinc-400" : "text-zinc-500"
+                            "text-foreground-tertiary"
                         }`}
                     />
                     <input
                         type="text"
                         placeholder="Search..."
                         className={`w-full text-sm outline-none bg-transparent ${
-                            isDark
-                                ? "text-white placeholder:text-zinc-500"
-                                : "text-black placeholder:text-zinc-500"
+                            "text-foreground placeholder:text-zinc-500"
                         }`}
                     />
                 </div>
@@ -182,14 +168,12 @@ export function Navbar() {
                 {isMobileSearchOpen ? (
                     <div
                         className={`flex items-center flex-1 mx-2 px-2 py-1.5 rounded-lg border transition-all duration-200 ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900/50"
-                                : "border-zinc-300 bg-white"
+                            "border-border-control bg-surface-control"
                         }`}
                     >
                         <Search
                             className={`w-4 h-4 mr-2 shrink-0 ${
-                                isDark ? "text-zinc-400" : "text-zinc-500"
+                                "text-foreground-tertiary"
                             }`}
                         />
                         <input
@@ -197,17 +181,13 @@ export function Navbar() {
                             placeholder="Search..."
                             autoFocus
                             className={`w-full text-sm outline-none bg-transparent ${
-                                isDark
-                                    ? "text-white placeholder:text-zinc-500"
-                                    : "text-black placeholder:text-zinc-500"
+                                "text-foreground placeholder:text-zinc-500"
                             }`}
                         />
                         <button
                             onClick={() => setIsMobileSearchOpen(false)}
                             className={`p-1 rounded-md transition-colors ${
-                                isDark
-                                    ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                    : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-500/10"
+                                "text-foreground-tertiary hover:text-accent-hover hover:bg-accent-hover-surface"
                             }`}
                             aria-label="Close search"
                         >
@@ -218,9 +198,7 @@ export function Navbar() {
                     <button
                         onClick={() => setIsMobileSearchOpen(true)}
                         className={`p-2 rounded-lg transition-colors ${
-                            isDark
-                                ? "text-zinc-300 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                : "text-zinc-600 hover:text-indigo-600 hover:bg-indigo-500/10"
+                            isDark ? "text-zinc-300 hover:text-accent-hover hover:bg-accent-hover-surface" : "text-zinc-600 hover:text-accent-hover hover:bg-accent-hover-surface"
                         }`}
                         aria-label="Open search"
                     >
@@ -249,23 +227,19 @@ export function Navbar() {
                 {/* Profile — desktop (non-clickable) */}
                 <div
                     className={`hidden sm:flex items-center gap-2 pl-1 pr-3 py-1 rounded-full border transition-colors ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50"
-                            : "border-zinc-300 bg-white"
+                        "border-border-control bg-surface-control"
                     }`}
                 >
                     <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center font-bold uppercase text-sm shrink-0 ${
-                            isDark
-                                ? "bg-gradient-to-br from-emerald-500 to-amber-400 text-black"
-                                : "bg-gradient-to-br from-indigo-500 to-amber-400 text-white"
+                            isDark ? "bg-gradient-to-br from-emerald-500 to-amber-400 text-action-foreground" : "bg-gradient-to-br from-indigo-500 to-amber-400 text-action-foreground"
                         }`}
                     >
                         {userInitial}
                     </div>
                     <span
                         className={`text-sm font-medium max-w-[140px] truncate ${
-                            isDark ? "text-zinc-200" : "text-zinc-700"
+                            "text-foreground-secondary-strong"
                         }`}
                     >
                         {userEmail}
@@ -279,9 +253,7 @@ export function Navbar() {
                         className={`w-9 h-9 rounded-full flex items-center justify-center font-bold uppercase text-sm transition-all duration-200 active:scale-95
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "bg-gradient-to-br from-emerald-500 to-amber-400 text-black focus-visible:ring-emerald-400 focus-visible:ring-offset-zinc-950"
-                                : "bg-gradient-to-br from-indigo-500 to-amber-400 text-white focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                            isDark ? "bg-gradient-to-br from-emerald-500 to-amber-400 text-action-foreground focus-visible:ring-focus-ring focus-visible:ring-offset-zinc-950" : "bg-gradient-to-br from-indigo-500 to-amber-400 text-action-foreground focus-visible:ring-focus-ring focus-visible:ring-offset-white"
                         }`}
                         aria-label="Show account info"
                     >
@@ -291,15 +263,13 @@ export function Navbar() {
                     {isProfileModalOpen && (
                         <div
                             className={`absolute top-full right-0 mt-2 w-64 rounded-xl border shadow-lg z-50 p-4 animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-zinc-900 border-emerald-500/20 shadow-emerald-500/10"
-                                    : "bg-white border-amber-200 shadow-indigo-500/10"
+                                "bg-surface-solid border-border shadow-card-hover"
                             }`}
                         >
                             <div className="flex items-start justify-between gap-2 mb-2">
                                 <span
                                     className={`text-xs font-semibold uppercase tracking-wide ${
-                                        isDark ? "text-emerald-300" : "text-indigo-600"
+                                        "text-accent-hover"
                                     }`}
                                 >
                                     Account
@@ -307,9 +277,7 @@ export function Navbar() {
                                 <button
                                     onClick={() => setIsProfileModalOpen(false)}
                                     className={`p-1 rounded-md transition-colors ${
-                                        isDark
-                                            ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                            : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-500/10"
+                                        "text-foreground-tertiary hover:text-accent-hover hover:bg-accent-hover-surface"
                                     }`}
                                     aria-label="Close"
                                 >
@@ -318,7 +286,7 @@ export function Navbar() {
                             </div>
                             <p
                                 className={`text-sm break-all ${
-                                    isDark ? "text-zinc-200" : "text-zinc-800"
+                                    "text-foreground-strong"
                                 }`}
                             >
                                 {userEmail}

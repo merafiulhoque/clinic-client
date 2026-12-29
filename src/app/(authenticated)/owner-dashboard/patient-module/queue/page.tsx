@@ -19,6 +19,7 @@ import { QueuePageHeader } from "./_components/QueuePageHeader";
 import { ScheduleSelect } from "./_components/ScheduleSelect";
 import { QueueView } from "./_components/QueueView";
 import { TabToggle, TabToggleItem } from "./_components/TabToggle";
+import { CollectFeeModal } from "./_components/CollectFeeModal";
 
 type ActiveTab = "appointments" | "queue" | "all";
 
@@ -44,6 +45,10 @@ export default function PatientQueuePage() {
     } | null>(null);
     const [activeTab, setActiveTab] = useState<ActiveTab>("appointments");
 
+    // Collect fee modal state — holds the patient to collect from
+    const [collectFeePatient, setCollectFeePatient] =
+        useState<PatientQueueItem | null>(null);
+
     // 1. Fetch schedules for activeClinic.id + selectedDate
     const schedulesQuery = useQuery({
         queryKey: ["owner-schedules", clinicId, selectedDate],
@@ -52,7 +57,7 @@ export default function PatientQueuePage() {
     });
 
     // 2. Fetch ALL appointments for selected doctorScheduleId + date
-    //    (backend returns every appointment for the schedule — frontend splits by isInQueue)
+    //    (no polling — manual refresh only, per rate-limit decision)
     const appointmentsQuery = useQuery<PatientQueueItem[]>({
         queryKey: [
             "schedule-appointments",
@@ -70,13 +75,11 @@ export default function PatientQueuePage() {
     const handleDateChange = (nextDate: string) => {
         setSelectedDate(nextDate);
         setSelectedSchedule(null);
-        // Reset tab to default when date changes (a fresh schedule context)
         setActiveTab("appointments");
     };
 
     const handleScheduleSelect = (schedule: DoctorScheduleItem) => {
         setSelectedSchedule({ schedule, date: selectedDate });
-        // Reset tab to default on schedule change
         setActiveTab("appointments");
     };
 
@@ -88,13 +91,19 @@ export default function PatientQueuePage() {
         }
     };
 
+    const handleCollectFee = (patient: PatientQueueItem) => {
+        setCollectFeePatient(patient);
+    };
+
     const isFetchingAny =
         schedulesQuery.isFetching || appointmentsQuery.isFetching;
 
     // ===== Bucket split (frontend) =====
     const allAppointments = appointmentsQuery.data ?? [];
     const appointmentsBucket = allAppointments.filter(
-        (a) => !a.isInQueue && a.bookingPaymentStatus !== BookingPaymentStatus.PAID
+        (a) =>
+            !a.isInQueue &&
+            a.bookingPaymentStatus !== BookingPaymentStatus.PAID
     );
     const queueBucket = allAppointments.filter((a) => a.isInQueue);
     const allBucket = allAppointments;
@@ -136,7 +145,7 @@ export default function PatientQueuePage() {
             {/* ===== Back to Patient Module ===== */}
             <div className="animate-fade-slide-up">
                 <Link
-                    href={APP_URLS.OWNER_PATIENT_MODULE}
+                    href={`${APP_URLS.OWNER_DASHBOARD}/patient-module`}
                     className={`group inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
@@ -210,7 +219,6 @@ export default function PatientQueuePage() {
             {/* ===== Tabs + Queue View (or Prompt) ===== */}
             {selectedSchedule ? (
                 <>
-                    {/* Tab Toggle */}
                     <div
                         className="animate-fade-slide-up"
                         style={{ animationDelay: "0.1s" }}
@@ -222,7 +230,6 @@ export default function PatientQueuePage() {
                         />
                     </div>
 
-                    {/* Queue View — key forces remount + search reset per tab */}
                     <QueueView
                         key={`${selectedSchedule.schedule.doctorScheduleId}-${selectedSchedule.date}-${activeTab}`}
                         selectedSchedule={selectedSchedule}
@@ -236,6 +243,7 @@ export default function PatientQueuePage() {
                         }
                         onBack={() => setSelectedSchedule(null)}
                         viewMode={activeTab}
+                        onCollectFee={handleCollectFee}
                     />
                 </>
             ) : (
@@ -248,6 +256,19 @@ export default function PatientQueuePage() {
                         message="Select a schedule from the dropdown above to see that doctor's patient queue."
                     />
                 )
+            )}
+
+            {/* ===== Collect Fee Modal ===== */}
+            {collectFeePatient && selectedSchedule && (
+                <CollectFeeModal
+                    key={collectFeePatient.id}
+                    appointmentId={collectFeePatient.id}
+                    patientName={collectFeePatient.patientName}
+                    doctorName={selectedSchedule.schedule.doctorInfo.name}
+                    scheduleId={selectedSchedule.schedule.doctorScheduleId}
+                    date={selectedSchedule.date}
+                    onClose={() => setCollectFeePatient(null)}
+                />
             )}
         </div>
     );

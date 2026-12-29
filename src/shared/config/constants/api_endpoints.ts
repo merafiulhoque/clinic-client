@@ -70,6 +70,8 @@ export const API_ENDPOINTS = {
         `/api/v1/patient-module/${clinicId}/schedules?date=${encodeURIComponent(date)}`,
     GET_PATIENT_QUEUE: (doctorScheduleId: number, date: string) =>
         `/api/v1/patient-module/${doctorScheduleId}/patient-queue?date=${encodeURIComponent(date)}`,
+    GET_COLLECTABLE_AMOUNT: (appointmentId: number) => `/api/v1/patient-module/${appointmentId}/collectable-amount`,
+    COLLECT_AMOUNT: (appointmentId: number) => `/api/v1/patient-module/${appointmentId}/collect-amount`,
 
     // Payments
     CREATE_BOOKING_PAYMENT_ORDER: "/api/v1/payments/create-order",

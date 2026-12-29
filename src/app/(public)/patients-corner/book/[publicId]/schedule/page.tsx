@@ -114,19 +114,19 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
     return (
         <div
             className={`relative min-h-screen transition-colors duration-500 ${
-                isDark ? "bg-black text-white" : "bg-[#fdfcfb] text-black"
+                "bg-page-surface text-foreground"
             }`}
         >
             {/* ===== Background Decor ===== */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
                     className={`absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl opacity-30 ${
-                        isDark ? "bg-emerald-500" : "bg-amber-200"
+                        "bg-glow-primary"
                     }`}
                 />
                 <div
                     className={`absolute -bottom-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 ${
-                        isDark ? "bg-amber-400" : "bg-indigo-300"
+                        "bg-glow-secondary"
                     }`}
                 />
                 <div
@@ -149,9 +149,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                         transition-all duration-200
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                            "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                         }`}
                     >
                         <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -161,9 +159,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                     <div className="flex items-center gap-4">
                         <div
                             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                    : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                                "bg-accent-soft ring-accent-border text-accent"
                             }`}
                         >
                             <CalendarCheck className="h-6 w-6" />
@@ -173,15 +169,13 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                                 Doctor Weekly{" "}
                                 <span
                                     className={`bg-clip-text text-transparent ${
-                                        isDark
-                                            ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                            : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                        "bg-gradient-to-r from-gradient-from to-gradient-to"
                                     }`}
                                 >
                                     Schedule
                                 </span>
                             </h1>
-                            <p className={`text-sm mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <p className={`text-sm mt-1 text-muted-foreground`}>
                                 Select a date to check available time slots.
                             </p>
                         </div>
@@ -191,7 +185,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                 {/* ===== Available Days ===== */}
                 <div className="animate-fade-slide-up" style={{ animationDelay: "0.05s" }}>
                     <h2 className="text-sm font-semibold uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <Clock className={`w-4 h-4 ${isDark ? "text-emerald-400" : "text-indigo-500"}`} />
+                        <Clock className={`w-4 h-4 text-accent-medium`} />
                         Available Days
                     </h2>
 
@@ -200,9 +194,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                     ) : isError ? (
                         <div
                             className={`p-6 rounded-2xl border text-center ${
-                                isDark
-                                    ? "bg-red-500/10 border-red-500/30 text-red-300"
-                                    : "bg-red-50 border-red-200 text-red-700"
+                                "bg-danger-surface border-danger-border text-danger"
                             }`}
                         >
                             <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -211,13 +203,11 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                     ) : !schedules || schedules.length === 0 ? (
                         <div
                             className={`p-8 rounded-2xl border text-center ${
-                                isDark
-                                    ? "bg-zinc-900/60 border-emerald-500/20"
-                                    : "bg-white border-amber-200"
+                                "bg-surface border-border"
                             }`}
                         >
-                            <Stethoscope className={`w-8 h-8 mx-auto mb-2 ${isDark ? "text-zinc-600" : "text-zinc-400"}`} />
-                            <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <Stethoscope className={`w-8 h-8 mx-auto mb-2 text-foreground-icon-muted`} />
+                            <p className={`text-sm text-muted-foreground`}>
                                 No schedule found for this clinic.
                             </p>
                         </div>
@@ -230,17 +220,13 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                                     className={`flex justify-between items-center p-4 rounded-xl border animate-fade-slide-up
                                     transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md
                                     ${
-                                        isDark
-                                            ? "bg-zinc-900/60 border-emerald-500/20 hover:border-emerald-400/50"
-                                            : "bg-white border-amber-200 hover:border-indigo-400/50"
+                                        "bg-surface border-border hover:border-border-hover-soft"
                                     }`}
                                 >
                                     <div className="flex items-center gap-3">
                                         <div
                                             className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
-                                                isDark
-                                                    ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                                                    : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                                                "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                                             }`}
                                         >
                                             <Calendar className="w-4 h-4" />
@@ -251,9 +237,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                                     </div>
                                     <span
                                         className={`text-sm font-mono px-3 py-1 rounded-md ring-1 ${
-                                            isDark
-                                                ? "bg-zinc-800/60 text-emerald-300 ring-emerald-500/20"
-                                                : "bg-amber-50 text-zinc-700 ring-amber-200"
+                                            isDark ? "bg-zinc-800/60 text-emerald-300 ring-border" : "bg-amber-50 text-zinc-700 ring-border"
                                         }`}
                                     >
                                         {minutesToTime(schedule.startTime)} – {minutesToTime(schedule.endTime)}
@@ -268,9 +252,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                 <form
                     onSubmit={handleCheckSlots}
                     className={`rounded-2xl border shadow-xl p-5 sm:p-6 animate-fade-slide-up ${
-                        isDark
-                            ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                            : "bg-white border-amber-200 shadow-indigo-500/5"
+                        "bg-surface border-border shadow-card"
                     }`}
                     style={{ animationDelay: "0.15s" }}
                 >
@@ -319,7 +301,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                                 {dateError}
                             </p>
                         ) : (
-                            <p className={`mt-1.5 text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-500"}`}>
+                            <p className={`mt-1.5 text-[11px] text-zinc-500`}>
                                 Format: DD/MM/YYYY (today or later)
                             </p>
                         )}
@@ -327,7 +309,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
 
                     <div
                         className={`flex justify-end pt-5 mt-5 border-t ${
-                            isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                            "border-border-subtle"
                         }`}
                     >
                         <button
@@ -339,9 +321,7 @@ export default function ViewSchedulePage({ params }: { params: Promise<{ publicI
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                             disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                             ${
-                                isDark
-                                    ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"
-                                    : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-focus-offset"
                             }`}
                         >
                             Check Available Slots

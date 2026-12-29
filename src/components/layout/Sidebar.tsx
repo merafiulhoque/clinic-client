@@ -66,23 +66,19 @@ export function Sidebar() {
                 className={`hidden md:flex flex-col h-screen sticky top-0 border-r transition-all duration-300 ease-out shrink-0 ${
                     isCollapsed ? "w-16" : "w-64"
                 } ${
-                    isDark
-                        ? "bg-zinc-950 border-emerald-500/10 text-white"
-                        : "bg-white border-amber-200/60 text-black"
+                    isDark ? "bg-zinc-950 border-border-subtle text-foreground" : "bg-white border-border-subtle text-foreground"
                 }`}
             >
                 {/* ===== Header ===== */}
                 <div
                     className={`h-16 flex items-center border-b shrink-0 ${
                         isCollapsed ? "justify-center px-2" : "justify-between px-4"
-                    } ${isDark ? "border-emerald-500/10" : "border-amber-200/60"}`}
+                    } border-border-subtle`}
                 >
                     <div className="flex items-center gap-3 overflow-hidden min-w-0">
                         <div
                             className={`p-2 rounded-lg shrink-0 ${
-                                isDark
-                                    ? "bg-emerald-500/10 ring-1 ring-emerald-500/30 text-emerald-300"
-                                    : "bg-indigo-50 ring-1 ring-indigo-200 text-indigo-600"
+                                "bg-accent-soft ring-1 ring-accent-border text-accent-hover"
                             }`}
                         >
                             <Hospital className="w-5 h-5" />
@@ -94,7 +90,7 @@ export function Sidebar() {
                                 </span>
                                 <span
                                     className={`text-xs capitalize truncate ${
-                                        isDark ? "text-zinc-400" : "text-zinc-500"
+                                        "text-foreground-tertiary"
                                     }`}
                                 >
                                     {activeClinic.role.toLowerCase()} Panel
@@ -107,9 +103,7 @@ export function Sidebar() {
                         <button
                             onClick={() => setIsCollapsed(true)}
                             className={`p-1.5 rounded-md transition-colors shrink-0 ${
-                                isDark
-                                    ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                    : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-50"
+                                "text-foreground-tertiary hover:text-accent-hover hover:bg-accent-soft"
                             }`}
                             aria-label="Collapse sidebar"
                         >
@@ -123,9 +117,7 @@ export function Sidebar() {
                     <button
                         onClick={() => setIsCollapsed(false)}
                         className={`mx-auto mt-2 p-1.5 rounded-md transition-colors ${
-                            isDark
-                                ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-50"
+                            "text-foreground-tertiary hover:text-accent-hover hover:bg-accent-soft"
                         }`}
                         aria-label="Expand sidebar"
                     >
@@ -151,12 +143,8 @@ export function Sidebar() {
                                     ${isCollapsed ? "justify-center px-2 py-2.5 w-full" : "px-3 py-2.5"}
                                     ${
                                         active
-                                            ? isDark
-                                                ? "bg-gradient-to-r from-emerald-500/20 to-emerald-500/5 text-emerald-300 ring-1 ring-emerald-500/30"
-                                                : "bg-gradient-to-r from-indigo-500/10 to-indigo-500/5 text-indigo-600 ring-1 ring-indigo-200"
-                                            : isDark
-                                            ? "text-zinc-300 hover:bg-emerald-500/10 hover:text-emerald-200"
-                                            : "text-zinc-700 hover:bg-amber-50 hover:text-indigo-600"
+                                            ? isDark ? "bg-gradient-to-r from-emerald-500/20 to-emerald-500/5 text-accent-hover ring-1 ring-accent-border" : "bg-gradient-to-r from-indigo-500/10 to-indigo-500/5 text-accent-hover ring-1 ring-accent-border"
+                                            : isDark ? "text-foreground-secondary hover:bg-emerald-500/10 hover:text-emerald-200" : "text-foreground-secondary hover:bg-amber-50 hover:text-indigo-600"
                                     }`}
                                 >
                                     <Icon className="w-5 h-5 shrink-0" />
@@ -169,9 +157,7 @@ export function Sidebar() {
                                 {isCollapsed && (
                                     <div
                                         className={`pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50 ${
-                                            isDark
-                                                ? "bg-emerald-500 text-black"
-                                                : "bg-indigo-600 text-white"
+                                            "bg-accent-strong text-action-foreground"
                                         }`}
                                     >
                                         {item.title}
@@ -186,25 +172,21 @@ export function Sidebar() {
                 <div
                     className={`border-t flex flex-col gap-2 shrink-0 ${
                         isCollapsed ? "p-2 items-center" : "p-3"
-                    } ${isDark ? "border-emerald-500/10" : "border-amber-200/60"}`}
+                    } border-border-subtle`}
                 >
                     {isCollapsed ? (
                         <>
                             <Link
                                 href={APP_URLS.CLINIC_SELECTION}
                                 className={`relative group p-2 rounded-lg transition-colors ${
-                                    isDark
-                                        ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                        : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-50"
+                                    "text-foreground-tertiary hover:text-accent-hover hover:bg-accent-soft"
                                 }`}
                                 aria-label="Switch Clinic"
                             >
                                 <ArrowLeftRight className="w-5 h-5" />
                                 <div
                                     className={`pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50 ${
-                                        isDark
-                                            ? "bg-emerald-500 text-black"
-                                            : "bg-indigo-600 text-white"
+                                        "bg-accent-strong text-action-foreground"
                                     }`}
                                 >
                                     Switch Clinic
@@ -213,9 +195,7 @@ export function Sidebar() {
                             <button
                                 onClick={handleSignOut}
                                 className={`relative group p-2 rounded-lg transition-colors ${
-                                    isDark
-                                        ? "text-zinc-400 hover:text-red-400 hover:bg-red-500/10"
-                                        : "text-zinc-500 hover:text-red-600 hover:bg-red-50"
+                                    isDark ? "text-foreground-tertiary hover:text-red-400 hover:bg-danger-surface" : "text-foreground-tertiary hover:text-red-600 hover:bg-danger-surface"
                                 }`}
                                 aria-label="Sign Out"
                             >
@@ -236,9 +216,7 @@ export function Sidebar() {
                             <Link
                                 href={APP_URLS.CLINIC_SELECTION}
                                 className={`flex items-center justify-center gap-2 w-full py-2 text-sm font-medium rounded-lg border transition-all duration-200 active:scale-[0.98] ${
-                                    isDark
-                                        ? "border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/10 hover:border-emerald-400"
-                                        : "border-indigo-200 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-300"
+                                    isDark ? "border-accent-border text-accent-hover hover:bg-accent-soft hover:border-emerald-400" : "border-accent-border text-accent-hover hover:bg-accent-soft hover:border-indigo-300"
                                 }`}
                             >
                                 <ArrowLeftRight className="w-4 h-4" />
@@ -247,9 +225,7 @@ export function Sidebar() {
                             <button
                                 onClick={handleSignOut}
                                 className={`flex items-center justify-center gap-2 w-full py-2 text-sm font-medium rounded-lg border transition-all duration-200 active:scale-[0.98] ${
-                                    isDark
-                                        ? "border-zinc-700 text-zinc-300 hover:bg-red-500/10 hover:text-red-300 hover:border-red-500/40"
-                                        : "border-zinc-300 text-zinc-700 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
+                                    "border-border-control text-foreground-secondary hover:bg-danger-surface hover:text-danger-hover hover:border-border-danger-hover"
                                 }`}
                             >
                                 <LogOut className="w-4 h-4" />
@@ -282,18 +258,14 @@ export function Sidebar() {
                                 href={item.href}
                                 className={`relative flex flex-col items-center justify-center gap-1 flex-1 h-full px-1 transition-colors duration-200 ${
                                     active
-                                        ? isDark
-                                            ? "text-emerald-300"
-                                            : "text-indigo-600"
-                                        : isDark
-                                        ? "text-zinc-400 hover:text-emerald-200"
-                                        : "text-zinc-500 hover:text-indigo-500"
+                                        ? "text-accent-hover"
+                                        : isDark ? "text-foreground-tertiary hover:text-emerald-200" : "text-foreground-tertiary hover:text-indigo-500"
                                 }`}
                             >
                                 {active && (
                                     <span
                                         className={`absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full ${
-                                            isDark ? "bg-emerald-400" : "bg-indigo-500"
+                                            "bg-accent-medium"
                                         }`}
                                     />
                                 )}
@@ -309,9 +281,7 @@ export function Sidebar() {
                     <button
                         onClick={() => setIsMoreSheetOpen(true)}
                         className={`relative flex flex-col items-center justify-center gap-1 flex-1 h-full px-1 transition-colors duration-200 ${
-                            isDark
-                                ? "text-zinc-400 hover:text-emerald-200"
-                                : "text-zinc-500 hover:text-indigo-500"
+                            isDark ? "text-foreground-tertiary hover:text-emerald-200" : "text-foreground-tertiary hover:text-indigo-500"
                         }`}
                     >
                         <MoreHorizontal className="w-5 h-5" />
@@ -334,24 +304,20 @@ export function Sidebar() {
                     {/* Sheet */}
                     <div
                         className={`absolute bottom-0 left-0 right-0 rounded-t-2xl border-t shadow-2xl animate-[slideUp_0.25s_ease-out_both] ${
-                            isDark
-                                ? "bg-zinc-950 border-emerald-500/20 text-white"
-                                : "bg-white border-amber-200 text-black"
+                            isDark ? "bg-zinc-950 border-border text-foreground" : "bg-white border-border text-foreground"
                         }`}
                         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
                     >
                         {/* Sheet Header */}
                         <div
                             className={`flex items-center justify-between px-4 py-3 border-b ${
-                                isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                                "border-border-subtle"
                             }`}
                         >
                             <div className="flex items-center gap-3">
                                 <div
                                     className={`p-2 rounded-lg ${
-                                        isDark
-                                            ? "bg-emerald-500/10 ring-1 ring-emerald-500/30 text-emerald-300"
-                                            : "bg-indigo-50 ring-1 ring-indigo-200 text-indigo-600"
+                                        "bg-accent-soft ring-1 ring-accent-border text-accent-hover"
                                     }`}
                                 >
                                     <Hospital className="w-4 h-4" />
@@ -362,7 +328,7 @@ export function Sidebar() {
                                     </p>
                                     <p
                                         className={`text-xs capitalize ${
-                                            isDark ? "text-zinc-400" : "text-zinc-500"
+                                            "text-foreground-tertiary"
                                         }`}
                                     >
                                         {activeClinic.role.toLowerCase()} Panel
@@ -372,9 +338,7 @@ export function Sidebar() {
                             <button
                                 onClick={() => setIsMoreSheetOpen(false)}
                                 className={`p-2 rounded-lg transition-colors ${
-                                    isDark
-                                        ? "text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-                                        : "text-zinc-500 hover:text-indigo-600 hover:bg-indigo-50"
+                                    "text-foreground-tertiary hover:text-accent-hover hover:bg-accent-soft"
                                 }`}
                                 aria-label="Close"
                             >
@@ -395,12 +359,8 @@ export function Sidebar() {
                                         onClick={() => setIsMoreSheetOpen(false)}
                                         className={`flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
                                             active
-                                                ? isDark
-                                                    ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30"
-                                                    : "bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200"
-                                                : isDark
-                                                ? "text-zinc-300 hover:bg-emerald-500/10"
-                                                : "text-zinc-700 hover:bg-amber-50"
+                                                ? isDark ? "bg-emerald-500/15 text-accent-hover ring-1 ring-accent-border" : "bg-indigo-50 text-accent-hover ring-1 ring-accent-border"
+                                                : isDark ? "text-foreground-secondary hover:bg-emerald-500/10" : "text-foreground-secondary hover:bg-amber-50"
                                         }`}
                                     >
                                         <Icon className="w-5 h-5 shrink-0" />
@@ -413,16 +373,14 @@ export function Sidebar() {
                         {/* Footer actions */}
                         <div
                             className={`p-3 flex flex-col gap-2 border-t ${
-                                isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                                "border-border-subtle"
                             }`}
                         >
                             <Link
                                 href={APP_URLS.CLINIC_SELECTION}
                                 onClick={() => setIsMoreSheetOpen(false)}
                                 className={`flex items-center justify-center gap-2 w-full py-2.5 text-sm font-medium rounded-lg border transition-colors ${
-                                    isDark
-                                        ? "border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/10"
-                                        : "border-indigo-200 text-indigo-600 hover:bg-indigo-50"
+                                    "border-accent-border text-accent-hover hover:bg-accent-soft"
                                 }`}
                             >
                                 <ArrowLeftRight className="w-4 h-4" />
@@ -431,9 +389,7 @@ export function Sidebar() {
                             <button
                                 onClick={handleSignOut}
                                 className={`flex items-center justify-center gap-2 w-full py-2.5 text-sm font-medium rounded-lg border transition-colors ${
-                                    isDark
-                                        ? "border-zinc-700 text-zinc-300 hover:bg-red-500/10 hover:text-red-300 hover:border-red-500/40"
-                                        : "border-zinc-300 text-zinc-700 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
+                                    "border-border-control text-foreground-secondary hover:bg-danger-surface hover:text-danger-hover hover:border-border-danger-hover"
                                 }`}
                             >
                                 <LogOut className="w-4 h-4" />

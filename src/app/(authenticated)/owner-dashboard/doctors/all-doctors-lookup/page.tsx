@@ -74,22 +74,18 @@ function DoctorLookupCard({
             className={`flex flex-col gap-4 p-5 rounded-xl border shadow-sm
             transition-all duration-200 hover:shadow-md
             ${
-                isDark
-                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                    : "bg-white border-amber-200 shadow-indigo-500/5"
+                "bg-surface border-border shadow-card"
             }`}
         >
             {/* Doctor header */}
             <div
                 className={`flex items-start gap-3 border-b pb-4 ${
-                    isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                    "border-border-subtle"
                 }`}
             >
                 <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                        isDark
-                            ? "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30"
-                            : "bg-indigo-50 text-indigo-500 ring-1 ring-indigo-200"
+                        "bg-accent-soft text-accent-medium ring-1 ring-accent-border"
                     }`}
                 >
                     <Stethoscope className="w-5 h-5" />
@@ -100,16 +96,14 @@ function DoctorLookupCard({
                     </h3>
                     <p
                         className={`text-xs mt-0.5 truncate ${
-                            isDark ? "text-zinc-400" : "text-zinc-600"
+                            "text-muted-foreground"
                         }`}
                     >
                         {doctor.doctorQualification}
                     </p>
                     <span
                         className={`inline-block mt-1.5 font-mono text-[10px] px-1.5 py-0.5 rounded ring-1 ${
-                            isDark
-                                ? "bg-zinc-800/80 text-zinc-400 ring-zinc-700"
-                                : "bg-amber-50 text-zinc-600 ring-amber-200"
+                            "bg-surface-label text-muted-foreground ring-muted-border"
                         }`}
                     >
                         ID: {doctor.doctorId}
@@ -122,7 +116,7 @@ function DoctorLookupCard({
                 <div className="relative">
                     <span
                         className={`absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium pointer-events-none ${
-                            isDark ? "text-zinc-400" : "text-zinc-500"
+                            "text-foreground-tertiary"
                         }`}
                     >
                         ₹
@@ -182,12 +176,8 @@ function DoctorLookupCard({
                 disabled:pointer-events-none disabled:opacity-50 disabled:translate-y-0
                 ${
                     isAssigned
-                        ? isDark
-                            ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40"
-                            : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-300"
-                        : isDark
-                        ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                        : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                        ? isDark ? "bg-success-surface-strong text-success ring-1 ring-emerald-500/40" : "bg-success-surface-strong text-success ring-1 ring-emerald-300"
+                        : "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                 }`}
             >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
@@ -198,9 +188,7 @@ function DoctorLookupCard({
             {assignMessage && (
                 <div
                     className={`flex items-start gap-2 p-2.5 rounded-lg text-xs font-medium animate-fade-slide-up ${
-                        isDark
-                            ? "bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-500/30"
-                            : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                        "bg-success-surface text-success ring-1 ring-success-border"
                     }`}
                 >
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5" />
@@ -210,9 +198,7 @@ function DoctorLookupCard({
             {assignError && (
                 <div
                     className={`flex items-start gap-2 p-2.5 rounded-lg text-xs font-medium animate-fade-slide-up ${
-                        isDark
-                            ? "bg-red-500/10 text-red-300 ring-1 ring-red-500/30"
-                            : "bg-red-50 text-red-700 ring-1 ring-red-200"
+                        "bg-danger-surface text-danger ring-1 ring-danger-border"
                     }`}
                 >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
@@ -226,8 +212,6 @@ function DoctorLookupCard({
 // ===== MAIN PAGE COMPONENT =====
 export default function LookupDoctorsPage() {
     const { activeClinic } = useClinicStore();
-    const { theme } = useThemeStore();
-    const isDark = theme === "dark";
 
     const [page, setPage] = useState(1);
     const limit = 20;
@@ -246,9 +230,7 @@ export default function LookupDoctorsPage() {
         return (
             <div
                 className={`p-6 rounded-xl border max-w-md mx-auto mt-10 text-center animate-fade-slide-up ${
-                    isDark
-                        ? "bg-red-500/10 border-red-500/30 text-red-300"
-                        : "bg-red-50 border-red-200 text-red-700"
+                    "bg-danger-surface border-danger-border text-danger"
                 }`}
             >
                 <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -270,9 +252,7 @@ export default function LookupDoctorsPage() {
                     transition-all duration-200
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     ${
-                        isDark
-                            ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 bg-white text-zinc-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control bg-surface-control text-muted-foreground hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -282,9 +262,7 @@ export default function LookupDoctorsPage() {
                 <div className="flex items-center gap-4">
                     <div
                         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${
-                            isDark
-                                ? "bg-emerald-500/10 ring-emerald-500/30 text-emerald-400"
-                                : "bg-indigo-50 ring-indigo-200 text-indigo-600"
+                            "bg-accent-soft ring-accent-border text-accent"
                         }`}
                     >
                         <Search className="h-6 w-6" />
@@ -294,15 +272,13 @@ export default function LookupDoctorsPage() {
                             Lookup Existing{" "}
                             <span
                                 className={`bg-clip-text text-transparent ${
-                                    isDark
-                                        ? "bg-gradient-to-r from-emerald-400 to-amber-300"
-                                        : "bg-gradient-to-r from-indigo-500 to-amber-500"
+                                    "bg-gradient-to-r from-gradient-from to-gradient-to"
                                 }`}
                             >
                                 Doctors
                             </span>
                         </h1>
-                        <p className={`text-sm mt-1 truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                        <p className={`text-sm mt-1 truncate text-muted-foreground`}>
                             Search and assign registered doctors to:{" "}
                             <span className="font-semibold">{activeClinic.clinicName}</span>
                         </p>
@@ -316,9 +292,7 @@ export default function LookupDoctorsPage() {
             ) : isError ? (
                 <div
                     className={`p-6 rounded-2xl border text-center animate-fade-slide-up ${
-                        isDark
-                            ? "bg-red-500/10 border-red-500/30 text-red-300"
-                            : "bg-red-50 border-red-200 text-red-700"
+                        "bg-danger-surface border-danger-border text-danger"
                     }`}
                 >
                     <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-80" />
@@ -330,22 +304,18 @@ export default function LookupDoctorsPage() {
             ) : !doctors || doctors.length === 0 ? (
                 <div
                     className={`max-w-lg mx-auto mt-4 p-8 rounded-2xl border text-center shadow-lg animate-fade-slide-up ${
-                        isDark
-                            ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                            : "bg-white border-amber-200 shadow-indigo-500/5"
+                        "bg-surface border-border shadow-card"
                     }`}
                 >
                     <div
                         className={`mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
-                            isDark
-                                ? "bg-emerald-500/10 ring-2 ring-emerald-500/30 text-emerald-400"
-                                : "bg-indigo-500/10 ring-2 ring-indigo-500/30 text-indigo-500"
+                            "bg-accent-soft-strong ring-2 ring-accent-ring text-accent-medium"
                         }`}
                     >
                         <Search className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">No doctors found</h3>
-                    <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <p className={`text-sm text-muted-foreground`}>
                         No doctors found in the database.
                     </p>
                 </div>
@@ -369,7 +339,7 @@ export default function LookupDoctorsPage() {
             {/* ===== Pagination ===== */}
             <div
                 className={`flex items-center justify-between border-t pt-4 animate-fade-slide-up ${
-                    isDark ? "border-emerald-500/10" : "border-amber-200/60"
+                    "border-border-subtle"
                 }`}
             >
                 <button
@@ -380,9 +350,7 @@ export default function LookupDoctorsPage() {
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     disabled:pointer-events-none disabled:opacity-40
                     ${
-                        isDark
-                            ? "border-zinc-700 text-zinc-300 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 text-zinc-700 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control text-foreground-secondary hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     <ChevronLeft className="w-4 h-4" />
@@ -391,9 +359,7 @@ export default function LookupDoctorsPage() {
 
                 <span
                     className={`text-sm font-semibold px-4 py-2 rounded-lg ring-1 ${
-                        isDark
-                            ? "bg-zinc-900/60 text-emerald-300 ring-emerald-500/20"
-                            : "bg-amber-50 text-indigo-600 ring-amber-200"
+                        "bg-surface-badge text-accent-hover ring-border"
                     }`}
                 >
                     Page {page}
@@ -407,9 +373,7 @@ export default function LookupDoctorsPage() {
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                     disabled:pointer-events-none disabled:opacity-40
                     ${
-                        isDark
-                            ? "border-zinc-700 text-zinc-300 hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                            : "border-zinc-300 text-zinc-700 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                        "border-border-control text-foreground-secondary hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                     }`}
                 >
                     Next

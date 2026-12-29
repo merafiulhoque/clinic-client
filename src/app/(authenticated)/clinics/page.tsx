@@ -64,9 +64,7 @@ export default function ClinicSelectionPage() {
                         transition-all duration-200 active:scale-95
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                         ${
-                            isDark
-                                ? "border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-red-500/50 hover:text-red-300 hover:bg-red-500/10 focus-visible:ring-red-400 focus-visible:ring-offset-black"
-                                : "border-zinc-300 bg-white text-zinc-600 hover:border-red-400 hover:text-red-600 hover:bg-red-50 focus-visible:ring-red-500 focus-visible:ring-offset-[#fdfcfb]"
+                            isDark ? "border-border-control bg-surface-control text-muted-foreground hover:border-red-500/50 hover:text-danger-hover hover:bg-danger-surface focus-visible:ring-red-400 focus-visible:ring-offset-focus-offset" : "border-border-control bg-surface-control text-muted-foreground hover:border-red-400 hover:text-danger-hover hover:bg-danger-surface focus-visible:ring-red-500 focus-visible:ring-offset-focus-offset"
                         }`}
                         aria-label="Sign Out"
                         title="Sign Out"
@@ -84,7 +82,7 @@ export default function ClinicSelectionPage() {
                             </h1>
                             <p
                                 className={`text-sm sm:text-base ${
-                                    isDark ? "text-zinc-400" : "text-zinc-600"
+                                    "text-muted-foreground"
                                 }`}
                             >
                                 Select a clinic to continue to your dashboard
@@ -99,9 +97,7 @@ export default function ClinicSelectionPage() {
                                 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                 ${
-                                    isDark
-                                        ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-black"
-                                        : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                    "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-focus-offset"
                                 }`}
                             >
                                 <Plus className="w-4 h-4" />
@@ -116,22 +112,18 @@ export default function ClinicSelectionPage() {
                         {/* ===== Empty State ===== */}
                         <div
                             className={`mx-auto max-w-lg rounded-2xl p-8 sm:p-12 text-center space-y-6 border shadow-lg animate-fade-slide-up ${
-                                isDark
-                                    ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5"
-                                    : "bg-white border-amber-200 shadow-indigo-500/5"
+                                "bg-surface border-border shadow-card"
                             }`}
                         >
                             <div className="mx-auto w-16 h-16 rounded-full flex items-center justify-center">
                                 <div
                                     className={`w-16 h-16 rounded-full flex items-center justify-center ${
-                                        isDark
-                                            ? "bg-emerald-500/10 ring-2 ring-emerald-500/30"
-                                            : "bg-indigo-500/10 ring-2 ring-indigo-500/30"
+                                        "bg-accent-soft-strong ring-2 ring-accent-ring"
                                     }`}
                                 >
                                     <Building2
                                         className={`w-8 h-8 ${
-                                            isDark ? "text-emerald-400" : "text-indigo-500"
+                                            "text-accent-medium"
                                         }`}
                                     />
                                 </div>
@@ -139,7 +131,7 @@ export default function ClinicSelectionPage() {
 
                             <div className="space-y-2">
                                 <h2 className="text-xl font-semibold">You are not onboarded yet</h2>
-                                <p className={`text-sm ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                                <p className={`text-sm text-muted-foreground`}>
                                     As a clinic owner, you need to register your first clinic to
                                     access the management tools.
                                 </p>
@@ -152,9 +144,7 @@ export default function ClinicSelectionPage() {
                                 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                 ${
-                                    isDark
-                                        ? "bg-amber-400 text-black hover:bg-amber-300 focus-visible:ring-amber-400 focus-visible:ring-offset-zinc-900"
-                                        : "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 focus-visible:ring-offset-white"
+                                    "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                                 }`}
                             >
                                 <Plus className="w-4 h-4" />
@@ -170,23 +160,19 @@ export default function ClinicSelectionPage() {
                             <Link
                                 href={APP_URLS.HOME}
                                 className={`group inline-flex items-center gap-1.5 text-sm transition-colors underline-offset-4 hover:underline ${
-                                    isDark
-                                        ? "text-zinc-400 hover:text-emerald-300"
-                                        : "text-zinc-600 hover:text-indigo-600"
+                                    "text-muted-foreground hover:text-accent-hover"
                                 }`}
                             >
                                 <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
                                 Back to Home
                             </Link>
 
-                            <span className={isDark ? "text-zinc-700" : "text-zinc-300"}>·</span>
+                            <span className="text-foreground-faint">·</span>
 
                             <button
                                 onClick={handleSignOut}
                                 className={`inline-flex items-center gap-1.5 text-sm transition-colors underline-offset-4 hover:underline ${
-                                    isDark
-                                        ? "text-zinc-400 hover:text-red-300"
-                                        : "text-zinc-600 hover:text-red-600"
+                                    "text-muted-foreground hover:text-danger-hover"
                                 }`}
                             >
                                 <LogOut className="h-4 w-4" />
@@ -209,21 +195,15 @@ export default function ClinicSelectionPage() {
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                 animate-fade-slide-up
                                 ${
-                                    isDark
-                                        ? "bg-zinc-900/60 border-emerald-500/20 shadow-emerald-500/5 hover:border-emerald-400/60 hover:shadow-emerald-500/10 focus-visible:ring-emerald-400 focus-visible:ring-offset-black"
-                                        : "bg-white border-amber-200 shadow-indigo-500/5 hover:border-indigo-400/60 hover:shadow-indigo-500/10 focus-visible:ring-indigo-500 focus-visible:ring-offset-[#fdfcfb]"
+                                    "bg-surface border-border shadow-card hover:border-border-hover hover:shadow-card-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                                 }`}
                             >
                                 <div className="absolute top-4 right-4">
                                     <span
                                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide ring-1 ${
                                             item.role === "OWNER"
-                                                ? isDark
-                                                    ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/40"
-                                                    : "bg-indigo-50 text-indigo-600 ring-indigo-200"
-                                                : isDark
-                                                ? "bg-amber-500/10 text-amber-300 ring-amber-500/40"
-                                                : "bg-amber-50 text-amber-700 ring-amber-300"
+                                                ? "bg-accent-soft text-accent-hover ring-accent-ring-strong"
+                                                : isDark ? "bg-warning-surface text-warning ring-amber-500/40" : "bg-warning-surface text-warning ring-amber-300"
                                         }`}
                                     >
                                         {item.role}
@@ -252,7 +232,7 @@ export default function ClinicSelectionPage() {
 
                                 <div
                                     className={`flex items-center text-sm mt-2 w-full ${
-                                        isDark ? "text-zinc-400" : "text-zinc-600"
+                                        "text-muted-foreground"
                                     }`}
                                 >
                                     <MapPin className="w-4 h-4 mr-1.5 opacity-70 shrink-0" />
@@ -264,7 +244,7 @@ export default function ClinicSelectionPage() {
                                     opacity-100 md:opacity-0 md:group-hover:opacity-100
                                     translate-x-0 md:-translate-x-2 md:group-hover:translate-x-0
                                     transition-all duration-200
-                                    ${isDark ? "text-emerald-400" : "text-indigo-600"}`}
+                                    text-accent`}
                                 >
                                     Enter Dashboard
                                     <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" />
