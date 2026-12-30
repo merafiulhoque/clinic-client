@@ -15,13 +15,19 @@ export function Toaster() {
     if (!mounted) return null;
 
     return (
-        <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none">
+        <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="false"
+            aria-relevant="additions"
+            className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col gap-3 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[min(24rem,calc(100vw-3rem))]"
+        >
             {toasts.map((toast) => (
                 <div
                     key={toast.id}
-                    className={`px-4 py-3 rounded shadow-lg pointer-events-auto transition-all animate-in slide-in-from-bottom-5 ${toast.bgColor} ${toast.textColor}`}
+                    className={`pointer-events-auto flex w-full items-start rounded-2xl border border-white/20 border-l-4 border-l-white/60 px-4 py-3.5 text-sm font-medium leading-5 shadow-xl shadow-black/20 ring-1 ring-white/10 backdrop-blur-sm transition-all duration-200 ease-out motion-safe:animate-fade-slide-up motion-reduce:animate-none ${toast.bgColor} ${toast.textColor}`}
                 >
-                    {toast.text}
+                    <span className="min-w-0 flex-1 wrap-break-words">{toast.text}</span>
                 </div>
             ))}
         </div>
