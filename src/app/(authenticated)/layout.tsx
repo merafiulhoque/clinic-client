@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import AuthenticatedShell from "@/components/layout/AuthenticatedShell";
+import { RoleGuard } from "@/components/guard/roleGuard";
 
 export default async function AuthenticatedLayout({
     children,
@@ -16,5 +17,9 @@ export default async function AuthenticatedLayout({
         redirect(APP_URLS.SIGN_IN);
     }
 
-    return <AuthenticatedShell>{children}</AuthenticatedShell>;
+    return <AuthenticatedShell>
+            <RoleGuard>
+                {children}
+            </RoleGuard>
+        </AuthenticatedShell>;
 }

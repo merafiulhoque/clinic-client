@@ -1,0 +1,277 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import {
+    AlertCircle,
+    ArrowLeft,
+    Clock,
+    Search,
+    Users,
+    X,
+} from "lucide-react";
+import {
+    DoctorScheduleItem,
+    PatientQueueItem,
+} from "@/shared/types";
+import { minutesToTime } from "@/shared/utils/formatTime";
+import FullScreenLoader from "@/components/ui/Loader";
+import { EmptyState } from "@/components/re-usables/EmptyState";
+import { QueueTable } from "./QueueTable";
+import { QueuePatientCard } from "./QueuePatientCard";
+
+type QueueViewMode = "appointments" | "queue" | "all";
+
+interface QueueViewProps {
+    selectedSchedule: {
+        schedule: DoctorScheduleItem;
+        date: string;
+    };
+    queue: PatientQueueItem[] | undefined;
+    isLoading: boolean;
+    isError: boolean;
+    errorMessage?: string;
+    onBack: () => void;
+    viewMode: QueueViewMode;
+    onCollectFee?: (patient: PatientQueueItem) => void;
+}
+
+const VIEW_MODE_COPY: Record<
+    QueueViewMode,
+    {
+        cardLabel: string;
+        countLabel: string;
+        emptyTitle: string;
+        emptyMessage: string;
+    }
+> = {
+    appointments: {
+        cardLabel: "Showing Appointments",
+        countLabel: "Appointments",
+        emptyTitle: "No appointments need action",
+        emptyMessage:
+            "All patients for this schedule are already in the queue or fully paid.",
+    },
+    queue: {
+        cardLabel: "Showing Patient Queue",
+        countLabel: "Patients in Queue",
+        emptyTitle: "No patients in queue",
+        emptyMessage: "No patients currently in queue for this schedule.",
+    },
+    all: {
+        cardLabel: "Showing All Appointments",
+        countLabel: "All Appointments",
+        emptyTitle: "No appointments found",
+        emptyMessage: "No appointments found for this schedule on this date.",
+    },
+};
+
+export function QueueView({
+    selectedSchedule,
+    queue,
+    isLoading,
+    isError,
+    errorMessage,
+    onBack,
+    viewMode,
+    onCollectFee,
+}: QueueViewProps) {
+    const [searchQuery, setSearchQuery] = useState("");
+
+    const copy = VIEW_MODE_COPY[viewMode];
+    const showAction = viewMode === "appointments";
+
+    const matchingIds = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q || !queue) return new Set<number>();
+        return new Set(
+            queue
+                .filter(
+                    (p) =>
+                        p.patientName.toLowerCase().includes(q) ||
+                        p.patientPhone.toLowerCase().includes(q)
+                )
+                .map((p) => p.id)
+        );
+    }, [queue, searchQuery]);
+
+    const isSearching = searchQuery.trim().length > 0;
+    const noMatches =
+        isSearching &&
+        !!queue &&
+        queue.length > 0 &&
+        matchingIds.size === 0;
+
+    const doctorName = selectedSchedule.schedule.doctorInfo.name;
+    const specialization = selectedSchedule.schedule.doctorInfo.specialization;
+    const startTime = minutesToTime(selectedSchedule.schedule.startTime);
+    const endTime = minutesToTime(selectedSchedule.schedule.endTime);
+
+    return (
+        <div className="space-y-5">
+
+            {/* ===== Selected Doctor Context Card ===== */}
+            <div className="rounded-xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-fade-slide-up bg-surface border-border shadow-card">
+                <div className="flex items-start gap-3 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 bg-accent-soft ring-accent-ring text-accent">
+                        <Users className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                            {copy.cardLabel}
+                        </p>
+                        <h2 className="text-base sm:text-lg font-bold tracking-tight mt-0.5 break-words text-foreground">
+                            {doctorName}
+                            {specialization ? (
+                                <span className="ml-2 text-xs font-medium text-muted-foreground">
+                                    {specialization}
+                                </span>
+                            ) : null}
+                        </h2>
+                        <p className="text-xs mt-1 flex flex-wrap items-center gap-2 text-muted-foreground">
+                            <span className="font-semibold">
+                                {selectedSchedule.date}
+                            </span>
+                            <span className="opacity-60">•</span>
+                            <span className="inline-flex items-center gap-1.5">
+                                <Clock className="h-3 w-3 shrink-0" />
+                                {startTime} – {endTime}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={onBack}
+                    className="group inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border
+                    transition-all duration-200 active:scale-[0.98] shrink-0
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+                    border-border-control text-foreground-secondary
+                    hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover
+                    focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
+                >
+                    <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                    Back to Schedules
+                </button>
+            </div>
+
+            {/* ===== Search Bar ===== */}
+            {!isLoading && !isError && queue && queue.length > 0 && (
+                <div className="animate-fade-slide-up" style={{ animationDelay: "0.05s" }}>
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none text-foreground-tertiary" />
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Search patient name or phone..."
+                            className="w-full h-11 rounded-lg border-2 bg-transparent pl-10 pr-10 text-sm transition-all duration-200
+                            focus:outline-none
+                            border-border-control text-foreground placeholder:text-foreground-placeholder
+                            hover:border-border-hover-solid
+                            focus:border-focus-ring focus:ring-2 focus:ring-accent-ring-soft"
+                        />
+                        {searchQuery && (
+                            <button
+                                type="button"
+                                onClick={() => setSearchQuery("")}
+                                aria-label="Clear search"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md transition-colors text-muted-foreground hover:text-accent-hover hover:bg-accent-soft"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        )}
+                    </div>
+                    {isSearching && (
+                        <p className="mt-1.5 text-xs text-muted-foreground">
+                            {matchingIds.size > 0
+                                ? `${matchingIds.size} of ${queue.length} patients match "${searchQuery.trim()}"`
+                                : `No patients match "${searchQuery.trim()}"`}
+                        </p>
+                    )}
+                </div>
+            )}
+
+            {/* ===== Queue Content ===== */}
+            <div className="animate-fade-slide-up" style={{ animationDelay: "0.1s" }}>
+                {isLoading ? (
+                    <FullScreenLoader message="Loading..." />
+                ) : isError ? (
+                    <EmptyState
+                        variant="error"
+                        icon={<AlertCircle />}
+                        title="Failed to load data"
+                        message={errorMessage || "Please try again."}
+                    />
+                ) : !queue || queue.length === 0 ? (
+                    <EmptyState
+                        icon={<Users />}
+                        title={copy.emptyTitle}
+                        message={`${copy.emptyMessage} (${selectedSchedule.date})`}
+                    />
+                ) : noMatches ? (
+                    <EmptyState
+                        compact
+                        icon={<Search />}
+                        title={`No patients match "${searchQuery.trim()}"`}
+                        message="Try a different name or phone number."
+                        action={
+                            <button
+                                type="button"
+                                onClick={() => setSearchQuery("")}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border
+                                transition-all duration-200 active:scale-[0.98]
+                                border-border-control text-foreground-secondary
+                                hover:border-border-hover-solid hover:bg-accent-soft hover:text-accent-hover"
+                            >
+                                <X className="w-3.5 h-3.5" />
+                                Clear Search
+                            </button>
+                        }
+                    />
+                ) : (
+                    <>
+                        <div className="flex items-center gap-2 mb-3">
+                            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] flex items-center gap-1.5 text-muted-foreground">
+                                <Users className="w-3.5 h-3.5 text-accent" />
+                                {copy.countLabel}
+                            </h3>
+                            <span className="rounded-md border px-1.5 py-0.5 text-[10px] font-medium border-border-control bg-surface-control text-muted-foreground">
+                                {queue.length}
+                            </span>
+                        </div>
+
+                        {/* Desktop table */}
+                        <div className="hidden md:block">
+                            <QueueTable
+                                patients={queue}
+                                searchQuery={searchQuery}
+                                matchingIds={matchingIds}
+                                showActionColumn={showAction}
+                                onCollectFee={onCollectFee}
+                            />
+                        </div>
+
+                        {/* Mobile cards */}
+                        <div className="md:hidden space-y-3">
+                            {queue.map((patient, index) => (
+                                <QueuePatientCard
+                                    key={patient.id}
+                                    patient={patient}
+                                    index={index + 1}
+                                    searchQuery={searchQuery}
+                                    animationDelay={index * 40}
+                                    isDimmed={
+                                        isSearching && !matchingIds.has(patient.id)
+                                    }
+                                    showActionButton={showAction}
+                                    onCollectFee={onCollectFee}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
+            </div>
+        </div>
+    );
+}

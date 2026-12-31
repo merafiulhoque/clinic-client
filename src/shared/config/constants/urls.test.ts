@@ -19,8 +19,8 @@ describe("APP_URLS", () => {
     });
 
     it("uses an absolute path for the owner appointments page", () => {
-        expect(APP_URLS.OWNER_VIEW_APPOINTMENTS).toBe(
-            "/owner-dashboard/patient-module/appointments"
+        expect(APP_URLS.DASHBOARD_PATIENT_APPOINTMENTS).toBe(
+            "/dashboard/patient-module/appointments"
         );
     });
 });

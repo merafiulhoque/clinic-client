@@ -39,11 +39,7 @@ export default function ClinicSelectionPage() {
 
     const handleClinicSelect = (item: UserClinicInfo) => {
         setActiveClinic(item);
-        if (item.role === "OWNER") {
-            router.push(APP_URLS.OWNER_DASHBOARD);
-        } else {
-            router.push(APP_URLS.CLINIC_MEMBER_DASHBOARD);
-        }
+        router.push(APP_URLS.DASHBOARD);
     };
 
     if (isLoading) return <FullScreenLoader />;
