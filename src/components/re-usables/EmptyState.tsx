@@ -1,3 +1,4 @@
+// src/components/re-usables/EmptyState.tsx
 "use client";
 
 import { AlertCircle, Info } from "lucide-react";
@@ -9,7 +10,7 @@ interface EmptyStateProps {
     title: string;
     /** Optional descriptive message below the title */
     message?: string;
-    /** Visual variant — info = neutral themed; error = red themed */
+    /** Visual variant — info = neutral themed; error = danger themed */
     variant?: "info" | "error";
     /** Optional action element (button / link) rendered below the message */
     action?: React.ReactNode;
@@ -27,16 +28,23 @@ export function EmptyState({
 }: EmptyStateProps) {
     const isError = variant === "error";
 
+    // ===== Outer card =====
     const cardClass = isError
         ? "bg-danger-surface border-danger-border text-danger"
         : "bg-surface border-border shadow-card";
+
+    // ===== Icon badge =====
     const iconBadgeClass = isError
         ? "bg-danger-icon-surface ring-danger-border text-danger-icon"
-        : "bg-accent-soft ring-accent-border text-accent";
+        : "bg-accent-soft ring-accent-ring text-accent";
+
+    // ===== Title =====
     const titleClass = isError ? "text-danger-title" : "text-foreground";
+
+    // ===== Message =====
     const messageClass = isError ? "text-danger" : "text-muted-foreground";
 
-    // ===== Fallback icon (when none is passed) =====
+    // ===== Fallback icon =====
     const FallbackIcon = isError ? AlertCircle : Info;
     const iconElement = icon ?? <FallbackIcon className="w-5 h-5" />;
 

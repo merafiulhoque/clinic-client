@@ -15,6 +15,7 @@ import { APP_URLS } from "@/shared/config/constants/urls";
 import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { SECTION_ACCENTS } from "@/shared/config/accents/sectionAccents";
+import { useClinicStore } from "@/shared/state-management/stores/clinic-store";
 
 
 
@@ -24,7 +25,6 @@ export default function AddDoctorPage() {
     const router = useRouter();
     const { theme } = useThemeStore();
     const isDark = theme === "dark";
-
     const [showPassword, setShowPassword] = useState(false);
 
     const {

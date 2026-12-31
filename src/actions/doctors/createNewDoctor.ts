@@ -3,13 +3,17 @@
 import { api } from "@/shared/api";
 import { API_ENDPOINTS } from "@/shared/config/constants/api_endpoints";
 import { CreateDoctorData, createDoctorSchema } from "@/shared/types/schemas";
+import { getClinicId } from "../clinics/setActiveClinicAction";
 
 
 
 export async function createDoctorAction(data: CreateDoctorData) {
+
+  const clinicId = await getClinicId()
+  if (!clinicId) return {success: false, message: "clinic id not found"}
+
   const parsed = createDoctorSchema.safeParse(data);
   if (!parsed.success) {
-    console.log(parsed.error.flatten().fieldErrors)
     return { success: false, message: "Invalid form data provided" };
   }
 
@@ -17,6 +21,7 @@ export async function createDoctorAction(data: CreateDoctorData) {
     const response = await api<string>(API_ENDPOINTS.DOCTOR.CREATE, {
       method: "POST",
       body: parsed.data,
+      clinicId
     });
     
     // Returns "Doctor Created: ${newDoctorId}"

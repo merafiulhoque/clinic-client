@@ -14,7 +14,7 @@ interface ClinicState {
     availableClinics: UserClinicInfo[];
     activeClinic: UserClinicInfo | null;
     setAvailableClinics: (clinics: UserClinicInfo[]) => void;
-    setActiveClinic: (clinic: UserClinicInfo) => void;
+    setActiveClinic: (clinic: UserClinicInfo | null) => void;
     clearClinics: () => void;
 }
 

@@ -5,7 +5,8 @@ export interface RequestOptions {
   body?: unknown;
   credentials?: RequestCredentials;
   headers?: HeadersInit;
-  skipAuth?: boolean
+  skipAuth?: boolean;
+  clinicId?: number
 }
 
 

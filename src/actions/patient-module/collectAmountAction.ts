@@ -13,7 +13,6 @@ export async function getCollectableAmountAction(
         API_ENDPOINTS.GET_COLLECTABLE_AMOUNT(appointmentId),
         { method: "GET" }
     );
-    console.log(res)
     return res
 }
 

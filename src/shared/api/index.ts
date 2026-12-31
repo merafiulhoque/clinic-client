@@ -38,7 +38,7 @@ async function send<T>(
     options: RequestOptions,
     isRetry: boolean
 ): Promise<T> {
-    const { method = "GET", body, credentials = "omit", headers: extraHeaders, skipAuth = false } = options;
+    const { method = "GET", body, credentials = "omit", headers: extraHeaders, skipAuth = false, clinicId } = options;
 
     let accessToken = await getToken("accessToken");
 
@@ -57,6 +57,10 @@ async function send<T>(
 
     if (accessToken && !skipAuth && !headers.has("Authorization")) {
         headers.set("Authorization", `Bearer ${accessToken}`);
+    }
+
+    if (clinicId !== undefined && !headers.has("x-clinic-id")){
+        headers.set("x-clinic-id", String(clinicId))
     }
 
     const res = await request(`${getBaseUrl()}${endpoint}`, {

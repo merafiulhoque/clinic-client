@@ -1,8 +1,8 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { Building2, MapPin, Plus, ArrowRight, ArrowLeft, LogOut } from "lucide-react";
 
@@ -11,15 +11,16 @@ import FullScreenLoader from "@/components/ui/Loader";
 import { APP_URLS } from "@/shared/config/constants/urls";
 import { showToast } from "@/shared/state-management/stores/toast-store";
 import { getUserClinicsAction } from "@/actions/clinics/getUserClinicAction";
-import { useThemeStore } from "@/shared/state-management/stores/theme-store";
 import { useSignOut } from "@/shared/state-management/hooks/useSignOut";
+import { setActiveClinicAction } from "@/actions/clinics/setActiveClinicAction";
 
 export default function ClinicSelectionPage() {
     const router = useRouter();
-    const { setAvailableClinics, setActiveClinic } = useClinicStore();
-    const { theme } = useThemeStore();
-    const isDark = theme === "dark";
     const handleSignOut = useSignOut();
+    const queryClient = useQueryClient();
+    const { setAvailableClinics, setActiveClinic, activeClinic } = useClinicStore();
+    const [isPending, startTransition] = useTransition();
+    const [pendingClinicId, setPendingClinicId] = useState<number | null>(null);
 
     const { data: clinics, isLoading, error } = useQuery({
         queryKey: ["clinic", "info"],
@@ -38,8 +39,26 @@ export default function ClinicSelectionPage() {
     }, [clinics, error, setAvailableClinics, router]);
 
     const handleClinicSelect = (item: UserClinicInfo) => {
-        setActiveClinic(item);
-        router.push(APP_URLS.DASHBOARD);
+        if (isPending) return;
+
+        const previous = activeClinic;
+        setPendingClinicId(item.clinicId);
+        setActiveClinic(item); // instant UI feedback
+
+        startTransition(async () => {
+            const result = await setActiveClinicAction(item.clinicId);
+            setPendingClinicId(null);
+
+            if (!result.success) {
+                setActiveClinic(previous); // rollback
+                showToast({ text: result.message, bgColor: "bg-red-600" });
+                return;
+            }
+
+            queryClient.removeQueries(); // no old clinic data on the dashboard
+            router.replace(APP_URLS.DASHBOARD);
+            router.refresh(); // make sure the dashboard reads the new cookie
+        });
     };
 
     if (isLoading) return <FullScreenLoader />;
@@ -56,12 +75,12 @@ export default function ClinicSelectionPage() {
                 <div className="flex justify-end animate-fade-slide-up">
                     <button
                         onClick={handleSignOut}
-                        className={`group inline-flex items-center justify-center gap-2 h-10 w-10 rounded-lg border
+                        className="group inline-flex items-center justify-center gap-2 h-10 w-10 rounded-lg border
                         transition-all duration-200 active:scale-95
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-                        ${
-                            isDark ? "border-border-control bg-surface-control text-muted-foreground hover:border-red-500/50 hover:text-danger-hover hover:bg-danger-surface focus-visible:ring-red-400 focus-visible:ring-offset-focus-offset" : "border-border-control bg-surface-control text-muted-foreground hover:border-red-400 hover:text-danger-hover hover:bg-danger-surface focus-visible:ring-red-500 focus-visible:ring-offset-focus-offset"
-                        }`}
+                        border-border-control bg-surface-control text-muted-foreground
+                        hover:border-danger-border hover:text-danger-hover hover:bg-danger-surface
+                        focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
                         aria-label="Sign Out"
                         title="Sign Out"
                     >
@@ -73,14 +92,10 @@ export default function ClinicSelectionPage() {
                 <div className="animate-fade-slide-up">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
                         <div className="text-center sm:text-left space-y-2">
-                            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                                 Welcome Back
                             </h1>
-                            <p
-                                className={`text-sm sm:text-base ${
-                                    "text-muted-foreground"
-                                }`}
-                            >
+                            <p className="text-sm sm:text-base text-muted-foreground">
                                 Select a clinic to continue to your dashboard
                             </p>
                         </div>
@@ -88,13 +103,12 @@ export default function ClinicSelectionPage() {
                         {hasClinics && (
                             <Link
                                 href={APP_URLS.CLINIC_ONBOARDING}
-                                className={`inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-semibold
+                                className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-semibold
                                 transition-all duration-200 ease-out
                                 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-                                ${
-                                    "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-focus-offset"
-                                }`}
+                                bg-action text-action-foreground hover:bg-action-hover
+                                focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                             >
                                 <Plus className="w-4 h-4" />
                                 Create New Clinic
@@ -106,28 +120,16 @@ export default function ClinicSelectionPage() {
                 {clinics.length === 0 ? (
                     <>
                         {/* ===== Empty State ===== */}
-                        <div
-                            className={`mx-auto max-w-lg rounded-2xl p-8 sm:p-12 text-center space-y-6 border shadow-lg animate-fade-slide-up ${
-                                "bg-surface border-border shadow-card"
-                            }`}
-                        >
+                        <div className="mx-auto max-w-lg rounded-2xl p-8 sm:p-12 text-center space-y-6 border shadow-card animate-fade-slide-up bg-surface border-border">
                             <div className="mx-auto w-16 h-16 rounded-full flex items-center justify-center">
-                                <div
-                                    className={`w-16 h-16 rounded-full flex items-center justify-center ${
-                                        "bg-accent-soft-strong ring-2 ring-accent-ring"
-                                    }`}
-                                >
-                                    <Building2
-                                        className={`w-8 h-8 ${
-                                            "text-accent-medium"
-                                        }`}
-                                    />
+                                <div className="w-16 h-16 rounded-full flex items-center justify-center bg-accent-soft-strong ring-2 ring-accent-ring">
+                                    <Building2 className="w-8 h-8 text-accent-medium" />
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <h2 className="text-xl font-semibold">You are not onboarded yet</h2>
-                                <p className={`text-sm text-muted-foreground`}>
+                                <h2 className="text-xl font-semibold text-foreground">You are not onboarded yet</h2>
+                                <p className="text-sm text-muted-foreground">
                                     As a clinic owner, you need to register your first clinic to
                                     access the management tools.
                                 </p>
@@ -135,13 +137,12 @@ export default function ClinicSelectionPage() {
 
                             <Link
                                 href={APP_URLS.CLINIC_ONBOARDING}
-                                className={`inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg font-semibold text-sm
+                                className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg font-semibold text-sm
                                 transition-all duration-200 ease-out
                                 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-                                ${
-                                    "bg-action text-action-foreground hover:bg-action-hover focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
-                                }`}
+                                bg-action text-action-foreground hover:bg-action-hover
+                                focus-visible:ring-action-ring focus-visible:ring-offset-action-offset"
                             >
                                 <Plus className="w-4 h-4" />
                                 Onboard Your Clinic
@@ -155,9 +156,7 @@ export default function ClinicSelectionPage() {
                         >
                             <Link
                                 href={APP_URLS.HOME}
-                                className={`group inline-flex items-center gap-1.5 text-sm transition-colors underline-offset-4 hover:underline ${
-                                    "text-muted-foreground hover:text-accent-hover"
-                                }`}
+                                className="group inline-flex items-center gap-1.5 text-sm transition-colors underline-offset-4 hover:underline text-muted-foreground hover:text-accent-hover"
                             >
                                 <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
                                 Back to Home
@@ -167,9 +166,7 @@ export default function ClinicSelectionPage() {
 
                             <button
                                 onClick={handleSignOut}
-                                className={`inline-flex items-center gap-1.5 text-sm transition-colors underline-offset-4 hover:underline ${
-                                    "text-muted-foreground hover:text-danger-hover"
-                                }`}
+                                className="inline-flex items-center gap-1.5 text-sm transition-colors underline-offset-4 hover:underline text-muted-foreground hover:text-danger-hover"
                             >
                                 <LogOut className="h-4 w-4" />
                                 Sign Out
@@ -183,65 +180,50 @@ export default function ClinicSelectionPage() {
                             <button
                                 key={item.clinicId}
                                 onClick={() => handleClinicSelect(item)}
+                                disabled={isPending}
+                                aria-busy={pendingClinicId === item.clinicId}
                                 style={{ animationDelay: `${index * 50}ms` }}
-                                className={`group relative flex flex-col items-start p-6 rounded-xl border text-left
+                                className="group relative flex flex-col items-start p-6 rounded-xl border text-left
                                 shadow-sm transition-all duration-200 ease-out
                                 hover:-translate-y-1 hover:shadow-lg
                                 active:translate-y-0 active:scale-[0.99]
                                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
                                 animate-fade-slide-up
-                                ${
-                                    "bg-surface border-border shadow-card hover:border-border-hover hover:shadow-card-hover focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset"
-                                }`}
+                                bg-surface border-border shadow-card
+                                hover:border-border-hover hover:shadow-card-hover
+                                focus-visible:ring-focus-ring focus-visible:ring-offset-focus-offset
+                                disabled:pointer-events-none disabled:opacity-60"
                             >
                                 <div className="absolute top-4 right-4">
                                     <span
                                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide ring-1 ${
                                             item.role === "OWNER"
                                                 ? "bg-accent-soft text-accent-hover ring-accent-ring-strong"
-                                                : isDark ? "bg-warning-surface text-warning ring-amber-500/40" : "bg-warning-surface text-warning ring-amber-300"
+                                                : "bg-warning-surface text-warning ring-warning-border"
                                         }`}
                                     >
                                         {item.role}
                                     </span>
                                 </div>
 
-                                <div
-                                    className={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 transition-colors ${
-                                        isDark
-                                            ? "bg-emerald-500/10 group-hover:bg-emerald-500/20"
-                                            : "bg-amber-50 group-hover:bg-indigo-50"
-                                    }`}
-                                >
-                                    <Building2
-                                        className={`w-5 h-5 transition-colors ${
-                                            isDark
-                                                ? "text-emerald-400 group-hover:text-emerald-300"
-                                                : "text-zinc-500 group-hover:text-indigo-600"
-                                        }`}
-                                    />
+                                <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 transition-colors bg-accent-soft group-hover:bg-accent-soft-strong">
+                                    <Building2 className="w-5 h-5 transition-colors text-accent" />
                                 </div>
 
-                                <h3 className="font-semibold text-lg truncate w-full pr-16">
+                                <h3 className="font-semibold text-lg truncate w-full pr-16 text-foreground">
                                     {item.clinicName}
                                 </h3>
 
-                                <div
-                                    className={`flex items-center text-sm mt-2 w-full ${
-                                        "text-muted-foreground"
-                                    }`}
-                                >
+                                <div className="flex items-center text-sm mt-2 w-full text-muted-foreground">
                                     <MapPin className="w-4 h-4 mr-1.5 opacity-70 shrink-0" />
                                     <span className="truncate">{item.clinicLocation}</span>
                                 </div>
 
-                                <div
-                                    className={`mt-6 flex items-center text-sm font-medium
+                                <div className="mt-6 flex items-center text-sm font-medium
                                     opacity-100 md:opacity-0 md:group-hover:opacity-100
                                     translate-x-0 md:-translate-x-2 md:group-hover:translate-x-0
                                     transition-all duration-200
-                                    text-accent`}
-                                >
+                                    text-accent">
                                     Enter Dashboard
                                     <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" />
                                 </div>
