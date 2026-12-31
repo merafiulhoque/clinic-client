@@ -1,6 +1,6 @@
 import { CalendarDays, Search, UserPlus, Users } from "lucide-react";
 import { APP_URLS } from "../constants/urls";
-import { Role } from "../constants/navigations";
+import { Role } from "@/shared/types";
 
 const ALL_PATIENT_OPTIONS = [
     { title: "View Queue", description: "View Queues for Sitting Doctors", href: APP_URLS.DASHBOARD_PATIENT_QUEUE, icon: Users },

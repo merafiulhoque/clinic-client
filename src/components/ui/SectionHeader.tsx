@@ -1,4 +1,4 @@
-import { SECTION_ACCENTS } from "@/shared/config/modules/owner_modules/doctor_modules";
+import { SECTION_ACCENTS } from "@/shared/config/accents/sectionAccents";
 
 export default function SectionHeader({
     accent,

@@ -1,8 +1,8 @@
 // src/shared/config/modules/getRoleOptions.ts
-import type { Role } from "@/shared/config/constants/navigations";
 import { DOCTOR_MODULE_OPTIONS } from "./doctorModuleOptions";
 import { PATIENT_MODULE_OPTIONS } from "./patientModuleOptions";
 import { CLINIC_MEMBER_MODULE_OPTIONS } from "./clinicMemberModuleOptions";
+import { Role } from "@/shared/types";
 
 
 export function getDoctorOptions(role: Role | null) {

@@ -58,7 +58,7 @@ export function Navbar() {
         setIsDropdownOpen(false);
 
         if (clinic.role === "OWNER") {
-            router.push(APP_URLS.OWNER_DASHBOARD);
+            router.push(APP_URLS.DASHBOARD);
         } else {
             router.push(APP_URLS.CLINIC_MEMBER_DASHBOARD);
         }

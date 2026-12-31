@@ -9,7 +9,7 @@ import {
     SearchIcon,
 } from "lucide-react";
 import { APP_URLS } from "../constants/urls";
-import { Role } from "../constants/navigations";
+import { Role } from "@/shared/types";
 
 const ALL_DOCTOR_OPTIONS = [
     { title: "Add Doctor", description: "Register a new doctor profile in the system.", href: APP_URLS.DASHBOARD_DOCTOR_CREATE, icon: UserPlus },
